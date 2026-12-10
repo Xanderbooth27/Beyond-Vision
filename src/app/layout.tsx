@@ -40,7 +40,11 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESC,
     images: [OG_IMAGE.url],
-  }
+  },
+  // ChatGPT business profile verification (Xander, 2026-12-10).
+  other: {
+    "business-profile-verification": "rNTirRUnG_ZmmPPmXqS4X6GpkbTTPHMWIo_zjTGaFa0",
+  },
 };
 
 // Tells Google who we are: name, logo and our social profiles.
