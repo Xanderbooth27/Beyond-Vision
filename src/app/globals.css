@@ -356,6 +356,39 @@ h3 {
   z-index: 1;
 }
 
+.home-hero-eyebrow {
+  display: block;
+  margin-bottom: 1.1rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: none;
+}
+
+.home-hero-creator-link {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero-creator-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-hero-creator-link a:hover {
+  color: var(--accent);
+}
+
 .home-hero-centered .home-hero-copy .title-xl {
   font-size: clamp(2.75rem, 6.5vw, 5.25rem);
   line-height: 0.98;

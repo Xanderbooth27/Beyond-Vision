@@ -45,7 +45,7 @@ export default function Navbar() {
         },
     ];
 
-    const contactLink: NavLink = { label: "Contact", href: "/contact" };
+    const contactLink: NavLink = { label: "Send a brief", href: "/brief" };
 
     return (
         <nav
@@ -267,9 +267,9 @@ export default function Navbar() {
                         {/* Bottom Utility Hub */}
                         <div style={{ position: "relative", zIndex: 10, borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "2.5rem", marginTop: "4rem" }}>
                             <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-                                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} style={{ width: "100%", textDecoration: "none" }}>
+                                <Link href="/brief" onClick={() => setMobileMenuOpen(false)} style={{ width: "100%", textDecoration: "none" }}>
                                     <button style={{ width: "100%", background: "var(--accent)", color: "#000", padding: "1.25rem", borderRadius: "100px", border: "none", fontWeight: 900, fontSize: "0.9rem", textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", boxShadow: "0 16px 36px rgba(0,0,0,0.45)" }}>
-                                        Contact
+                                        Send a brief
                                     </button>
                                 </Link>
                                 <div style={{ display: "flex", justifyContent: "space-between", color: "rgba(255,255,255,0.2)", fontSize: "0.6rem", fontWeight: 900, letterSpacing: "2px" }}>

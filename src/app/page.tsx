@@ -498,7 +498,9 @@ export default function Home() {
                             className="title-xl" 
                             style={{ marginBottom: "1.1rem", maxWidth: "100%" }}
                         >
-                            {pageContent.hero_title}
+                            {/* Brands first (Cory, 2026-12-16): the hero says what we do and asks for a brief. */}
+                            <span className="home-hero-eyebrow">Looking beyond the vision</span>
+                            Creators for&nbsp;your <span style={{ color: "var(--accent)" }}>next&nbsp;campaign.</span>
                             {/* Read by Google and screen readers, not shown: says what we are. */}
                             <span style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }}>
                                 {": Beyond Vision, UK creator management agency for TikTok and Instagram creators"}
@@ -509,32 +511,35 @@ export default function Home() {
                             className="description-text home-hero-centered-subtext"
                             style={{ width: "100%", maxWidth: "52ch", marginBottom: "1.75rem", color: "var(--bv-muted)", fontSize: "clamp(0.9rem, 1vw, 0.98rem)", marginLeft: "auto", marginRight: "auto" }}
                         >
-                            {pageContent.hero_text}
+                            Tell us who you want to reach, when, and your budget. We come back with creators, their rates and when they can post.
                         </p>
 
                         <div className="home-hero-actions" style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
-                            <Link href="/for-creators">
+                            <Link href="/brief">
+                                <button
+                                    type="button"
+                                    className="btn-primary"
+                                    style={{ padding: "1rem 2.25rem", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
+                                >
+                                    SEND A BRIEF <ArrowUpRight size={18} />
+                                </button>
+                            </Link>
+                            <Link href="/roster">
                                 <button
                                     type="button"
                                     className="btn-secondary"
                                     style={{
-                                        background: "transparent",
+                                        background: "rgba(19,19,19,0.55)",
                                         padding: "1rem 2.25rem",
                                     }}
                                 >
-                                    FOR CREATORS
-                                </button>
-                            </Link>
-                            <Link href="/brands">
-                                <button
-                                    type="button"
-                                    className="btn-primary"
-                                    style={{ padding: "1rem 2.25rem" }}
-                                >
-                                    FOR BRANDS
+                                    BROWSE CREATORS
                                 </button>
                             </Link>
                         </div>
+                        <p className="home-hero-creator-link">
+                            Creator? <Link href="/for-creators">Join the roster <ArrowRight size={14} /></Link>
+                        </p>
                     </div>
                 </div>
 

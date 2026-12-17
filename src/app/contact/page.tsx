@@ -2,9 +2,9 @@
 
 import { useState, useEffect, Suspense, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { getDb } from "@/lib/firebase";
 import { getPageContent } from "@/lib/cms";
+
+const BRIEF_ENDPOINT = process.env.NEXT_PUBLIC_BRIEF_ENDPOINT || "https://dash.beyondvisionltd.org/api/site-brief";
 import { CONTACT_EMAIL } from "@/lib/content-defaults";
 import {
     TALENT_INTERESTS,
@@ -98,6 +98,12 @@ function ContactContent() {
         const service = searchParams.get("service");
         const talent = searchParams.get("talent");
 
+        // Brands send a brief now (2026-12-16); every old "contact us" link for brands lands there.
+        if (type === "brand" || service || talent) {
+            window.location.replace(talent ? `/brief?talent=${encodeURIComponent(talent)}` : "/brief");
+            return;
+        }
+
         if (type === "brand") setUserType("BRAND");
         else if (type === "talent" || type === "creator") setUserType("TALENT");
 
@@ -163,15 +169,14 @@ function ContactContent() {
     };
 
     const switchUserType = (type: "TALENT" | "BRAND") => {
+        if (type === "BRAND") {
+            window.location.href = "/brief";
+            return;
+        }
         setUserType(type);
         setStep(1);
         setSelectedInterestIds(new Set());
         setFormData((prev) => ({ ...prev, interestOther: "" }));
-        if (type === "BRAND") {
-            const service = searchParams.get("service");
-            const interestId = service ? BRAND_SERVICE_TO_INTEREST[service] : undefined;
-            if (interestId) setSelectedInterestIds(new Set([interestId]));
-        }
     };
 
     const selectedLabels = interestOptions
@@ -206,23 +211,26 @@ function ContactContent() {
         if (!isStepValid()) return;
         setIsSubmitting(true);
         setSubmitError("");
+        // Goes to the BV dashboard (#outreach + a phone ping). The old Firebase
+        // write never worked on the live site: it had no Firebase project.
         try {
-            await addDoc(collection(getDb(), "enquiries"), {
-                firstName: formData.firstName,
-                lastName: formData.lastName,
-                email: formData.email,
-                phone: formData.phone,
-                type: userType,
-                interests: selectedLabels,
-                interestIds: [...selectedInterestIds],
-                interestOther: hasOtherSelected ? formData.interestOther.trim() : "",
-                inquiryDetails: formData.inquiryDetails.trim(),
-                message: formData.message.trim(),
-                createdAt: serverTimestamp(),
+            const res = await fetch(BRIEF_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    kind: "creator",
+                    name: `${formData.firstName} ${formData.lastName}`.trim(),
+                    email: formData.email,
+                    phone: formData.phone,
+                    interests: [...selectedLabels, hasOtherSelected ? formData.interestOther.trim() : ""].filter((x) => x && x !== "Something else"),
+                    message: [formData.inquiryDetails.trim(), formData.message.trim()].filter(Boolean).join("\n\n"),
+                }),
             });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok || !out.ok) throw new Error(out.error || "");
             setIsSubmitted(true);
-        } catch {
-            setSubmitError("Could not submit. Please reach out directly via email.");
+        } catch (e) {
+            setSubmitError((e instanceof Error && e.message) || `Could not submit. Email us at ${globalContent.email}.`);
         } finally {
             setIsSubmitting(false);
         }

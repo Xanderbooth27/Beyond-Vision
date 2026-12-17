@@ -38,7 +38,7 @@ function creatorEnquiryAction(creator: PublicCreator) {
     href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Brand enquiry — ${creator.name}`)}`,
     label: "Email",
     hint: `Reach the Beyond Vision team about ${creator.name}.`,
-    contactHref: `/contact?type=brand&talent=${encodeURIComponent(creator.name)}`,
+    contactHref: `/brief?talent=${encodeURIComponent(creator.name)}`,
   };
 }
 
