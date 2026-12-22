@@ -131,7 +131,7 @@ export default function CaseStudiesPage() {
             <p className="description-text" style={{ maxWidth: "680px", marginBottom: "2rem" }}>
               {pageContent.hero_text}
             </p>
-            <Link href="/contact?type=brand">
+            <Link href="/brief">
               <button className="btn-primary" style={{ padding: "1rem 2.25rem" }}>
                 {pageContent.cta_text} <ArrowUpRight size={18} />
               </button>

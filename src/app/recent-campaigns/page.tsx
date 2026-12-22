@@ -552,7 +552,7 @@ function CampaignContentCard({
         className="campaign-media"
         onClick={handleWatch}
         disabled={!canWatch}
-        aria-label={canWatch ? `Watch ${campaign.title}` : `${campaign.title} — video not available yet`}
+        aria-label={canWatch ? `Watch ${campaign.title}` : `${campaign.title}, video not available yet`}
       >
         <img src={campaign.thumbnail} alt={campaign.title} />
         <span className="campaign-scrim" aria-hidden />

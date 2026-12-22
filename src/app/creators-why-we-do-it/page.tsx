@@ -11,7 +11,7 @@ import { Section } from "@/components/Section";
 import { getPageContent } from "@/lib/cms";
 
 const introParagraphs = [
-  "Creators are driving culture—building audiences, shaping trends, and creating real impact.",
+  "Creators are driving culture. They build audiences, shape trends, and create real impact.",
   "But too often, they don't see the full value of what they've built.",
   "Many are left managing everything alone. Chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
   "It's inconsistent, time-consuming, and not built for long-term success.",
@@ -19,14 +19,14 @@ const introParagraphs = [
 
 const missionParagraphs = [
   "We built Beyond Vision to change that.",
-  "To give creators the structure, access, and backing they need to turn their audience into something scalable—something that generates consistent income and grows beyond platforms, trends, and one-off opportunities.",
+  "To give creators the structure, access, and backing they need to turn their audience into something scalable that generates consistent income and grows beyond platforms, trends, and one-off opportunities.",
 ];
 
 const beliefCards = [
   {
     title: "What We Believe",
     icon: <Target size={34} />,
-    body: "We believe creators should operate like real brands, not freelancers chasing the next deal. With the right system behind them, attention becomes leverage—and leverage becomes long-term growth.",
+    body: "We believe creators should operate like real brands, not freelancers chasing the next deal. With the right system behind them, attention becomes leverage, and leverage becomes long-term growth.",
   },
   {
     title: "Our Mission",

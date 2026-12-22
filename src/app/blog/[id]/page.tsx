@@ -32,15 +32,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
     headline: p.title,
     description: p.description,
     datePublished: p.date,
+    dateModified: p.updated || p.date,
     image: p.cover,
     author: { "@type": "Organization", name: "Beyond Vision" },
     publisher: { "@type": "Organization", name: "Beyond Vision", logo: `${SITE_URL}/logo_main.jpg` },
     mainEntityOfPage: `${SITE_URL}/blog/${p.id}`,
   };
 
+  // Shows "Blog > post title" under our Google result.
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 2, name: p.title, item: `${SITE_URL}/blog/${p.id}` },
+    ],
+  };
+
   return (
     <DetailFrame>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, crumbs]) }} />
       <Link href="/blog" className="dp-back">← All posts</Link>
       <article>
         <div className="accent-badge" style={{ marginBottom: "1.25rem" }}>
@@ -48,10 +59,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
           {p.category}
         </div>
         <h1 className="title-xl" style={{ marginBottom: "0.9rem", maxWidth: "22ch" }}>{p.title}</h1>
-        <p style={{ color: "rgba(255,255,255,0.5)", marginBottom: "2.2rem", fontSize: "0.9rem" }}>Beyond Vision, {longDate(p.date)}</p>
+        <p style={{ color: "rgba(255,255,255,0.5)", marginBottom: "2.2rem", fontSize: "0.9rem" }}>Beyond Vision, {p.updated ? `updated ${longDate(p.updated)}` : longDate(p.date)}</p>
         <PostBody body={p.body} />
         <div className="dp-links" style={{ marginTop: "2rem" }}>
-          <Link href={p.category === "For creators" ? "/contact?type=creator" : "/contact?type=brand"}>
+          <Link href={p.category === "For creators" ? "/contact?type=creator" : "/brief"}>
             <button className="btn-primary" style={{ padding: "1rem 2rem" }}>
               {p.category === "For creators" ? "Apply to join" : "Plan a campaign"} <ArrowUpRight size={18} />
             </button>

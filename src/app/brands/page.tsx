@@ -65,37 +65,37 @@ const brandServices: BrandService[] = [
     title: "Paid Social Advertising",
     description: "We help brands scale with data-driven campaigns built to convert.",
     icon: "target",
-    href: "/contact?type=brand&service=paid-social-advertising",
+    href: "/brief",
   },
   {
     title: "Social Media Management",
     description: "We manage brand social channels with strategy-led content and consistent growth in mind.",
     icon: "megaphone",
-    href: "/contact?type=brand&service=social-media-management",
+    href: "/brief",
   },
   {
     title: "UGC & Creator Content",
     description: "We create authentic, creator guided content that builds trust and drives sales for brands.",
     icon: "users",
-    href: "/contact?type=brand&service=ugc-creator-content",
+    href: "/brief",
   },
   {
     title: "Brand Strategy",
     description: "We define how your brand shows up, who it speaks to, and how it stands out.",
     icon: "pen",
-    href: "/contact?type=brand&service=brand-strategy",
+    href: "/brief",
   },
   {
     title: "Content Production",
     description: "High quality visuals designed specifically for brand marketing and advertising.",
     icon: "camera",
-    href: "/contact?type=brand&service=content-production",
+    href: "/brief",
   },
   {
     title: "Growth & Performance",
     description: "We analyse results, refine strategy, and scale what works for your brand.",
     icon: "chart",
-    href: "/contact?type=brand&service=growth-performance",
+    href: "/brief",
   },
 ];
 
@@ -166,7 +166,7 @@ export default function BrandsPage() {
             </div>
             <h1 className="title-xl" style={{ marginBottom: "1.5rem" }}>{pageContent.hero_title}</h1>
             <p className="description-text" style={{ maxWidth: "760px", marginBottom: "2.5rem" }}>{pageContent.hero_text}</p>
-            <Link href="/contact?type=brand">
+            <Link href="/brief">
               <button className="btn-primary">Start a Campaign <ArrowUpRight size={18} /></button>
             </Link>
           </div>
@@ -296,7 +296,7 @@ export default function BrandsPage() {
               <div className="accent-badge-text" style={{ marginBottom: "1rem" }}>CONTACT US</div>
               <h2 style={{ fontSize: "clamp(2rem, 5vw, 4rem)", lineHeight: 0.95, textTransform: "uppercase", letterSpacing: "-0.04em" }}>Let&apos;s Connect!</h2>
             </div>
-            <Link href="/contact?type=brand"><button className="btn-primary">Contact Us <ArrowUpRight size={18} /></button></Link>
+            <Link href="/brief"><button className="btn-primary">Contact Us <ArrowUpRight size={18} /></button></Link>
           </Card>
         </section>
       </main>

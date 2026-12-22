@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
             <Stat value={er ? `${er}%` : c.metrics.engagement} label={er ? "Engagement rate" : "Engagement"} />
           </div>
           <div className="dp-links">
-            <Link href="/contact?type=brand">
+            <Link href="/brief">
               <button className="btn-primary" style={{ padding: "1rem 2rem" }}>
                 Run a campaign like this <ArrowUpRight size={18} />
               </button>

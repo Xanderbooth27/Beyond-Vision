@@ -15,6 +15,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronUp, Paperclip, X } f
 import Navbar from "@/components/Navbar";
 import { driveCreators } from "@/lib/drive-content";
 import { CONTACT_EMAIL } from "@/lib/content-defaults";
+import { clearShortlist } from "@/lib/shortlist";
 import styles from "./brief.module.css";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_BRIEF_ENDPOINT || "https://dash.beyondvisionltd.org/api/site-brief";
@@ -117,6 +118,13 @@ function BriefFlow() {
             const hit = ROSTER.find((r) => r.name.toLowerCase() === decodeURIComponent(talent).toLowerCase());
             if (hit) setB((prev) => ({ ...prev, creators: [hit.id] }));
         }
+        // From the shortlist (?creators=a,b) or the campaign planner (?budget=&count=).
+        const creators = (params.get("creators") || "").split(",").filter((id) => ROSTER.some((r) => r.id === id));
+        const budget = BUDGETS.find((x) => x === params.get("budget"));
+        const count = COUNTS.find((x) => x === params.get("count"));
+        if (creators.length || budget || count) {
+            setB((prev) => ({ ...prev, creators: creators.length ? creators : prev.creators, budget: budget || prev.budget, creatorCount: count || prev.creatorCount }));
+        }
     }, [params]);
 
     const set = <K extends keyof Brief>(k: K, v: Brief[K]) => setB((prev) => ({ ...prev, [k]: v }));
@@ -206,6 +214,7 @@ function BriefFlow() {
             const out = await res.json().catch(() => ({}));
             if (!res.ok || !out.ok) throw new Error(out.error || "");
             setSent(true);
+            clearShortlist();
             setPaperOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (e) {

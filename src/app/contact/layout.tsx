@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/contact", "Contact Us", "Get in touch with Beyond Vision to run a creator campaign or to join our roster of TikTok and Instagram creators.");
+export const metadata = pageMeta("/contact", "Work With Us: Brand Deals for Creators", "TikTok, Instagram or YouTube creator? Tell us about your page. We bring you brand deals, negotiate your rate and make sure you get paid. Brands can send a brief.");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

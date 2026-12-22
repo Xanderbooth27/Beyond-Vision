@@ -10,6 +10,7 @@ import AmbientBackground from "@/components/AmbientBackground";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { Section } from "@/components/Section";
+import { ShortlistBar, ShortlistButton } from "@/components/Shortlist";
 import { ActionCTA } from "@/components/CTA";
 import { rosterCreators } from "@/lib/public-pages";
 import { getPageContent } from "@/lib/cms";
@@ -28,14 +29,14 @@ function isValidEmail(email?: string) {
 function creatorEnquiryAction(creator: PublicCreator) {
   if (isValidEmail(creator.email)) {
     return {
-      href: `mailto:${creator.email}?subject=${encodeURIComponent(`Brand enquiry — ${creator.name}`)}`,
+      href: `mailto:${creator.email}?subject=${encodeURIComponent(`Brand enquiry: ${creator.name}`)}`,
       label: "Email",
       hint: `Opens your email app to reach ${creator.name}'s team.`,
     };
   }
 
   return {
-    href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Brand enquiry — ${creator.name}`)}`,
+    href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Brand enquiry: ${creator.name}`)}`,
     label: "Email",
     hint: `Reach the Beyond Vision team about ${creator.name}.`,
     contactHref: `/brief?talent=${encodeURIComponent(creator.name)}`,
@@ -87,7 +88,7 @@ export default function RosterPage() {
               {pageContent.hero_text}
             </p>
             <div className="roster-hero-row">
-              <Link href="/contact?type=brand" className="btn-secondary">
+              <Link href="/brief" className="btn-secondary">
                 Enquire <ArrowUpRight size={16} />
               </Link>
             </div>
@@ -114,10 +115,11 @@ export default function RosterPage() {
           subtitle="PARTNERSHIP"
           title="READY TO MOVE?"
           buttonText="Contact Us"
-          href="/contact?type=brand"
+          href="/brief"
         />
       </div>
       <Footer />
+      <ShortlistBar />
 
       <style>{`
         .roster-hero {
@@ -211,13 +213,14 @@ function CreatorCard({ creator, index, onWorkWithMe }: { creator: PublicCreator;
       transition={{ delay: Math.min(index * 0.025, 0.28), duration: 0.42 }}
       className="creator-card"
     >
+      {HAS_PAGE.has(creator.id) && <ShortlistButton id={creator.id} name={creator.name} />}
       <div className="creator-image-wrap">
         <img src={creator.imageUrl} alt={creator.name} className="creator-image" />
       </div>
 
       <div className="creator-info">
         <div>
-          <h2>{HAS_PAGE.has(creator.id) ? <Link href={`/roster/${creator.id}`} className="creator-name-link">{creator.name}</Link> : creator.name}</h2>
+          <h2 style={creator.name.length > 14 ? { fontSize: "1.04rem", lineHeight: 1.38 } : undefined}>{HAS_PAGE.has(creator.id) ? <Link href={`/roster/${creator.id}`} className="creator-name-link">{creator.name}</Link> : creator.name}</h2>
           <p>{creator.followers} audience</p>
           <div className="creator-social-row">
             {creator.tiktokUrl && <SocialLink href={creator.tiktokUrl} label="TikTok" icon="tiktok" />}
@@ -231,6 +234,7 @@ function CreatorCard({ creator, index, onWorkWithMe }: { creator: PublicCreator;
 
       <style>{`
         .creator-card {
+          position: relative;
           min-width: 0;
           overflow: hidden;
           border-radius: 18px;
@@ -286,7 +290,7 @@ function CreatorCard({ creator, index, onWorkWithMe }: { creator: PublicCreator;
           font-weight: 900;
           letter-spacing: 0.02em;
           line-height: 1;
-          margin-bottom: 0.45rem;
+          margin: 0.5rem 0 0.45rem;
           text-transform: uppercase;
         }
 

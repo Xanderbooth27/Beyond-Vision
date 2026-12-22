@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { DetailFrame, MoreCard, Stat } from "@/components/DetailPage";
+import { ShortlistBar, ShortlistButton } from "@/components/Shortlist";
 import { caseImage, casesForCreator, creatorImage, findCreator, rosterCreators } from "@/lib/public-pages";
 import { pageMeta } from "@/lib/seo";
 
@@ -53,11 +54,12 @@ export default async function CreatorPage({ params }: { params: Promise<{ id: st
             <Stat value={String(cases.length || "New")} label={cases.length === 1 ? "Case study" : "Case studies"} />
           </div>
           <div className="dp-links">
-            <Link href="/contact?type=brand">
+            <Link href={`/brief?creators=${r.id}`}>
               <button className="btn-primary" style={{ padding: "1rem 2rem" }}>
                 Book {r.name} <ArrowUpRight size={18} />
               </button>
             </Link>
+            <ShortlistButton id={r.id} name={r.name} full />
             {r.tiktokUrl && (
               <a href={r.tiktokUrl} target="_blank" rel="noopener noreferrer">
                 <button className="btn-secondary" style={{ padding: "1rem 2rem", background: "transparent" }}>TikTok</button>
@@ -96,6 +98,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ id: st
           ))}
         </div>
       </section>
+      <ShortlistBar />
     </DetailFrame>
   );
 }

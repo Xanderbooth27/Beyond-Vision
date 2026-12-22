@@ -114,7 +114,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       partner_title: "Brands we work with",
       about_title: "Why we do it",
       about_subtitle: "Beyond Vision",
-      about_intro: "Creators are building real businesses around attention. We protect that momentum with deals, opportunities, and structure—so the work stays on the content.",
+      about_intro: "Creators are building real businesses around attention. We protect that momentum with deals, opportunities, and structure, so the work stays on the content.",
       about_body: "For brands: clear creator access, campaign planning, negotiation support, and partner communication built around audience trust.",
       about_image: "/images/why-we-do-it.png",
       about_stats: [
@@ -162,7 +162,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           description: "We help brands scale with data-driven campaigns built to convert.",
           tags: "",
           icon: "target",
-          learnMore: "/contact?type=brand&service=paid-social-advertising",
+          learnMore: "/brief",
         },
         {
           id: "02",
@@ -170,7 +170,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           description: "We manage brand social channels with strategy-led content and consistent growth in mind.",
           tags: "",
           icon: "megaphone",
-          learnMore: "/contact?type=brand&service=social-media-management",
+          learnMore: "/brief",
         },
         {
           id: "03",
@@ -178,7 +178,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           description: "We create authentic, creator guided content that builds trust and drives sales for brands.",
           tags: "",
           icon: "users",
-          learnMore: "/contact?type=brand&service=ugc-creator-content",
+          learnMore: "/brief",
         },
         {
           id: "04",
@@ -186,7 +186,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           description: "We define how your brand shows up, who it speaks to, and how it stands out.",
           tags: "",
           icon: "pen",
-          learnMore: "/contact?type=brand&service=brand-strategy",
+          learnMore: "/brief",
         },
         {
           id: "05",
@@ -194,7 +194,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           description: "High quality visuals designed specifically for brand marketing and advertising.",
           tags: "",
           icon: "camera",
-          learnMore: "/contact?type=brand&service=content-production",
+          learnMore: "/brief",
         },
         {
           id: "06",
@@ -202,7 +202,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           description: "We analyse results, refine strategy, and scale what works for your brand.",
           tags: "",
           icon: "chart",
-          learnMore: "/contact?type=brand&service=growth-performance",
+          learnMore: "/brief",
         },
       ],
       data_title: "About Beyond Vision",
@@ -237,7 +237,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       stats: [],
       why_title: "Why We Do It",
       why_text:
-        "Creators are driving culture—building audiences, shaping trends, and creating real impact. But too often, they don't see the full value of what they've built. Many are left managing everything alone—chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
+        "Creators are driving culture. They build audiences, shape trends, and create real impact. But too often, they don't see the full value of what they've built. Many are left managing everything alone: chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
     },
   },
   {
@@ -669,14 +669,14 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       hero_text_2: "",
       hero_image: "",
       intro_paragraphs: [
-        "Creators are driving culture—building audiences, shaping trends, and creating real impact.",
+        "Creators are driving culture. They build audiences, shape trends, and create real impact.",
         "But too often, they don't see the full value of what they've built.",
         "Many are left managing everything alone. Chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
         "It's inconsistent, time-consuming, and not built for long-term success.",
       ],
       mission_paragraphs: [
         "We built Beyond Vision to change that.",
-        "To give creators the structure, access, and backing they need to turn their audience into something scalable—something that generates consistent income and grows beyond platforms, trends, and one-off opportunities.",
+        "To give creators the structure, access, and backing they need to turn their audience into something scalable that generates consistent income and grows beyond platforms, trends, and one-off opportunities.",
       ],
       belief_cards: [],
       cta_text: "Build With Us",

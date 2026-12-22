@@ -1,1034 +1,486 @@
 "use client";
 
-import { useState, useEffect, Suspense, useMemo, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { getPageContent } from "@/lib/cms";
+// Creators: "Let's get you paid" (Xander, 2026-12-22). Replaces the old
+// three-step contact form. One question at a time, like the brand brief, and on
+// the right their own creator card fills in as they answer. It posts to the BV
+// dashboard (/api/site-brief, kind "creator"): #outreach, a phone ping and an
+// email to campaigns@ with everything below. Brands go to /brief.
 
-const BRIEF_ENDPOINT = process.env.NEXT_PUBLIC_BRIEF_ENDPOINT || "https://dash.beyondvisionltd.org/api/site-brief";
-import { CONTACT_EMAIL } from "@/lib/content-defaults";
-import {
-    TALENT_INTERESTS,
-    BRAND_INTERESTS,
-    BRAND_SERVICE_TO_INTEREST,
-    type ContactInterest,
-} from "@/lib/contact-interest-options";
-import { FormInput, FormTextarea } from "@/components/Form";
-import { CheckCircle2, Mail, ArrowRight, ArrowLeft, Send, Sparkles } from "lucide-react";
-import AmbientBackground from "@/components/AmbientBackground";
-import Navbar from "@/components/Navbar";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronUp, Paperclip, X } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import { CONTACT_EMAIL } from "@/lib/content-defaults";
+import { short } from "@/lib/deal-numbers";
+import { parseCount } from "@/lib/public-pages";
+import styles from "@/app/brief/brief.module.css";
+import own from "./apply.module.css";
 
-type ContactPageContent = {
-    hero_title: string;
-    hero_text: string;
-    success_title?: string;
-    success_text?: string;
-};
+const ENDPOINT = process.env.NEXT_PUBLIC_BRIEF_ENDPOINT || "https://dash.beyondvisionltd.org/api/site-brief";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MAX_FILES = 3;
+const MAX_BYTES = 12 * 1024 * 1024;
+const ACCEPT = ".pdf,.png,.jpg,.jpeg,.gif,.webp,.docx,.pptx,.xlsx";
 
-type GlobalContactContent = {
-    email: string;
-};
+const ADULT = ["Yes", "Not yet"];
+const NICHES = ["Comedy", "Lifestyle", "Beauty", "Fashion", "Family", "Couples", "Gaming", "Tech", "Fitness", "Food", "Music", "Education", "Something else"];
+const VIEWS = ["Under 10K", "10K to 50K", "50K to 100K", "100K to 500K", "500K to 1M", "Over 1M"];
+const VIEWS_TOP = [10e3, 50e3, 100e3, 500e3, 1e6, Infinity];
+const DEALS = ["Not yet", "One or two", "A few", "All the time"];
+const MANAGED = ["No", "Yes"];
+const HELP = ["More brand deals", "Better rates", "Getting paid on time", "Contracts and usage rights", "Replying to brands", "Planning my content", "Events and press", "Selling my own products"];
 
-const STEP_LABELS = ["DETAILS", "INTEREST", "MESSAGE"] as const;
-const STEP_HEADERS = [
-    "STEP_01 — CONTACT INFO",
-    "STEP_02 — WHAT YOU NEED",
-    "STEP_03 — YOUR MESSAGE",
+const PLATFORMS = [
+    { key: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@" },
+    { key: "instagram", label: "Instagram", url: "https://www.instagram.com/" },
+    { key: "youtube", label: "YouTube", url: "https://www.youtube.com/@" },
 ] as const;
+type PlatformKey = (typeof PLATFORMS)[number]["key"];
+
+type Attached = { name: string; size: number; data: string };
+type Answers = {
+    name: string;
+    based: string;
+    adult: string;
+    handles: Record<PlatformKey, string>;
+    followers: Record<PlatformKey, string>;
+    niches: string[];
+    views: string;
+    deals: string;
+    brands: string;
+    managed: string;
+    help: string[];
+    email: string;
+    phone: string;
+    note: string;
+};
+
+const EMPTY: Answers = {
+    name: "", based: "", adult: "",
+    handles: { tiktok: "", instagram: "", youtube: "" },
+    followers: { tiktok: "", instagram: "", youtube: "" },
+    niches: [], views: "", deals: "", brands: "", managed: "", help: [], email: "", phone: "", note: "",
+};
+
+const STEPS = [
+    { key: "name", q: "What do people call you?", hint: "Your real name or the one your audience knows." },
+    { key: "pages", q: "Where do you post?", hint: "Add the ones you use. One is enough." },
+    { key: "niches", q: "What sort of content do you make?", hint: "Pick a few. It tells us which brands fit you." },
+    { key: "views", q: "How many views do you usually get?", hint: "Think of your last 10 videos, not your best one." },
+    { key: "deals", q: "Worked with brands before?", hint: "It's fine if you haven't." },
+    { key: "help", q: "What would help you most?", hint: "Pick as many as you like." },
+    { key: "you", q: "Where can we reach you?", hint: "We look at every page ourselves before we reply." },
+] as const;
+
+// "https://www.tiktok.com/@ayee_shaad?lang=en" and "@ayee_shaad" both become "ayee_shaad".
+const handle = (v: string) => (v.trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() || "").replace(/^@/, "").replace(/\s+/g, "");
+const fmtSize = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 export default function ContactPage() {
     return (
         <Suspense
             fallback={
-                <div style={{ background: "var(--bv-bg-deep)", minHeight: "100vh" }}>
+                <div className={styles.page}>
                     {/* What Google reads before the form loads. Not shown on screen. */}
                     <div style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap" }}>
-                        <h1>Contact Beyond Vision</h1>
+                        <h1>Work with Beyond Vision</h1>
                         <p>
-                            Brands: plan a TikTok or Instagram creator campaign with us. Creators: apply to join our roster.
+                            Creators: tell us about your page and we bring you brand deals, negotiate your rate and make sure you get paid.
+                            Brands: <Link href="/brief">send a brief</Link> for a TikTok or Instagram creator campaign.
                             Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                         </p>
                     </div>
                 </div>
             }
         >
-            <ContactContent />
+            <CreatorForm />
         </Suspense>
     );
 }
 
-function ContactContent() {
-    const searchParams = useSearchParams();
-    const [userType, setUserType] = useState<"TALENT" | "BRAND">("TALENT");
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [submitError, setSubmitError] = useState("");
-    const [step, setStep] = useState(1);
-    const [selectedInterestIds, setSelectedInterestIds] = useState<Set<string>>(new Set());
+function CreatorForm() {
+    const params = useSearchParams();
+    const [a, setA] = useState<Answers>(EMPTY);
+    const [step, setStep] = useState(0);
+    const [dir, setDir] = useState(1);
+    const [files, setFiles] = useState<Attached[]>([]);
+    const [fileError, setFileError] = useState("");
+    const [error, setError] = useState("");
+    const [sending, setSending] = useState(false);
+    const [sent, setSent] = useState(false);
+    const [cardOpen, setCardOpen] = useState(false);
+    const [honey, setHoney] = useState("");
+    const loadedAt = useRef(0);
+    const fileInput = useRef<HTMLInputElement>(null);
 
-    const [pageContent, setPageContent] = useState<ContactPageContent>({
-        hero_title: "Let's Build Something",
-        hero_text:
-            "Contact our team about creator management, brand campaign access, partnerships, or public appearances. Tell us what you're looking for — pick a few options or write it in your own words.",
-        success_title: "Message Received.",
-        success_text: "Your enquiry has been sent to the Beyond Vision team. We will be in touch shortly.",
-    });
-
-    const [globalContent, setGlobalContent] = useState<GlobalContactContent>({
-        email: CONTACT_EMAIL,
-    });
-
-    const [formData, setFormData] = useState({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        interestOther: "",
-        inquiryDetails: "",
-        message: "",
-    });
-
-    const interestOptions: ContactInterest[] = useMemo(
-        () => (userType === "TALENT" ? TALENT_INTERESTS : BRAND_INTERESTS),
-        [userType]
-    );
-
-    const applyUrlPrefill = useCallback(() => {
-        const type = searchParams.get("type");
-        const service = searchParams.get("service");
-        const talent = searchParams.get("talent");
-
-        // Brands send a brief now (2026-12-16); every old "contact us" link for brands lands there.
-        if (type === "brand" || service || talent) {
+    useEffect(() => {
+        loadedAt.current = Date.now();
+        // Every old "contact us" link for brands still lands on the brief.
+        const talent = params.get("talent");
+        if (params.get("type") === "brand" || params.get("service") || talent) {
             window.location.replace(talent ? `/brief?talent=${encodeURIComponent(talent)}` : "/brief");
             return;
         }
+        // From the rate calculator: their usual views are already picked.
+        const views = Number(params.get("views"));
+        if (views > 0) setA((prev) => ({ ...prev, views: VIEWS[VIEWS_TOP.findIndex((top) => views < top)] || prev.views }));
+    }, [params]);
 
-        if (type === "brand") setUserType("BRAND");
-        else if (type === "talent" || type === "creator") setUserType("TALENT");
+    const set = <K extends keyof Answers>(k: K, v: Answers[K]) => { setA((prev) => ({ ...prev, [k]: v })); setError(""); };
+    const setPage = (part: "handles" | "followers", key: PlatformKey, v: string) => { setA((prev) => ({ ...prev, [part]: { ...prev[part], [key]: v } })); setError(""); };
+    const toggle = (k: "niches" | "help", v: string) => setA((prev) => ({ ...prev, [k]: prev[k].includes(v) ? prev[k].filter((x) => x !== v) : [...prev[k], v] }));
 
-        if (service) {
-            const interestId = BRAND_SERVICE_TO_INTEREST[service];
-            if (interestId) {
-                setUserType("BRAND");
-                setSelectedInterestIds(new Set([interestId]));
-            }
-        }
+    const pages = PLATFORMS.map((p) => ({ ...p, handle: handle(a.handles[p.key]), count: a.followers[p.key].trim() })).filter((p) => p.handle);
+    const done = useMemo<Record<string, boolean>>(() => ({
+        name: !!a.name.trim() && !!a.adult,
+        pages: PLATFORMS.some((p) => handle(a.handles[p.key])),
+        niches: a.niches.length > 0,
+        views: !!a.views,
+        deals: !!a.deals,
+        help: a.help.length > 0,
+        you: EMAIL_RE.test(a.email.trim()),
+    }), [a]);
+    const doneCount = Object.values(done).filter(Boolean).length;
+    const key = STEPS[step].key;
+    const last = step === STEPS.length - 1;
+    // Needed: who they are, one page to look at, and an email. The rest can be skipped.
+    const missing = (k: string) =>
+        done[k] ? "" : k === "name" ? (a.name.trim() ? "Tell us if you're 18 or over." : "Add your name to carry on.") : k === "pages" ? "Add at least one page so we can have a look." : k === "you" ? "Add an email we can reply to." : "";
 
-        if (talent) {
-            setUserType("BRAND");
-            setSelectedInterestIds((prev) => new Set([...prev, "roster-access"]));
-            setFormData((prev) => ({
-                ...prev,
-                inquiryDetails:
-                    prev.inquiryDetails ||
-                    `Interested in working with ${decodeURIComponent(talent)}.`,
-            }));
-        }
-    }, [searchParams]);
-
-    useEffect(() => {
-        applyUrlPrefill();
-    }, [applyUrlPrefill]);
-
-    useEffect(() => {
-        const fetchContent = async () => {
-            const data = await getPageContent("contact");
-            if (data) {
-                let heroText = data.hero_text as string | undefined;
-                if (typeof heroText === "string" && heroText.includes("performance desk")) {
-                    heroText =
-                        "Contact our team about creator management, brand campaign access, partnerships, or public appearances.";
-                }
-                setPageContent((prev) => ({
-                    ...prev,
-                    ...data,
-                    hero_text: heroText || prev.hero_text,
-                }));
-            }
-            const global = await getPageContent("global");
-            if (global?.email) {
-                setGlobalContent((prev) => ({ ...prev, email: global.email as string }));
-            }
-        };
-        fetchContent();
-    }, []);
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
+    const go = (to: number) => {
+        setDir(to > step ? 1 : -1);
+        setStep(Math.max(0, Math.min(STEPS.length - 1, to)));
+        setError("");
+        if (window.innerWidth <= 980) window.scrollTo({ top: 0 });
+    };
+    const next = () => {
+        const why = missing(key);
+        if (why) return setError(why);
+        go(step + 1);
     };
 
-    const toggleInterest = (id: string) => {
-        setSelectedInterestIds((prev) => {
-            const next = new Set(prev);
-            if (next.has(id)) next.delete(id);
-            else next.add(id);
-            return next;
-        });
+    const addFiles = async (list: FileList | File[]) => {
+        setFileError("");
+        const incoming = Array.from(list);
+        const room = MAX_FILES - files.length;
+        if (room <= 0) return setFileError(`Up to ${MAX_FILES} files.`);
+        const take = incoming.slice(0, room);
+        if ([...files, ...take].reduce((n, f) => n + f.size, 0) > MAX_BYTES) return setFileError("Files are over 12 MB together. Put a link in your note instead.");
+        const read = await Promise.all(
+            take.map((f) => new Promise<Attached>((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve({ name: f.name || "screenshot.png", size: f.size, data: String(r.result) });
+                r.onerror = () => reject(r.error);
+                r.readAsDataURL(f);
+            }))
+        ).catch(() => null);
+        if (!read) return setFileError("Couldn't read that file. Try another.");
+        setFiles((prev) => [...prev, ...read]);
+        if (incoming.length > room) setFileError(`Up to ${MAX_FILES} files.`);
     };
 
-    const switchUserType = (type: "TALENT" | "BRAND") => {
-        if (type === "BRAND") {
-            window.location.href = "/brief";
-            return;
+    const send = async () => {
+        const gap = STEPS.findIndex((s) => missing(s.key));
+        if (gap >= 0) {
+            const why = missing(STEPS[gap].key);
+            if (gap !== step) go(gap);
+            return setError(why);
         }
-        setUserType(type);
-        setStep(1);
-        setSelectedInterestIds(new Set());
-        setFormData((prev) => ({ ...prev, interestOther: "" }));
-    };
-
-    const selectedLabels = interestOptions
-        .filter((o) => selectedInterestIds.has(o.id))
-        .map((o) => o.label);
-
-    const hasOtherSelected = selectedInterestIds.has("other");
-    const writtenDetail =
-        formData.inquiryDetails.trim().length >= 10 || formData.message.trim().length >= 10;
-
-    const isStepValid = () => {
-        if (step === 1) {
-            return (
-                formData.firstName.trim() !== "" &&
-                formData.lastName.trim() !== "" &&
-                formData.email.includes("@") &&
-                formData.phone.trim() !== ""
-            );
-        }
-        if (step === 2) {
-            if (selectedInterestIds.size === 0) return false;
-            if (hasOtherSelected && !formData.interestOther.trim()) return false;
-            return true;
-        }
-        if (step === 3) {
-            return writtenDetail;
-        }
-        return true;
-    };
-
-    const handleFinalSubmit = async () => {
-        if (!isStepValid()) return;
-        setIsSubmitting(true);
-        setSubmitError("");
-        // Goes to the BV dashboard (#outreach + a phone ping). The old Firebase
-        // write never worked on the live site: it had no Firebase project.
+        setSending(true);
+        setError("");
+        // The dashboard passes "message" on as it is, so every answer goes in as a line.
+        const line = (label: string, v: string) => (v ? `${label}: ${v}` : "");
+        const message = [
+            ...pages.map((p) => line(p.label, `${p.url}${p.handle}${p.count ? ` (${p.count} followers)` : ""}`)),
+            line("Makes", a.niches.join(", ")),
+            line("Usual views", a.views),
+            line("Brand deals so far", a.deals),
+            line("Brands", a.brands.trim()),
+            line("Has a manager", a.managed),
+            line("Based in", a.based.trim()),
+            line("18 or over", a.adult),
+            a.note.trim() ? `\n${a.note.trim().slice(0, 1800)}` : "",
+        ].filter(Boolean).join("\n");
         try {
-            const res = await fetch(BRIEF_ENDPOINT, {
+            const res = await fetch(ENDPOINT, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    kind: "creator",
-                    name: `${formData.firstName} ${formData.lastName}`.trim(),
-                    email: formData.email,
-                    phone: formData.phone,
-                    interests: [...selectedLabels, hasOtherSelected ? formData.interestOther.trim() : ""].filter((x) => x && x !== "Something else"),
-                    message: [formData.inquiryDetails.trim(), formData.message.trim()].filter(Boolean).join("\n\n"),
+                    kind: "creator", name: a.name.trim(), email: a.email.trim(), phone: a.phone.trim(), interests: a.help, message, files,
+                    website_url_2: honey, t: Date.now() - loadedAt.current,
                 }),
             });
             const out = await res.json().catch(() => ({}));
             if (!res.ok || !out.ok) throw new Error(out.error || "");
-            setIsSubmitted(true);
+            setSent(true);
+            setCardOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (e) {
-            setSubmitError((e instanceof Error && e.message) || `Could not submit. Email us at ${globalContent.email}.`);
+            const why = e instanceof Error && !(e instanceof TypeError) ? e.message : "";
+            setError(why || `That didn't send. Email it to ${CONTACT_EMAIL} and we'll pick it up.`);
         } finally {
-            setIsSubmitting(false);
+            setSending(false);
         }
     };
 
-    const totalSteps = 3;
-    const progress = (step / totalSteps) * 100;
+    const onKey = (e: React.KeyboardEvent) => {
+        if (e.key === "Enter" && e.target instanceof HTMLInputElement) {
+            e.preventDefault();
+            if (last) send();
+            else next();
+        }
+    };
+
+    const card = <CreatorCard a={a} pages={pages} done={doneCount / STEPS.length} />;
 
     return (
-        <div
-            className="contact-page"
-            style={{
-                height: "100vh",
-                background: "var(--bv-bg-deep)",
-                color: "#F5F5F5",
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-                position: "relative",
-            }}
-        >
-            <AmbientBackground />
+        <main className={styles.page}>
             <Navbar />
-
-            <div
-                className="contact-shell"
-                style={{
-                    flex: 1,
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    overflow: "hidden",
-                    position: "relative",
-                    zIndex: 10,
-                }}
-            >
-                <div
-                    className="contact-intro-panel"
-                    style={{
-                        padding: "4rem 5rem",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        borderRight: "1px solid rgba(255,255,255,0.05)",
-                    }}
-                >
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <div
-                            style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "0.6rem",
-                                background: "rgba(74,222,128,0.08)",
-                                color: "#4ade80",
-                                padding: "0.5rem 1.2rem",
-                                borderRadius: "100px",
-                                fontSize: "0.7rem",
-                                fontWeight: 900,
-                                letterSpacing: "2px",
-                                marginBottom: "2.5rem",
-                                border: "1px solid rgba(74,222,128,0.2)",
-                            }}
-                        >
-                            <Sparkles size={12} />
-                            DON&apos;T BE SHY
-                        </div>
-
-                        <h1
-                            style={{
-                                fontSize: "clamp(2.8rem, 5vw, 5rem)",
-                                fontWeight: 900,
-                                lineHeight: 0.9,
-                                textTransform: "uppercase",
-                                letterSpacing: "-0.04em",
-                                marginBottom: "2rem",
-                            }}
-                        >
-                            {pageContent.hero_title}
-                            <span style={{ color: "var(--accent)" }}>.</span>
-                        </h1>
-
-                        <p
-                            style={{
-                                fontSize: "1rem",
-                                color: "rgba(255,255,255,0.4)",
-                                maxWidth: "420px",
-                                lineHeight: 1.7,
-                                marginBottom: "3.5rem",
-                            }}
-                        >
-                            {pageContent.hero_text}
-                        </p>
-
-                        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                            <a
-                                className="contact-email-link"
-                                href={`mailto:${globalContent.email}`}
-                                style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: "1rem",
-                                    padding: "1.2rem 2rem",
-                                    background: "rgba(255,255,255,0.04)",
-                                    border: "1px solid rgba(255,255,255,0.08)",
-                                    borderRadius: "16px",
-                                    color: "#fff",
-                                    fontWeight: 900,
-                                    fontSize: "0.9rem",
-                                    textDecoration: "none",
-                                    transition: "background 0.2s ease",
-                                    cursor: "pointer",
-                                }}
-                                onMouseEnter={(e) => {
-                                    e.currentTarget.style.background = "rgba(255,255,255,0.07)";
-                                }}
-                                onMouseLeave={(e) => {
-                                    e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        width: "36px",
-                                        height: "36px",
-                                        background: "rgba(255,246,117,0.1)",
-                                        borderRadius: "10px",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                    }}
-                                >
-                                    <Mail size={16} color="var(--accent)" />
-                                </div>
-                                {globalContent.email}
-                            </a>
-                        </div>
-
-                        {!isSubmitted && (
-                            <div
-                                className="contact-progress"
-                                style={{
-                                    marginTop: "4rem",
-                                    display: "flex",
-                                    gap: "1rem",
-                                    alignItems: "center",
-                                }}
-                            >
-                                {[1, 2, 3].map((s) => (
-                                    <div
-                                        key={s}
-                                        style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
-                                    >
-                                        <div
-                                            style={{
-                                                width: "28px",
-                                                height: "28px",
-                                                borderRadius: "50%",
-                                                display: "flex",
-                                                alignItems: "center",
-                                                justifyContent: "center",
-                                                fontSize: "0.7rem",
-                                                fontWeight: 900,
-                                                transition: "all 0.3s ease",
-                                                background:
-                                                    step >= s ? "var(--accent)" : "rgba(255,255,255,0.06)",
-                                                color: step >= s ? "#000" : "rgba(255,255,255,0.3)",
-                                                border:
-                                                    step === s ? "none" : "1px solid rgba(255,255,255,0.1)",
-                                            }}
-                                        >
-                                            {s}
-                                        </div>
-                                        {s < 3 && (
-                                            <div
-                                                style={{
-                                                    width: "24px",
-                                                    height: "1px",
-                                                    background:
-                                                        step > s ? "var(--accent)" : "rgba(255,255,255,0.1)",
-                                                    transition: "all 0.3s ease",
-                                                }}
-                                            />
-                                        )}
-                                    </div>
+            <div className={styles.shell}>
+                <section className={styles.ask} onKeyDown={onKey}>
+                    {sent ? (
+                        <motion.div className={styles.done} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+                            <h1 className={styles.q}>Nice to meet you, {a.name.trim().split(/\s+/)[0]}.</h1>
+                            <p className={styles.lead}>
+                                Cory and Xander have your page now. We&apos;ll have a look and reply to <strong>{a.email}</strong>.
+                            </p>
+                            <div className={styles.doneActions}>
+                                <Link href="/case-studies" className={styles.primary}>See what we&apos;ve done <ArrowUpRight size={18} /></Link>
+                                <Link href="/blog/how-much-should-a-creator-charge-for-a-brand-deal" className={styles.ghost}>What to charge brands</Link>
+                            </div>
+                        </motion.div>
+                    ) : (
+                        <>
+                            <div className={own.switch}>
+                                <span>I&apos;m a creator</span>
+                                <Link href="/brief">I&apos;m a brand</Link>
+                            </div>
+                            <div className={styles.meter} aria-hidden>
+                                {STEPS.map((s, i) => (
+                                    <button key={s.key} type="button" tabIndex={-1} onClick={() => go(i)}
+                                        className={`${styles.tick} ${i === step ? styles.tickNow : ""} ${done[s.key] ? styles.tickDone : ""}`} />
                                 ))}
-                                <span
-                                    style={{
-                                        fontSize: "0.7rem",
-                                        fontWeight: 900,
-                                        color: "rgba(255,255,255,0.3)",
-                                        letterSpacing: "2px",
-                                        marginLeft: "0.5rem",
-                                    }}
-                                >
-                                    {STEP_LABELS[step - 1]}
-                                </span>
                             </div>
-                        )}
-                    </motion.div>
-                </div>
+                            <p className={own.intro}>{step === 0 ? "Let's get you paid brand deals. Takes about two minutes." : `${step + 1} of ${STEPS.length}`}</p>
 
-                <div
-                    className="contact-form-panel"
-                    style={{
-                        padding: "4rem 5rem",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "center",
-                        overflowY: "auto",
-                    }}
-                >
-                    {!isSubmitted && (
-                        <div
-                            className="contact-type-toggle"
-                            style={{
-                                display: "flex",
-                                background: "rgba(255,255,255,0.04)",
-                                padding: "0.4rem",
-                                borderRadius: "14px",
-                                border: "1px solid rgba(255,255,255,0.08)",
-                                marginBottom: "3rem",
-                                width: "fit-content",
-                                position: "relative",
-                            }}
-                        >
-                            <motion.div
-                                animate={{ x: userType === "TALENT" ? 0 : "100%" }}
-                                transition={{ type: "spring", stiffness: 400, damping: 35 }}
-                                style={{
-                                    position: "absolute",
-                                    top: "0.4rem",
-                                    left: "0.4rem",
-                                    width: "calc(50% - 0.4rem)",
-                                    height: "calc(100% - 0.8rem)",
-                                    background: "var(--accent)",
-                                    borderRadius: "10px",
-                                    zIndex: 1,
-                                }}
-                            />
-                            <button
-                                type="button"
-                                onClick={() => switchUserType("TALENT")}
-                                style={{
-                                    padding: "0.8rem 2.5rem",
-                                    borderRadius: "10px",
-                                    border: "none",
-                                    background: "none",
-                                    fontWeight: 900,
-                                    fontSize: "0.75rem",
-                                    cursor: "pointer",
-                                    position: "relative",
-                                    zIndex: 2,
-                                    color: userType === "TALENT" ? "#000" : "rgba(255,255,255,0.4)",
-                                    letterSpacing: "1px",
-                                    textTransform: "uppercase",
-                                }}
-                            >
-                                FOR CREATORS
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => switchUserType("BRAND")}
-                                style={{
-                                    padding: "0.8rem 2.5rem",
-                                    borderRadius: "10px",
-                                    border: "none",
-                                    background: "none",
-                                    fontWeight: 900,
-                                    fontSize: "0.75rem",
-                                    cursor: "pointer",
-                                    position: "relative",
-                                    zIndex: 2,
-                                    color: userType === "BRAND" ? "#000" : "rgba(255,255,255,0.4)",
-                                    letterSpacing: "1px",
-                                    textTransform: "uppercase",
-                                }}
-                            >
-                                FOR BRANDS
-                            </button>
-                        </div>
-                    )}
-
-                    {!isSubmitted && (
-                        <div style={{ marginBottom: "3rem" }}>
-                            <div
-                                style={{
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    marginBottom: "0.75rem",
-                                }}
-                            >
-                                <span
-                                    style={{
-                                        fontSize: "0.7rem",
-                                        fontWeight: 900,
-                                        color: "var(--accent)",
-                                        letterSpacing: "2px",
-                                    }}
-                                >
-                                    {STEP_HEADERS[step - 1]}
-                                </span>
-                                <span
-                                    style={{
-                                        fontSize: "0.7rem",
-                                        fontWeight: 900,
-                                        color: "rgba(255,255,255,0.25)",
-                                    }}
-                                >
-                                    {Math.round(progress)}%
-                                </span>
-                            </div>
-                            <div
-                                style={{
-                                    height: "2px",
-                                    background: "rgba(255,255,255,0.06)",
-                                    borderRadius: "10px",
-                                    overflow: "hidden",
-                                }}
-                            >
+                            <AnimatePresence mode="wait" custom={dir}>
                                 <motion.div
-                                    animate={{ width: `${progress}%` }}
-                                    transition={{ duration: 0.4 }}
-                                    style={{
-                                        height: "100%",
-                                        background: "var(--accent)",
-                                        borderRadius: "10px",
-                                    }}
-                                />
-                            </div>
-                        </div>
-                    )}
+                                    key={step}
+                                    custom={dir}
+                                    initial={{ opacity: 0, y: dir * 24 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: dir * -24 }}
+                                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                                    className={styles.stepBody}
+                                >
+                                    <h1 className={styles.q}>{STEPS[step].q}</h1>
+                                    <p className={styles.hint}>{STEPS[step].hint}</p>
 
-                    <AnimatePresence mode="wait">
-                        {isSubmitted ? (
-                            <motion.div
-                                key="success"
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                style={{ textAlign: "center", padding: "2rem 0" }}
-                            >
-                                <div
-                                    style={{
-                                        width: "80px",
-                                        height: "80px",
-                                        background: "rgba(74,222,128,0.08)",
-                                        borderRadius: "50%",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        margin: "0 auto 2rem",
-                                        border: "1px solid #4ade80",
-                                    }}
-                                >
-                                    <CheckCircle2 size={36} color="#4ade80" />
-                                </div>
-                                <h2
-                                    style={{
-                                        fontSize: "2.5rem",
-                                        fontWeight: 900,
-                                        textTransform: "uppercase",
-                                        marginBottom: "1rem",
-                                        lineHeight: 1,
-                                    }}
-                                >
-                                    {pageContent.success_title}
-                                </h2>
-                                <p
-                                    style={{
-                                        color: "rgba(255,255,255,0.45)",
-                                        fontSize: "1rem",
-                                        lineHeight: 1.7,
-                                        maxWidth: "380px",
-                                        margin: "0 auto 3rem",
-                                    }}
-                                >
-                                    {pageContent.success_text}
-                                </p>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        window.location.href = "/";
-                                    }}
-                                    style={{
-                                        background: "var(--accent)",
-                                        color: "#000",
-                                        padding: "1.1rem 3rem",
-                                        borderRadius: "100px",
-                                        border: "none",
-                                        fontWeight: 900,
-                                        fontSize: "0.85rem",
-                                        textTransform: "uppercase",
-                                        cursor: "pointer",
-                                        letterSpacing: "1px",
-                                    }}
-                                >
-                                    RETURN HOME
-                                </button>
-                            </motion.div>
-                        ) : (
-                            <motion.div
-                                key={`${userType}-${step}`}
-                                initial={{ opacity: 0, x: 30 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -30 }}
-                                transition={{ duration: 0.25 }}
-                                style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}
-                            >
-                                {step === 1 && (
-                                    <>
-                                        <div
-                                            className="contact-name-grid"
-                                            style={{
-                                                display: "grid",
-                                                gridTemplateColumns: "1fr 1fr",
-                                                gap: "1.5rem",
-                                            }}
-                                        >
-                                            <FormInput
-                                                label="First Name"
-                                                name="firstName"
-                                                value={formData.firstName}
-                                                onChange={handleInputChange}
-                                                placeholder="JOHN"
-                                            />
-                                            <FormInput
-                                                label="Last Name"
-                                                name="lastName"
-                                                value={formData.lastName}
-                                                onChange={handleInputChange}
-                                                placeholder="DOE"
-                                            />
-                                        </div>
-                                        <FormInput
-                                            label="Email Address"
-                                            name="email"
-                                            value={formData.email}
-                                            onChange={handleInputChange}
-                                            type="email"
-                                            placeholder="YOUR@EMAIL.COM"
-                                        />
-                                        <FormInput
-                                            label="Phone Number"
-                                            name="phone"
-                                            value={formData.phone}
-                                            onChange={handleInputChange}
-                                            type="tel"
-                                            placeholder="+44 000 000 000"
-                                        />
-                                    </>
-                                )}
-
-                                {step === 2 && (
-                                    <>
-                                        <div>
-                                            <p
-                                                style={{
-                                                    fontSize: "0.75rem",
-                                                    fontWeight: 900,
-                                                    color: "var(--bv-muted)",
-                                                    marginBottom: "0.35rem",
-                                                    textTransform: "uppercase",
-                                                    letterSpacing: "0.12em",
-                                                }}
-                                            >
-                                                What are you looking for?
-                                            </p>
-                                            <p
-                                                style={{
-                                                    fontSize: "0.85rem",
-                                                    color: "rgba(255,255,255,0.4)",
-                                                    margin: "0 0 1.25rem",
-                                                    lineHeight: 1.5,
-                                                }}
-                                            >
-                                                Select everything that applies — you can add more detail below.
-                                            </p>
-                                            <div
-                                                style={{
-                                                    display: "flex",
-                                                    flexWrap: "wrap",
-                                                    gap: "0.65rem",
-                                                }}
-                                            >
-                                                {interestOptions.map((option) => {
-                                                    const selected = selectedInterestIds.has(option.id);
-                                                    return (
-                                                        <button
-                                                            key={option.id}
-                                                            type="button"
-                                                            onClick={() => toggleInterest(option.id)}
-                                                            style={{
-                                                                padding: "0.75rem 1.15rem",
-                                                                borderRadius: "100px",
-                                                                border: selected
-                                                                    ? "1px solid var(--accent)"
-                                                                    : "1px solid rgba(255,255,255,0.12)",
-                                                                background: selected
-                                                                    ? "rgba(255,246,117,0.15)"
-                                                                    : "rgba(255,255,255,0.04)",
-                                                                color: selected ? "#fff" : "rgba(255,255,255,0.55)",
-                                                                fontSize: "0.72rem",
-                                                                fontWeight: 800,
-                                                                letterSpacing: "0.04em",
-                                                                textTransform: "uppercase",
-                                                                cursor: "pointer",
-                                                                transition: "border-color 0.2s, background 0.2s",
-                                                            }}
-                                                        >
-                                                            {option.label}
-                                                        </button>
-                                                    );
-                                                })}
+                                    {key === "name" && (
+                                        <>
+                                            <div className={styles.twoUp}>
+                                                <label className={styles.field}>
+                                                    <span>Your name</span>
+                                                    <input value={a.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" maxLength={80} />
+                                                </label>
+                                                <label className={styles.field}>
+                                                    <span>Based in <em>optional</em></span>
+                                                    <input value={a.based} onChange={(e) => set("based", e.target.value)} placeholder="City or country" maxLength={60} />
+                                                </label>
                                             </div>
-                                            {selectedInterestIds.size === 0 && (
-                                                <p
-                                                    style={{
-                                                        marginTop: "0.75rem",
-                                                        fontSize: "0.8rem",
-                                                        color: "rgba(255,255,255,0.35)",
-                                                    }}
-                                                >
-                                                    Pick at least one option to continue.
-                                                </p>
+                                            <p className={own.sub}>Are you 18 or over?</p>
+                                            <Chips label="Are you 18 or over?" options={ADULT} on={[a.adult]} onPick={(v) => set("adult", v)} />
+                                            {a.adult === "Not yet" && (
+                                                <p className={own.aside}>No problem. Do this with a parent or guardian, and use their email at the end so we can speak to them.</p>
                                             )}
-                                        </div>
-
-                                        {hasOtherSelected && (
-                                            <FormInput
-                                                label="Describe what you need"
-                                                name="interestOther"
-                                                value={formData.interestOther}
-                                                onChange={handleInputChange}
-                                                placeholder="E.G. PODCAST TOUR, LONG-TERM RETAINER..."
-                                            />
-                                        )}
-
-                                        <FormTextarea
-                                            label="Tell us more (optional)"
-                                            name="inquiryDetails"
-                                            value={formData.inquiryDetails}
-                                            onChange={handleInputChange}
-                                            placeholder="Goals, timelines, platforms, budget range — anything that helps us route your enquiry."
-                                            style={{ minHeight: "120px", textTransform: "none" }}
-                                        />
-                                    </>
-                                )}
-
-                                {step === 3 && (
-                                    <>
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: "1rem",
-                                                padding: "1.2rem 1.5rem",
-                                                background: "rgba(255,246,117,0.04)",
-                                                border: "1px solid rgba(255,246,117,0.12)",
-                                                borderRadius: "14px",
-                                            }}
-                                        >
-                                            <Send size={18} color="var(--accent)" />
-                                            <p
-                                                style={{
-                                                    fontSize: "0.85rem",
-                                                    color: "rgba(255,255,255,0.5)",
-                                                    margin: 0,
-                                                    lineHeight: 1.5,
-                                                }}
-                                            >
-                                                {formData.inquiryDetails.trim().length >= 10
-                                                    ? "Add anything else below, or send as-is."
-                                                    : "Almost there — add a short note about what you need (min. 10 characters), unless you already wrote enough on the previous step."}
-                                            </p>
-                                        </div>
-                                        {selectedLabels.length > 0 && (
-                                            <div
-                                                style={{
-                                                    display: "flex",
-                                                    flexWrap: "wrap",
-                                                    gap: "0.5rem",
-                                                }}
-                                            >
-                                                {selectedLabels.map((label) => (
-                                                    <span
-                                                        key={label}
-                                                        style={{
-                                                            fontSize: "0.65rem",
-                                                            fontWeight: 800,
-                                                            letterSpacing: "0.06em",
-                                                            textTransform: "uppercase",
-                                                            padding: "0.4rem 0.75rem",
-                                                            borderRadius: "100px",
-                                                            background: "rgba(255,255,255,0.06)",
-                                                            color: "rgba(255,255,255,0.45)",
-                                                        }}
-                                                    >
-                                                        {label}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-                                        <FormTextarea
-                                            label="Your message"
-                                            name="message"
-                                            value={formData.message}
-                                            onChange={handleInputChange}
-                                            placeholder="HOW CAN WE HELP? (MIN. 10 CHARS IF YOU SKIPPED THE PREVIOUS BOX)"
-                                            style={{ textTransform: "none" }}
-                                        />
-                                        {submitError && (
-                                            <p
-                                                style={{
-                                                    color: "#fca5a5",
-                                                    fontSize: "0.85rem",
-                                                    lineHeight: 1.5,
-                                                }}
-                                            >
-                                                {submitError}
-                                            </p>
-                                        )}
-                                    </>
-                                )}
-
-                                <div
-                                    className="contact-form-actions"
-                                    style={{
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        alignItems: "center",
-                                        paddingTop: "0.5rem",
-                                    }}
-                                >
-                                    {step > 1 ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setStep(step - 1)}
-                                            style={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: "0.5rem",
-                                                background: "none",
-                                                border: "none",
-                                                color: "rgba(255,255,255,0.35)",
-                                                fontSize: "0.8rem",
-                                                fontWeight: 900,
-                                                letterSpacing: "2px",
-                                                cursor: "pointer",
-                                                textTransform: "uppercase",
-                                            }}
-                                        >
-                                            <ArrowLeft size={14} /> BACK
-                                        </button>
-                                    ) : (
-                                        <div />
+                                        </>
                                     )}
-                                    <button
-                                        type="button"
-                                        disabled={!isStepValid() || isSubmitting}
-                                        onClick={() => (step < 3 ? setStep(step + 1) : handleFinalSubmit())}
-                                        style={{
-                                            display: "flex",
-                                            alignItems: "center",
-                                            gap: "0.6rem",
-                                            padding: "1rem 2.5rem",
-                                            borderRadius: "100px",
-                                            border: "none",
-                                            fontWeight: 900,
-                                            fontSize: "0.85rem",
-                                            letterSpacing: "1.5px",
-                                            cursor: isStepValid() ? "pointer" : "not-allowed",
-                                            textTransform: "uppercase",
-                                            transition: "background 0.3s ease, color 0.3s ease",
-                                            background: isStepValid()
-                                                ? "var(--accent)"
-                                                : "rgba(255,255,255,0.05)",
-                                            color: isStepValid() ? "#000" : "rgba(255,255,255,0.2)",
-                                            opacity: isSubmitting ? 0.7 : 1,
-                                        }}
-                                    >
-                                        {isSubmitting
-                                            ? "SENDING..."
-                                            : step === 3
-                                              ? "SEND MESSAGE"
-                                              : "CONTINUE"}
-                                        {!isSubmitting && <ArrowRight size={15} />}
+
+                                    {key === "pages" && (
+                                        <div className={own.platforms}>
+                                            {PLATFORMS.map((p) => (
+                                                <div key={p.key} className={own.platform}>
+                                                    <label className={styles.field}>
+                                                        <span>{p.label}</span>
+                                                        <input value={a.handles[p.key]} onChange={(e) => setPage("handles", p.key, e.target.value)} onBlur={(e) => { const h = handle(e.target.value); if (h) setPage("handles", p.key, `@${h}`); }} placeholder="@yourname" maxLength={160} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+                                                    </label>
+                                                    <label className={styles.field}>
+                                                        <span>Followers</span>
+                                                        <input value={a.followers[p.key]} onChange={(e) => setPage("followers", p.key, e.target.value)} placeholder="120K" maxLength={12} aria-label={`${p.label} followers`} />
+                                                    </label>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {key === "niches" && <Chips label="What you make" options={NICHES} on={a.niches} onPick={(v) => toggle("niches", v)} multi />}
+
+                                    {key === "views" && (
+                                        <Chips label="Usual views" options={VIEWS} on={[a.views]} onPick={(v) => { set("views", v); window.setTimeout(() => go(step + 1), 320); }} />
+                                    )}
+
+                                    {key === "deals" && (
+                                        <>
+                                            <Chips label="Brand deals so far" options={DEALS} on={[a.deals]} onPick={(v) => set("deals", v)} />
+                                            {a.deals && a.deals !== "Not yet" && (
+                                                <label className={`${styles.field} ${styles.fieldGap}`}>
+                                                    <span>Which ones? <em>optional</em></span>
+                                                    <input value={a.brands} onChange={(e) => set("brands", e.target.value)} placeholder="Shein, Duolingo" maxLength={200} />
+                                                </label>
+                                            )}
+                                            <p className={own.sub}>Do you have a manager already?</p>
+                                            <Chips label="Do you have a manager already?" options={MANAGED} on={[a.managed]} onPick={(v) => set("managed", v)} />
+                                        </>
+                                    )}
+
+                                    {key === "help" && <Chips label="What would help" options={HELP} on={a.help} onPick={(v) => toggle("help", v)} multi />}
+
+                                    {key === "you" && (
+                                        <div className={styles.fields}>
+                                            <div className={styles.twoUp}>
+                                                <label className={styles.field}>
+                                                    <span>{a.adult === "Not yet" ? "Parent or guardian's email" : "Email"}</span>
+                                                    <input type="email" value={a.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" maxLength={120} />
+                                                </label>
+                                                <label className={styles.field}>
+                                                    <span>WhatsApp or phone <em>optional</em></span>
+                                                    <input type="tel" value={a.phone} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" maxLength={40} />
+                                                </label>
+                                            </div>
+                                            <div className={styles.field}>
+                                                <span>Anything else <em>optional</em></span>
+                                                <div
+                                                    className={styles.noteBox}
+                                                    onDragOver={(e) => e.preventDefault()}
+                                                    onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); }}
+                                                >
+                                                    <textarea
+                                                        value={a.note}
+                                                        onChange={(e) => set("note", e.target.value)}
+                                                        onPaste={(e) => {
+                                                            const pasted = Array.from(e.clipboardData.files || []);
+                                                            if (pasted.length) { e.preventDefault(); addFiles(pasted); }
+                                                        }}
+                                                        rows={4}
+                                                        maxLength={1800}
+                                                        aria-label="Anything else"
+                                                        placeholder="Dream brands, what you charge now, your best video. A screenshot of your last 30 days of analytics helps a lot. Paste it or drop it here."
+                                                    />
+                                                    <div className={styles.noteFoot}>
+                                                        <button type="button" className={styles.attach} onClick={() => fileInput.current?.click()}><Paperclip size={15} /> Attach</button>
+                                                        <span className={styles.attachHint}>Screenshots or a media kit. Up to 3.</span>
+                                                        <input ref={fileInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
+                                                    </div>
+                                                    {files.length > 0 && (
+                                                        <ul className={styles.fileList}>
+                                                            {files.map((f, i) => (
+                                                                <li key={i}>
+                                                                    <span>{f.name}</span>
+                                                                    <em>{fmtSize(f.size)}</em>
+                                                                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}><X size={14} /></button>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+                                                </div>
+                                                {fileError && <p className={styles.err}>{fileError}</p>}
+                                            </div>
+                                            <input className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden value={honey} onChange={(e) => setHoney(e.target.value)} name="website_url_2" />
+                                        </div>
+                                    )}
+                                </motion.div>
+                            </AnimatePresence>
+
+                            {error && <p className={styles.err} role="alert">{error}</p>}
+
+                            <div className={styles.nav}>
+                                {step > 0 ? (
+                                    <button type="button" className={styles.back} onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</button>
+                                ) : <span />}
+                                {last ? (
+                                    <button type="button" className={styles.primary} disabled={sending} onClick={send}>
+                                        {sending ? "Sending…" : "Send it to us"} {!sending && <ArrowUpRight size={18} />}
                                     </button>
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </div>
+                                ) : (
+                                    <button type="button" className={styles.primary} onClick={next}>
+                                        {!done[key] && !missing(key) ? "Skip" : "Continue"} <ArrowRight size={18} />
+                                    </button>
+                                )}
+                            </div>
+                            <p className={styles.alt}>
+                                <span>Rather email? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span>
+                            </p>
+                        </>
+                    )}
+                </section>
+
+                <aside className={styles.paperCol}>{card}</aside>
             </div>
-            <style jsx>{`
-                @media (max-width: 1024px) {
-                    .contact-page {
-                        height: auto !important;
-                        min-height: 100dvh !important;
-                        overflow: visible !important;
-                    }
 
-                    .contact-shell {
-                        display: flex !important;
-                        flex-direction: column !important;
-                        overflow: visible !important;
-                        padding-top: 6.5rem;
-                    }
+            {/* Phone: the card lives in a bar along the bottom and opens over the page. */}
+            {!sent && (
+                <div className={styles.dock}>
+                    <button type="button" className={styles.dockBar} onClick={() => setCardOpen(true)}>
+                        <span>Your creator card</span>
+                        <span className={styles.dockCount}>{doneCount} of {STEPS.length}</span>
+                        <ChevronUp size={18} />
+                    </button>
+                </div>
+            )}
+            <AnimatePresence>
+                {cardOpen && (
+                    <motion.div className={styles.sheet} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCardOpen(false)}>
+                        <motion.div className={styles.sheetInner} initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }} onClick={(e) => e.stopPropagation()}>
+                            <button type="button" className={styles.sheetClose} onClick={() => setCardOpen(false)} aria-label="Close"><X size={18} /></button>
+                            {card}
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+            {sent && <div className={styles.sentPaperPhone}>{card}</div>}
+        </main>
+    );
+}
 
-                    .contact-intro-panel,
-                    .contact-form-panel {
-                        padding: 2rem 1.5rem !important;
-                        justify-content: flex-start !important;
-                    }
+function Chips({ label, options, on, onPick, multi = false }: { label: string; options: string[]; on: string[]; onPick: (v: string) => void; multi?: boolean }) {
+    return (
+        <div className={styles.chips} role="group" aria-label={label}>
+            {options.map((o) => {
+                const active = on.includes(o);
+                return (
+                    <button key={o} type="button" aria-pressed={active} className={`${styles.chip} ${active ? styles.chipOn : ""}`} onClick={() => onPick(o)}>
+                        {multi && <span className={styles.box}>{active && <Check size={12} strokeWidth={3} />}</span>}
+                        {o}
+                    </button>
+                );
+            })}
+        </div>
+    );
+}
 
-                    .contact-intro-panel {
-                        border-right: none !important;
-                        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-                    }
-
-                    .contact-form-panel {
-                        overflow: visible !important;
-                    }
-
-                    .contact-progress {
-                        margin-top: 2rem !important;
-                    }
-                }
-
-                @media (max-width: 640px) {
-                    .contact-shell {
-                        padding-top: 5.75rem;
-                    }
-
-                    .contact-intro-panel,
-                    .contact-form-panel {
-                        padding: 1.5rem 1rem !important;
-                    }
-
-                    .contact-intro-panel h1 {
-                        font-size: clamp(2.2rem, 12vw, 3.35rem) !important;
-                        margin-bottom: 1.25rem !important;
-                    }
-
-                    .contact-intro-panel p {
-                        margin-bottom: 1.75rem !important;
-                    }
-
-                    .contact-email-link {
-                        padding: 1rem !important;
-                        font-size: 0.76rem !important;
-                        gap: 0.75rem !important;
-                        overflow-wrap: anywhere;
-                    }
-
-                    .contact-progress {
-                        flex-wrap: wrap;
-                        gap: 0.65rem !important;
-                    }
-
-                    .contact-type-toggle {
-                        width: 100% !important;
-                        margin-bottom: 2rem !important;
-                    }
-
-                    .contact-type-toggle button {
-                        flex: 1 1 0;
-                        min-width: 0;
-                        padding-left: 0.75rem !important;
-                        padding-right: 0.75rem !important;
-                    }
-
-                    .contact-name-grid {
-                        grid-template-columns: 1fr !important;
-                        gap: 1.25rem !important;
-                    }
-
-                    .contact-form-actions {
-                        align-items: stretch !important;
-                        gap: 1rem;
-                    }
-
-                    .contact-form-actions > button {
-                        min-height: 48px;
-                        justify-content: center;
-                    }
-                }
-
-                @media (max-width: 420px) {
-                    .contact-form-actions {
-                        flex-direction: column-reverse;
-                    }
-
-                    .contact-form-actions > div {
-                        display: none;
-                    }
-                }
-            `}</style>
+function CreatorCard({ a, pages, done }: { a: Answers; pages: { key: string; label: string; handle: string; count: string }[]; done: number }) {
+    const name = a.name.trim() || (pages[0]?.handle ?? "");
+    const reach = pages.reduce((n, p) => n + parseCount(p.count), 0);
+    return (
+        <div>
+            <p className={own.label}>How brands would see you</p>
+            <div className={own.card}>
+                <div className={own.ring} style={{ ["--done" as string]: `${Math.round(done * 100)}%` }}>
+                    <span className={name ? "" : own.empty}>{(Array.from(name)[0] || "?").toUpperCase()}</span>
+                </div>
+                <p className={`${own.name} ${name ? "" : own.empty}`}>{name || "Your name"}</p>
+                <div className={own.handles}>
+                    {pages.length ? pages.map((p) => <span key={p.key}><b>{p.label}</b>@{p.handle}</span>) : <span className={own.empty}>@yourname</span>}
+                </div>
+                <dl className={own.stats}>
+                    <div><dt>Followers</dt><dd className={reach ? "" : own.empty}>{reach ? short(reach) : "0"}</dd></div>
+                    <div><dt>Usual views</dt><dd className={a.views ? "" : own.empty}>{a.views || "0"}</dd></div>
+                </dl>
+                {a.niches.length > 0 && <div className={own.tags}>{a.niches.map((n) => <span key={n}>{n}</span>)}</div>}
+            </div>
+            <p className={own.under}>Nothing to pay. We earn a share of the deals we bring you.</p>
         </div>
     );
 }

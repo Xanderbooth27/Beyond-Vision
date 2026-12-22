@@ -11,6 +11,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroGrid from "@/components/HeroGrid";
+import CampaignPlanner from "@/components/CampaignPlanner";
+import { staticPosts } from "@/lib/blog-static";
 import AmbientBackground from "@/components/AmbientBackground";
 import SideDrawer from "@/components/SideDrawer";
 import { useEffect, useMemo, useState } from "react";
@@ -82,7 +84,7 @@ const HOME_FALLBACK_CONTENT: HomePageContent = {
     hero_video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-circuit-board-and-data-99613-large.mp4",
     about_title: "Why we do it",
     about_subtitle: "Beyond Vision",
-    about_intro: "Creators are building real businesses around attention. We protect that momentum with deals, opportunities, and structure—so the work stays on the content.",
+    about_intro: "Creators are building real businesses around attention. We protect that momentum with deals, opportunities, and structure, so the work stays on the content.",
     about_body: "For brands: clear creator access, campaign planning, negotiation support, and partner communication built around audience trust.",
     about_image: "/images/why-we-do-it.png",
     about_stats: [
@@ -556,10 +558,20 @@ export default function Home() {
                 }}
             >
                 <div className="home-services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.25rem" }}>
-                    <MiniCard label="01 / CAMPAIGNS" icon={<Target size={16} strokeWidth={2} aria-hidden />} title="Influencer campaigns" desc="Audience fit, deliverables, usage, timelines, and reporting—planned like a real channel, not a one-off post." />
-                    <MiniCard label="02 / MANAGEMENT" icon={<Layers size={16} strokeWidth={2} aria-hidden />} title="Campaign operations" desc="Sourcing, negotiation, approvals, posting windows, and partner comms—so nothing slips between brief and live." />
+                    <MiniCard label="01 / CAMPAIGNS" icon={<Target size={16} strokeWidth={2} aria-hidden />} title="Influencer campaigns" desc="Audience fit, deliverables, usage, timelines, and reporting, planned like a real channel, not a one-off post." />
+                    <MiniCard label="02 / MANAGEMENT" icon={<Layers size={16} strokeWidth={2} aria-hidden />} title="Campaign operations" desc="Sourcing, negotiation, approvals, posting windows, and partner comms, so nothing slips between brief and live." />
                     <MiniCard label="03 / CREATIVE" icon={<Zap size={16} strokeWidth={2} aria-hidden />} title="Content strategy" desc="Hooks, platform angles, and cadence tuned to where the audience already trusts the creator." />
                 </div>
+            </Section>
+
+            {/* --- Campaign planner (2026-12-22) --- */}
+            <Section
+                id="planner"
+                title="See what your budget gets"
+                subtitle="Campaign planner"
+                containerStyle={{ paddingTop: "calc(var(--section-y) * 0.62)", paddingBottom: "calc(var(--section-y) * 0.82)" }}
+            >
+                <CampaignPlanner />
             </Section>
 
             {/* --- Brands --- */}
@@ -643,8 +655,8 @@ export default function Home() {
             >
                 <p className="description-text" style={{ maxWidth: "52ch", marginBottom: "1.5rem", lineHeight: 1.6 }}>
                     {creators.length
-                        ? `${creators.length} creators on our roster—synced live with the full directory.`
-                        : "Our full creator roster—synced with the directory on the roster page."}
+                        ? `${creators.length} creators on our roster, synced live with the full directory.`
+                        : "Our full creator roster, synced with the directory on the roster page."}
                 </p>
                 <TalentRosterCarousel creators={creators} />
             </Section>
@@ -727,25 +739,16 @@ export default function Home() {
                 <div>
                     <h2 className="title-md" style={{ marginBottom: "2rem" }}>Industry Notes</h2>
                     <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-                        {blogs.length ? (
-                            blogs.map((b, i) => (
-                                <div key={i} style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
-                                    <div style={{ width: "80px", height: "80px", borderRadius: "12px", background: "rgba(255,255,255,0.05)", flexShrink: 0 }}>
-                                        <img src={b.imageUrl} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "12px" }} alt="" />
-                                    </div>
-                                    <div>
-                                        <h5 style={{ fontWeight: 900, textTransform: "uppercase" }}>{b.title}</h5>
-                                        <p style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.3)", fontWeight: 800, marginTop: "0.4rem" }}>{b.date} • {b.category}</p>
-                                    </div>
-                                </div>
-                            ))
-                        ) : (
-                            <Card padding="1.5rem" hover={false}>
-                                <div className="eyebrow" style={{ marginBottom: "0.75rem" }}>Coming soon</div>
-                                <h3 style={{ fontSize: "1.1rem", fontWeight: 800, textTransform: "none", marginBottom: "0.75rem" }}>Creator economy notes are being prepared.</h3>
-                                <p className="description-text" style={{ fontSize: "0.98rem" }}>New posts on creator management, brand partnerships, campaign planning, and audience trust will appear here once published.</p>
-                            </Card>
-                        )}
+                        {/* Posts written into the site; the old database posts still win if there are any. */}
+                        {(blogs.length ? blogs : staticPosts.slice(0, 3).map((p) => ({ id: p.id, title: p.title, imageUrl: p.cover, category: p.category }))).map((b) => (
+                            <Link key={b.id} href={`/blog/${b.id}`} className="home-note">
+                                <img src={b.imageUrl} alt="" loading="lazy" />
+                                <span>
+                                    <strong>{b.title}</strong>
+                                    <small>{b.category}</small>
+                                </span>
+                            </Link>
+                        ))}
                         <button onClick={() => window.location.href = "/blog"} className="btn-secondary" style={{ width: "fit-content" }}>View Industry Notes <ArrowRight size={16} /></button>
                     </div>
                 </div>

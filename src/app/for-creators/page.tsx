@@ -11,6 +11,7 @@ import { Card, StatTile } from "@/components/Card";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { Section } from "@/components/Section";
+import RateCalculator from "@/components/RateCalculator";
 import { getPageContent } from "@/lib/cms";
 import { getDb } from "@/lib/firebase";
 import {
@@ -66,9 +67,9 @@ const serviceIcons = [
 ];
 
 const WHY_PREVIEW_PARAGRAPHS = [
-  "Creators are driving culture—building audiences, shaping trends, and creating real impact.",
+  "Creators are driving culture. They build audiences, shape trends, and create real impact.",
   "But too often, they don't see the full value of what they've built.",
-  "Many are left managing everything alone—chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
+  "Many are left managing everything alone: chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
 ];
 
 const fallbackTestimonials: CreatorTestimonial[] = [
@@ -90,7 +91,7 @@ export default function CreatorsLandingPage() {
     stats: creatorStats,
     why_title: "Why We Do It",
     why_text:
-      "Creators are driving culture—building audiences, shaping trends, and creating real impact. But too often, they don't see the full value of what they've built. Many are left managing everything alone—chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
+      "Creators are driving culture. They build audiences, shape trends, and create real impact. But too often, they don't see the full value of what they've built. Many are left managing everything alone: chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.",
   });
   const [creators, setCreators] = useState<TalentCardCreator[]>(() => rosterToTalentCards(buildRosterCreators([])));
   const [testimonials, setTestimonials] = useState<CreatorTestimonial[]>(fallbackTestimonials);
@@ -107,7 +108,7 @@ export default function CreatorsLandingPage() {
             whyText.includes("workload behind that attention is heavy")
           ) {
             next.why_text =
-              "Creators are driving culture—building audiences, shaping trends, and creating real impact. But too often, they don't see the full value of what they've built. Many are left managing everything alone—chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.";
+              "Creators are driving culture. They build audiences, shape trends, and create real impact. But too often, they don't see the full value of what they've built. Many are left managing everything alone: chasing brand deals, handling conversations, waiting on payments, and trying to turn attention into income without the right support behind them.";
           }
           setPageContent((prev) => ({ ...prev, ...next }));
         }
@@ -151,6 +152,10 @@ export default function CreatorsLandingPage() {
             </Link>
           </div>
         </section>
+
+        <Section id="rates" title="What should you charge?" subtitle="Rate calculator">
+          <RateCalculator />
+        </Section>
 
         <Section title={pageContent.about_title} subtitle="Creator infrastructure">
           <Card padding="4rem" hover={false}>
@@ -211,7 +216,7 @@ export default function CreatorsLandingPage() {
 
         <Section title="Featured creators" subtitle="Roster preview" onViewMore={() => { window.location.href = "/roster"; }}>
           <p className="description-text" style={{ maxWidth: 640, marginBottom: "2.5rem", lineHeight: 1.65 }}>
-            Creators we work with across TikTok, Instagram, and long-form content—built for brands that care about audience fit and clear deliverables.
+            Creators we work with across TikTok, Instagram, and long-form content, built for brands that care about audience fit and clear deliverables.
           </p>
           <TalentRosterCarousel creators={creators} />
         </Section>
