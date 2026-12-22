@@ -24,6 +24,7 @@ export function pageMeta(path: string, title: string, description: string, absol
 export const PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/brands", priority: 0.9 },
+  { path: "/influencer-rate-calculator", priority: 0.9 },
   { path: "/for-creators", priority: 0.9 },
   { path: "/influencer-marketing-agency-uk", priority: 0.9 },
   { path: "/tiktok-marketing-agency", priority: 0.9 },

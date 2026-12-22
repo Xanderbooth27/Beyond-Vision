@@ -14,6 +14,9 @@ import { getPageContent } from "@/lib/cms";
 import { getDb } from "@/lib/firebase";
 import type { Campaign } from "@/lib/spec-data";
 import { driveCaseStudies, driveThumbnailUrl, type DriveCaseStudy } from "@/lib/drive-content";
+import { engagementRate, parseCount } from "@/lib/public-pages";
+
+const BY_VIEWS = [...driveCaseStudies].sort((a, b) => parseCount(b.metrics.views) - parseCount(a.metrics.views));
 
 type CaseCampaign = {
   id: string;
@@ -72,8 +75,8 @@ export default function CaseStudiesPage() {
   const [dbCampaigns, setDbCampaigns] = useState<CaseCampaign[]>([]);
   const [pageContent, setPageContent] = useState({
     hero_badge: "Verified campaign data",
-    hero_title: "Proven creator campaigns",
-    hero_text: "Selected creator x brand work with strong performance signals, real campaign videos, and public-safe metrics for views, likes, comments, and engagement.",
+    hero_title: "Influencer marketing case studies",
+    hero_text: "Ten TikTok campaigns we ran for brands, with the real numbers for each. Together they reached about 36M views. The median video got 1.2M views and a 4.3% engagement rate.",
     cta_text: "Start Your Campaign",
     section_title: "Strong data case studies",
     section_subtitle: "Drive verified",
@@ -146,11 +149,54 @@ export default function CaseStudiesPage() {
             ))}
           </div>
         </Section>
+
+        {/* Every result side by side (2026-12-22): people search "influencer marketing case studies". */}
+        <Section title="All ten results" subtitle="The numbers">
+          <div className="case-table">
+            <table>
+              <thead>
+                <tr><th>Campaign</th><th>Type</th><th>Views</th><th>Likes</th><th>Engagement rate</th></tr>
+              </thead>
+              <tbody>
+                {BY_VIEWS.map((c) => (
+                  <tr key={c.id}>
+                    <td><Link href={`/case-studies/${c.id}`}>{c.brand} with {c.creator}</Link></td>
+                    <td>{c.category}</td>
+                    <td>{c.metrics.views}</td>
+                    <td>{c.metrics.likes}</td>
+                    <td>{engagementRate(c)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="description-text" style={{ marginTop: "1.75rem" }}>
+            Engagement rate is likes plus comments, divided by views. Want to know why the big ones worked? Read{" "}
+            <Link href="/blog/what-makes-a-tiktok-brand-video-go-viral" className="case-link">what makes a TikTok brand video go viral</Link>, or see{" "}
+            <Link href="/influencer-rate-calculator#brands" className="case-link">what a video like these should cost</Link>.
+          </p>
+        </Section>
       </main>
 
       <Footer />
 
       <style>{`
+        .case-table { overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; background: #151515; padding: 0.5rem 1.25rem; }
+        .case-table table { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        .case-table th, .case-table td { padding: 1rem 0.6rem; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .case-table th { color: var(--bv-muted); font-size: 0.88rem; font-weight: 650; }
+        .case-table th:nth-child(-n+2), .case-table td:nth-child(-n+2) { text-align: left; }
+        .case-table td { font-weight: 650; }
+        .case-table td:nth-child(2) { color: var(--bv-muted); }
+        .case-table tr:last-child td { border-bottom: 0; }
+        .case-table a:hover { color: var(--accent); }
+        @media (max-width: 640px) {
+          .case-table { padding: 0.25rem 0.9rem; }
+          .case-table table { min-width: 0; } .case-table th, .case-table td { padding: 0.9rem 0.3rem; font-size: 0.92rem; } .case-table th { font-size: 0.78rem; }
+          .case-table th:nth-child(2), .case-table td:nth-child(2), .case-table th:nth-child(4), .case-table td:nth-child(4) { display: none; }
+        }
+        .case-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
         .case-hero {
           display: grid;
           grid-template-columns: minmax(0, 1fr);

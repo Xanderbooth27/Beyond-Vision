@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DetailFrame, MoreCard, Stat } from "@/components/DetailPage";
 import { ShortlistBar, ShortlistButton } from "@/components/Shortlist";
 import { caseImage, casesForCreator, creatorImage, findCreator, rosterCreators } from "@/lib/public-pages";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!r) return {};
   const m = pageMeta(
     `/roster/${r.id}`,
-    `${r.name}: Creator With ${r.followers} Followers`,
-    `Book ${r.name} (${r.followers} followers) for TikTok and Instagram brand campaigns through Beyond Vision, a UK creator management agency.`,
+    `${r.name} (${r.followers} Followers): Socials and Bookings`,
+    `${r.name} has ${r.followers} followers. Find their official ${[r.tiktokUrl && "TikTok", r.instagramUrl && "Instagram"].filter(Boolean).join(" and ") || "social"} pages, see brand campaigns they have done, and book them through their management.`,
     true,
   );
   // Link previews and Google Images show this page's own picture, not the logo.
@@ -34,8 +34,22 @@ export default async function CreatorPage({ params }: { params: Promise<{ id: st
   const others = rosterCreators.filter((o) => o.id !== r.id);
   const platforms = [r.tiktokUrl && "TikTok", r.instagramUrl && "Instagram"].filter(Boolean).join(" and ") || "social";
 
+  // Tells Google this is the page about this person, and which socials are theirs.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: r.name,
+      url: `${SITE_URL}/roster/${r.id}`,
+      ...(img ? { image: `${SITE_URL}${img}` } : {}),
+      sameAs: [r.tiktokUrl, r.instagramUrl].filter(Boolean).map((u) => String(u).split("?")[0]),
+    },
+  };
+
   return (
     <DetailFrame>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Link href="/roster" className="dp-back">← All creators</Link>
       <div className="dp-top">
         <div>

@@ -60,6 +60,7 @@ export default function Footer() {
                 { label: "Influencer Marketing UK", href: "/influencer-marketing-agency-uk" },
                 { label: "TikTok Marketing", href: "/tiktok-marketing-agency" },
                 { label: "Talent Management", href: "/talent-management-agency" },
+                { label: "Rate Calculator", href: "/influencer-rate-calculator" },
             ],
         },
         {
