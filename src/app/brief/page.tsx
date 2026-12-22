@@ -16,6 +16,7 @@ import Navbar from "@/components/Navbar";
 import { driveCreators } from "@/lib/drive-content";
 import { CONTACT_EMAIL } from "@/lib/content-defaults";
 import { clearShortlist } from "@/lib/shortlist";
+import { track } from "@/lib/track";
 import styles from "./brief.module.css";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_BRIEF_ENDPOINT || "https://dash.beyondvisionltd.org/api/site-brief";
@@ -139,6 +140,7 @@ function BriefFlow() {
         });
 
     const go = (to: number) => {
+        if (to > 0 && b.brand.trim()) track("Started a brief");
         setDir(to > step ? 1 : -1);
         setStep(Math.max(0, Math.min(STEPS.length - 1, to)));
         setError("");
@@ -215,6 +217,7 @@ function BriefFlow() {
             if (!res.ok || !out.ok) throw new Error(out.error || "");
             setSent(true);
             clearShortlist();
+            track("Sent a brief");
             setPaperOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (e) {

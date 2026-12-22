@@ -4,6 +4,7 @@
 // Kept for this visit only (sessionStorage), nothing is sent anywhere.
 import { useSyncExternalStore } from "react";
 import { rosterCreators } from "@/lib/public-pages";
+import { track } from "@/lib/track";
 
 const KEY = "bv-shortlist";
 const NONE: string[] = [];
@@ -32,6 +33,7 @@ function write(next: string[]) {
 
 export function toggleShortlist(id: string) {
   const now = read();
+  if (!now.includes(id)) track("Shortlisted a creator");
   write(now.includes(id) ? now.filter((x) => x !== id) : [...now, id]);
 }
 

@@ -3,21 +3,9 @@
 // Counts visits for the BV dashboard's Website page. No cookies and nothing
 // personal: just the page, where the visitor came from, and the clicks that
 // matter (email, phone, forms, socials, outside links, campaign videos).
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-
-const ENDPOINT = "https://dash.beyondvisionltd.org/api/site-track";
-
-function send(ev: Record<string, unknown>) {
-  if (typeof window === "undefined") return;
-  if (!/(^|\.)beyondvisionltd\.org$/.test(location.hostname)) return;
-  if (location.pathname.startsWith("/admin")) return;
-  const body = JSON.stringify(ev);
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return;
-  } catch {}
-  fetch(ENDPOINT, { method: "POST", body, keepalive: true, mode: "no-cors" }).catch(() => {});
-}
+import { markTeam, send } from "@/lib/track";
 
 const SOCIALS: [RegExp, string][] = [
   [/instagram\.com$/, "Instagram"],
@@ -42,6 +30,14 @@ function clickLabel(a: HTMLAnchorElement): string | null {
 
 export default function SiteTracker() {
   const pathname = usePathname();
+  const [team, setTeam] = useState(false);
+
+  useEffect(() => {
+    if (!markTeam()) return;
+    const show = setTimeout(() => setTeam(true), 0);
+    const hide = setTimeout(() => setTeam(false), 6000);
+    return () => { clearTimeout(show); clearTimeout(hide); };
+  }, []);
 
   useEffect(() => {
     let first = true;
@@ -86,5 +82,9 @@ export default function SiteTracker() {
     };
   }, []);
 
-  return null;
+  return team ? (
+    <div role="status" style={{ position: "fixed", left: "50%", bottom: 24, transform: "translateX(-50%)", zIndex: 9999, padding: "0.8rem 1.3rem", borderRadius: 100, background: "var(--accent)", color: "#111", fontWeight: 700, whiteSpace: "nowrap" }}>
+      Your visits don&apos;t count on this browser now
+    </div>
+  ) : null;
 }

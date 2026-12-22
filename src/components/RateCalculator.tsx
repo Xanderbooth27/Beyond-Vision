@@ -6,6 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FEE_HIGH, FEE_LOW, short, usd } from "@/lib/deal-numbers";
+import { track } from "@/lib/track";
 import styles from "./Calculator.module.css";
 
 const VIEWS = [10e3, 25e3, 50e3, 75e3, 100e3, 150e3, 200e3, 300e3, 400e3, 500e3, 750e3, 1e6];
@@ -26,7 +27,7 @@ export default function RateCalculator() {
           <output htmlFor="rate-views">{short(views)}</output>
           <input
             id="rate-views" type="range" className={styles.range} min={0} max={VIEWS.length - 1} step={1} value={at}
-            onChange={(e) => setAt(Number(e.target.value))} aria-valuetext={`${short(views)} views`}
+            onChange={(e) => { setAt(Number(e.target.value)); track("Used the rate calculator"); }} aria-valuetext={`${short(views)} views`}
             style={{ ["--fill" as string]: `${(at / (VIEWS.length - 1)) * 100}%` }}
           />
         </div>
@@ -35,7 +36,7 @@ export default function RateCalculator() {
           <output htmlFor="rate-cpm">{usd(cpm)}</output>
           <input
             id="rate-cpm" type="range" className={styles.range} min={MIN} max={MAX} step={1} value={cpm}
-            onChange={(e) => setCpm(Number(e.target.value))} aria-valuetext={usd(cpm)}
+            onChange={(e) => { setCpm(Number(e.target.value)); track("Used the rate calculator"); }} aria-valuetext={usd(cpm)}
             style={{ ["--fill" as string]: `${((cpm - MIN) / (MAX - MIN)) * 100}%` }}
           />
         </div>

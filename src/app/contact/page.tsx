@@ -15,6 +15,7 @@ import Navbar from "@/components/Navbar";
 import { CONTACT_EMAIL } from "@/lib/content-defaults";
 import { short } from "@/lib/deal-numbers";
 import { parseCount } from "@/lib/public-pages";
+import { track } from "@/lib/track";
 import styles from "@/app/brief/brief.module.css";
 import own from "./apply.module.css";
 
@@ -150,6 +151,7 @@ function CreatorForm() {
         done[k] ? "" : k === "name" ? (a.name.trim() ? "Tell us if you're 18 or over." : "Add your name to carry on.") : k === "pages" ? "Add at least one page so we can have a look." : k === "you" ? "Add an email we can reply to." : "";
 
     const go = (to: number) => {
+        if (to > 0 && a.name.trim()) track("Started the creator form");
         setDir(to > step ? 1 : -1);
         setStep(Math.max(0, Math.min(STEPS.length - 1, to)));
         setError("");
@@ -215,6 +217,7 @@ function CreatorForm() {
             const out = await res.json().catch(() => ({}));
             if (!res.ok || !out.ok) throw new Error(out.error || "");
             setSent(true);
+            track("Sent the creator form");
             setCardOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (e) {

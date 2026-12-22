@@ -9,6 +9,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DEALS, FEE_HIGH, FEE_LOW, FEE_MEDIAN, PLAN_CPM, short, usd } from "@/lib/deal-numbers";
+import { track } from "@/lib/track";
 import styles from "./Calculator.module.css";
 
 const BUDGETS = [2000, 4000, 6000, 8000, 10000, 14000, 18000, 24000, 30000, 40000, 50000];
@@ -34,7 +35,7 @@ export default function CampaignPlanner() {
         <output className={styles.big} htmlFor="planner-budget">{usd(budget)}</output>
         <input
           id="planner-budget" type="range" className={styles.range} min={0} max={BUDGETS.length - 1} step={1} value={at}
-          onChange={(e) => setAt(Number(e.target.value))} aria-valuetext={usd(budget)}
+          onChange={(e) => { setAt(Number(e.target.value)); track("Used the campaign planner"); }} aria-valuetext={usd(budget)}
           style={{ ["--fill" as string]: `${(at / (BUDGETS.length - 1)) * 100}%` }}
         />
         <dl className={styles.facts}>
