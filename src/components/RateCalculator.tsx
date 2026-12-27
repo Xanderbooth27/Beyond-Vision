@@ -15,7 +15,7 @@ const MAX = 20;
 
 export default function RateCalculator() {
   const [at, setAt] = useState(7);
-  const [cpm, setCpm] = useState(8);
+  const [cpm, setCpm] = useState(12);
   const views = VIEWS[at];
   const rate = (views / 1000) * cpm;
 

@@ -17,8 +17,8 @@ const CPMS = [5, 8, PLAN_CPM];
 const at = (views: number, cpm: number) => usd((views / 1000) * cpm);
 
 const FAQS = [
-  { q: "How much should I charge for a video that gets 50,000 views?", a: `Between ${at(50e3, 5)} and ${at(50e3, 10)} for one video, at $5 to $10 per 1,000 views. Charge more if the brand wants to run it as an ad, wants you to avoid competitors, or needs it quickly.` },
-  { q: "Is $9,000 for 100,000 views too much?", a: `For one video, yes. That is $90 per 1,000 views, about nine times the ${usd(PLAN_CPM)} we aim for. It only makes sense if it covers several videos, ad use, or a very specific audience that buys.` },
+  { q: "How much should I charge for a video that gets 50,000 views?", a: `Between ${at(50e3, 5)} and ${at(50e3, PLAN_CPM)} for one video, at $5 to ${usd(PLAN_CPM)} per 1,000 views. Charge more if the brand wants to run it as an ad, wants you to avoid competitors, or needs it quickly.` },
+  { q: "Is $9,000 for 100,000 views too much?", a: `For one video, yes. That is $90 per 1,000 views, more than seven times the ${usd(PLAN_CPM)} we aim for. It only makes sense if it covers several videos, ad use, or a very specific audience that buys.` },
   { q: "What is a good CPM for influencer marketing?", a: `CPM is what you pay per 1,000 views. We aim for under ${usd(PLAN_CPM)} on TikTok and Instagram creator videos.` },
   { q: "How much should I budget for a TikTok creator campaign?", a: `Our median deal is ${usd(FEE_MEDIAN)}, and the middle half land between ${usd(FEE_LOW)} and ${usd(FEE_HIGH)}. So $10,000 usually covers about five videos.` },
   { q: "Should creators price by followers or by views?", a: "Views. Brands pay for people seeing the video, and a smaller creator with steady views is worth more than a big one whose videos don't get watched." },

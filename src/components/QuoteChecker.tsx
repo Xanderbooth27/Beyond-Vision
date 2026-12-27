@@ -1,7 +1,7 @@
 "use client";
 
 // "Is this quote fair?" for brands: price and usual views in, cost per 1,000
-// views out, against the $10 we aim for (lib/deal-numbers).
+// views out, against the $12 we aim for (lib/deal-numbers).
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";

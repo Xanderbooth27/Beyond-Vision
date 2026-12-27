@@ -5,7 +5,7 @@ export const DEALS = 48;
 export const FEE_LOW = 1200; // the middle half of deals start here
 export const FEE_MEDIAN = 2000;
 export const FEE_HIGH = 3400; // and end here
-export const PLAN_CPM = 10; // the planner aims for less than this per 1,000 views (Xander, 2026-12-22)
+export const PLAN_CPM = 12; // the planner aims for less than this per 1,000 views (Xander, 2026-12-27; was 10)
 
 export const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
