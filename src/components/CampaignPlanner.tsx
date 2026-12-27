@@ -8,7 +8,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { DEALS, FEE_HIGH, FEE_LOW, FEE_MEDIAN, PLAN_CPM, short, usd } from "@/lib/deal-numbers";
+import { FEE_HIGH, FEE_LOW, FEE_MEDIAN, PLAN_CPM, short, usd } from "@/lib/deal-numbers";
 import { track } from "@/lib/track";
 import styles from "./Calculator.module.css";
 
@@ -51,7 +51,6 @@ export default function CampaignPlanner() {
           </div>
         </dl>
         <Link href={href} className={`btn-primary ${styles.go}`}>Start this brief <ArrowUpRight size={18} /></Link>
-        <p className={styles.small}>Based on {DEALS} of our own US dollar deals. A guide, not a quote.</p>
       </div>
       <div className={styles.wall} aria-hidden>
         {STILLS.map((src, i) => (
