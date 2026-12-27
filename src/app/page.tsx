@@ -281,7 +281,7 @@ function QnADetail() {
         { q: "How do you select talent for campaigns?", a: "We look at audience fit, category alignment, content style, platform history, deliverables, usage needs, and whether the partnership can feel native to the creator's community." },
         { q: "What campaign work do you manage?", a: "We handle sourcing, negotiation, deal terms, creative direction, content approvals, posting windows, partner communication, and campaign reporting." },
         { q: "Do you handle global activations?", a: "Yes. We support creator and brand partnerships across multiple markets, with campaign planning adjusted for platform, region, timing, and audience behavior." },
-        { q: "What is your typical campaign timeline?", a: "Most campaigns move from brief to live content in 4-6 weeks, depending on creator availability, concept approvals, usage rights, and posting requirements." }
+        { q: "What is your typical campaign timeline?", a: "Most campaigns move from brief to live content in 2 to 4 weeks, depending on creator availability, concept approvals, usage rights, and posting requirements." }
     ];
 
     return (
