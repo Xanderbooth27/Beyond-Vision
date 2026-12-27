@@ -31,6 +31,8 @@ const VIEWS = ["Under 10K", "10K to 50K", "50K to 100K", "100K to 500K", "500K t
 const VIEWS_TOP = [10e3, 50e3, 100e3, 500e3, 1e6, Infinity];
 const DEALS = ["Not yet", "One or two", "A few", "All the time"];
 const MANAGED = ["No", "Yes"];
+const CURRENCIES = ["US dollars ($)", "Pounds (£)"];
+const UNSURE = "Not sure yet";
 const HELP = ["More brand deals", "Better rates", "Getting paid on time", "Contracts and usage rights", "Replying to brands", "Planning my content", "Events and press", "Selling my own products"];
 
 const PLATFORMS = [
@@ -47,6 +49,8 @@ type Answers = {
     adult: string;
     handles: Record<PlatformKey, string>;
     followers: Record<PlatformKey, string>;
+    rates: Record<PlatformKey, string>;
+    currency: string;
     niches: string[];
     views: string;
     deals: string;
@@ -62,6 +66,7 @@ const EMPTY: Answers = {
     name: "", based: "", adult: "",
     handles: { tiktok: "", instagram: "", youtube: "" },
     followers: { tiktok: "", instagram: "", youtube: "" },
+    rates: { tiktok: "", instagram: "", youtube: "" }, currency: "",
     niches: [], views: "", deals: "", brands: "", managed: "", help: [], email: "", phone: "", note: "",
 };
 
@@ -71,12 +76,15 @@ const STEPS = [
     { key: "niches", q: "What sort of content do you make?", hint: "Pick a few. It tells us which brands fit you." },
     { key: "views", q: "How many views do you usually get?", hint: "Think of your last 10 videos, not your best one." },
     { key: "deals", q: "Worked with brands before?", hint: "It's fine if you haven't." },
+    { key: "rates", q: "What do you charge for one video?", hint: "A rough number is fine. It gives us a place to start with brands." },
     { key: "help", q: "What would help you most?", hint: "Pick as many as you like." },
     { key: "you", q: "Where can we reach you?", hint: "We look at every page ourselves before we reply." },
 ] as const;
 
 // "https://www.tiktok.com/@ayee_shaad?lang=en" and "@ayee_shaad" both become "ayee_shaad".
 const handle = (v: string) => (v.trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() || "").replace(/^@/, "").replace(/\s+/g, "");
+// "$1,500", "1.5k" and "1500" are all 1500. 0 = not a price.
+const price = (v: string) => { const m = v.replace(/[,\s$£]/g, "").match(/^(\d+(?:\.\d+)?)(k?)$/i); return m ? Math.round(Number(m[1]) * (m[2] ? 1000 : 1)) : 0; };
 const fmtSize = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 export default function ContactPage() {
@@ -130,25 +138,31 @@ function CreatorForm() {
     }, [params]);
 
     const set = <K extends keyof Answers>(k: K, v: Answers[K]) => { setA((prev) => ({ ...prev, [k]: v })); setError(""); };
-    const setPage = (part: "handles" | "followers", key: PlatformKey, v: string) => { setA((prev) => ({ ...prev, [part]: { ...prev[part], [key]: v } })); setError(""); };
+    const setPage = (part: "handles" | "followers" | "rates", key: PlatformKey, v: string) => { setA((prev) => ({ ...prev, [part]: { ...prev[part], [key]: v } })); setError(""); };
     const toggle = (k: "niches" | "help", v: string) => setA((prev) => ({ ...prev, [k]: prev[k].includes(v) ? prev[k].filter((x) => x !== v) : [...prev[k], v] }));
 
     const pages = PLATFORMS.map((p) => ({ ...p, handle: handle(a.handles[p.key]), count: a.followers[p.key].trim() })).filter((p) => p.handle);
+    // What they charge: one box for each place they post.
+    const priced = pages.length ? pages.map((p) => PLATFORMS.find((x) => x.key === p.key)!) : PLATFORMS.slice(0, 2);
+    const typed = priced.filter((p) => a.rates[p.key].trim());
+    const badRate = typed.find((p) => !price(a.rates[p.key]));
+    const ratesDone = a.currency === UNSURE || (typed.length > 0 && !badRate && !!a.currency);
     const done = useMemo<Record<string, boolean>>(() => ({
         name: !!a.name.trim() && !!a.adult,
         pages: PLATFORMS.some((p) => handle(a.handles[p.key])),
         niches: a.niches.length > 0,
         views: !!a.views,
         deals: !!a.deals,
+        rates: ratesDone,
         help: a.help.length > 0,
         you: EMAIL_RE.test(a.email.trim()),
-    }), [a]);
+    }), [a, ratesDone]);
     const doneCount = Object.values(done).filter(Boolean).length;
     const key = STEPS[step].key;
     const last = step === STEPS.length - 1;
-    // Needed: who they are, one page to look at, and an email. The rest can be skipped.
+    // Needed: who they are, one page to look at, a price (or "not sure") and an email. The rest can be skipped.
     const missing = (k: string) =>
-        done[k] ? "" : k === "name" ? (a.name.trim() ? "Tell us if you're 18 or over." : "Add your name to carry on.") : k === "pages" ? "Add at least one page so we can have a look." : k === "you" ? "Add an email we can reply to." : "";
+        done[k] ? "" : k === "name" ? (a.name.trim() ? "Tell us if you're 18 or over." : "Add your name to carry on.") : k === "pages" ? "Add at least one page so we can have a look." : k === "rates" ? (badRate ? `Write the ${badRate.label} price as a number, like 500.` : typed.length ? "Is that in dollars or pounds?" : `Add a price, or pick "${UNSURE}".`) : k === "you" ? "Add an email we can reply to." : "";
 
     const go = (to: number) => {
         if (to > 0 && a.name.trim()) track("Started the creator form");
@@ -201,6 +215,7 @@ function CreatorForm() {
             line("Brand deals so far", a.deals),
             line("Brands", a.brands.trim()),
             line("Has a manager", a.managed),
+            ...(a.currency === UNSURE ? [line("Rates", UNSURE)] : typed.map((p) => line(`${p.label} rate`, `${a.currency === CURRENCIES[1] ? "£" : "$"}${price(a.rates[p.key]).toLocaleString("en-US")}`))),
             line("Based in", a.based.trim()),
             line("18 or over", a.adult),
             a.note.trim() ? `\n${a.note.trim().slice(0, 1800)}` : "",
@@ -338,6 +353,22 @@ function CreatorForm() {
                                         </>
                                     )}
 
+                                    {key === "rates" && (
+                                        <>
+                                            <Chips label="Currency" options={[...CURRENCIES, UNSURE]} on={[a.currency]} onPick={(v) => set("currency", v)} />
+                                            {a.currency !== UNSURE && (
+                                                <div className={`${styles.twoUp} ${styles.fieldGap}`}>
+                                                    {priced.map((p) => (
+                                                        <label key={p.key} className={styles.field}>
+                                                            <span>One {p.label} video</span>
+                                                            <input value={a.rates[p.key]} onChange={(e) => setPage("rates", p.key, e.target.value)} placeholder="500" inputMode="decimal" maxLength={12} />
+                                                        </label>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+
                                     {key === "help" && <Chips label="What would help" options={HELP} on={a.help} onPick={(v) => toggle("help", v)} multi />}
 
                                     {key === "you" && (
@@ -369,7 +400,7 @@ function CreatorForm() {
                                                         rows={4}
                                                         maxLength={1800}
                                                         aria-label="Anything else"
-                                                        placeholder="Dream brands, what you charge now, your best video. A screenshot of your last 30 days of analytics helps a lot. Paste it or drop it here."
+                                                        placeholder="Dream brands, your best video. A screenshot of your last 30 days of analytics helps a lot. Paste it or drop it here."
                                                     />
                                                     <div className={styles.noteFoot}>
                                                         <button type="button" className={styles.attach} onClick={() => fileInput.current?.click()}><Paperclip size={15} /> Attach</button>
