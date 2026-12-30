@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // The one real address of the site. The apex redirects to www, so every
 // canonical link and sitemap entry uses www.
-export const SITE_URL = "https://www.beyondvisionltd.org";
+export const SITE_URL = "https://www.beyondvisionagency.com";
 
 export const OG_IMAGE = { url: "/logo_main.jpg", width: 1080, height: 1080, alt: "Beyond Vision logo" };
 

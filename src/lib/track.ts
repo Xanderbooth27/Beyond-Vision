@@ -25,7 +25,7 @@ function isTeam() {
 
 export function send(ev: Record<string, unknown>) {
   if (typeof window === "undefined" || isTeam()) return;
-  if (!/(^|\.)beyondvisionltd\.org$/.test(location.hostname)) return;
+  if (!/(^|\.)beyondvision(agency\.com|ltd\.org)$/.test(location.hostname)) return;
   if (location.pathname.startsWith("/admin")) return;
   const body = JSON.stringify(ev);
   try {
