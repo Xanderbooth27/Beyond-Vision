@@ -1074,6 +1074,9 @@ h3 {
 .forbes-btn { display: inline-flex !important; align-items: center; gap: 0.5rem; width: fit-content; }
 .forbes-seen { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.4rem; padding: 3.5rem var(--bv-space-3); border-top: 1px solid var(--bv-border); border-bottom: 1px solid var(--bv-border); background: var(--bv-surface); }
 .forbes-seen .description-text { margin: 0; }
+.forbes-seen .forbes-name { gap: 0.8rem; }
+.forbes-seen .forbes-name b { font-size: 2.1rem; }
+.forbes-seen .forbes-name span { padding-left: 0.8rem; font-size: 0.8rem; }
 .forbes-featured { display: grid; grid-template-columns: minmax(280px, 0.8fr) 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.75rem, 4vw, 3.5rem); margin-bottom: 4.5rem; background: var(--bv-surface); border: 1px solid var(--bv-border-strong); border-radius: 28px; }
 .forbes-featured-from { display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
 .forbes-featured h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
