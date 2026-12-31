@@ -8,9 +8,9 @@ import { ArrowUpRight } from "lucide-react";
 import AmbientBackground from "@/components/AmbientBackground";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { getPageContent } from "@/lib/cms";
 import { getDb } from "@/lib/firebase";
 import type { BlogPost } from "@/app/admin/BlogManager";
+import { ForbesFeatured } from "@/components/ForbesFeature";
 import { staticPosts } from "@/lib/blog-static";
 
 // Posts written into the site's code show first (and in the page Google reads);
@@ -33,24 +33,8 @@ export default function BlogHubPage() {
   const [posts, setPosts] = useState<BlogPost[]>(BUILT_IN);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [pageContent, setPageContent] = useState({
-    library_title: "Blogs",
-    library_subtitle: "INSIGHTS",
-    search_placeholder: "Search blogs...",
-  });
 
   useEffect(() => {
-    getPageContent("blog").then((data) => {
-      if (data) {
-        setPageContent((prev) => ({
-          ...prev,
-          library_title: data.library_title && data.library_title !== "Deep Dive Library" ? data.library_title : "Blogs",
-          library_subtitle: data.library_subtitle && data.library_subtitle !== "KNOWLEDGE_HUB" ? data.library_subtitle : "INSIGHTS",
-          search_placeholder: data.search_placeholder || prev.search_placeholder,
-        }));
-      }
-    });
-
     const fetchPosts = async () => {
       try {
         const q = query(collection(getDb(), "blog_posts"), orderBy("createdAt", "desc"));
@@ -83,16 +67,17 @@ export default function BlogHubPage() {
         <section className="section-container blog-hero" style={{ paddingTop: "10rem", paddingBottom: "3rem", position: "relative", zIndex: 10 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "2rem", alignItems: "end", flexWrap: "wrap" }}>
             <div>
-              <div className="accent-badge-text" style={{ marginBottom: "1rem" }}>{pageContent.library_subtitle}</div>
-              <h1 className="title-xl" style={{ marginBottom: "1.25rem" }}>{pageContent.library_title}</h1>
+              <h1 className="title-xl" style={{ marginBottom: "1.25rem" }}>Insights &amp; Industry News</h1>
               <p className="description-text" style={{ maxWidth: "720px", fontSize: "1.1rem" }}>
-                Practical influencer marketing insight for brands that want strategy, trust, and measurable growth.
+                Expert perspectives, industry trends and the latest from Beyond Vision.
               </p>
             </div>
           </div>
         </section>
 
         <section className="section-container" style={{ paddingTop: "1rem", paddingBottom: "5rem", position: "relative", zIndex: 10 }}>
+          <ForbesFeatured />
+          <h2 className="section-title" style={{ marginBottom: "1.5rem" }}>Latest from Beyond Vision</h2>
           <div className="blog-filter">
             <span>Filter by:</span>
             {["", ...categories].map((c) => (

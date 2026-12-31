@@ -1065,3 +1065,19 @@ h3 {
 .home-note strong { display: block; color: #fff; font-size: 1.05rem; line-height: 1.35; font-weight: 750; }
 .home-note small { display: block; margin-top: 0.3rem; color: var(--bv-muted); font-size: 0.88rem; }
 .home-note:hover strong { color: var(--accent); }
+
+/* Forbes Business Council */
+.forbes-label { margin: 0; font-size: 0.72rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bv-muted); }
+.forbes-name { display: inline-flex; align-items: center; gap: 1.1rem; color: #fff; }
+.forbes-name b { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.forbes-name span { border-left: 1px solid rgba(255, 255, 255, 0.35); padding-left: 1.1rem; font-size: 1.05rem; font-weight: 600; line-height: 1.2; text-align: left; }
+.forbes-btn { display: inline-flex !important; align-items: center; gap: 0.5rem; width: fit-content; }
+.forbes-seen { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.4rem; padding: 3.5rem var(--bv-space-3); border-top: 1px solid var(--bv-border); border-bottom: 1px solid var(--bv-border); background: var(--bv-surface); }
+.forbes-seen .description-text { margin: 0; }
+.forbes-featured { display: grid; grid-template-columns: minmax(280px, 0.8fr) 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.75rem, 4vw, 3.5rem); margin-bottom: 4.5rem; background: var(--bv-surface); border: 1px solid var(--bv-border-strong); border-radius: 28px; }
+.forbes-featured-from { display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
+.forbes-featured h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.forbes-featured .description-text { margin: 0 0 1.75rem; }
+@media (max-width: 860px) {
+  .forbes-featured { grid-template-columns: 1fr; border-radius: 20px; margin-bottom: 3rem; }
+}

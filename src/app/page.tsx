@@ -21,6 +21,7 @@ import { getDb } from "@/lib/firebase";
 import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 import { Section } from "@/components/Section";
 import { Card, StatTile } from "@/components/Card";
+import { ForbesSeenIn } from "@/components/ForbesFeature";
 import { BrandsTicker } from "@/components/BrandsTicker";
 import { fallbackBrands } from "@/lib/brand-logo-sources";
 import { PagedRowCarousel } from "@/components/PagedRowCarousel";
@@ -546,6 +547,8 @@ export default function Home() {
                 </div>
 
             </section>
+
+            <ForbesSeenIn />
 
             {/* --- What We Do --- */}
             <Section 
