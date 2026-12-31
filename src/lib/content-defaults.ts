@@ -74,7 +74,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       hq_label: "GLOBAL_HQ",
       hq_address: "Dover, Delaware",
       hq_number: "+44 208 103 9952",
-      email: "campaigns@beyondvisionltd.org",
+      email: "campaigns@beyondvisionagency.com",
       copyright: "Copyright 2026 BEYOND VISION. ALL RIGHTS RESERVED.",
       cta_title: "Ready to move?",
       cta_subtitle: "Contact our team about creator management or brand campaign access.",
@@ -686,12 +686,13 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
 
 export const PAGE_DEFAULTS = Object.fromEntries(PAGE_DEFINITIONS.map((page) => [page.id, page.defaults]));
 
-export const CONTACT_EMAIL = "campaigns@beyondvisionltd.org";
+export const CONTACT_EMAIL = "campaigns@beyondvisionagency.com";
 
 const LEGACY_CONTACT_EMAILS = new Set([
   "info@beyondvision.com",
   "hq@beyondvision.com",
   "campagins@beyondvisionltd.org",
+  "campaigns@beyondvisionltd.org",
 ]);
 
 export function resolveContactEmail(email?: string | null): string {

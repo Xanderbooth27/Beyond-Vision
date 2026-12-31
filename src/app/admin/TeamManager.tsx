@@ -242,7 +242,7 @@ export default function TeamManager() {
                   type="email"
                   value={form.email}
                   onChange={(event) => setForm({ ...form, email: event.target.value })}
-                  placeholder="e.g. campaigns@beyondvisionltd.org"
+                  placeholder="e.g. campaigns@beyondvisionagency.com"
                   required
                   style={inputStyle}
                 />
