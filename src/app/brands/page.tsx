@@ -10,12 +10,14 @@ import { ArrowUpRight, BarChart3, Camera, Megaphone, PenTool, Rocket, Search, Sp
 import AmbientBackground from "@/components/AmbientBackground";
 import { BrandsTicker } from "@/components/BrandsTicker";
 import { Card } from "@/components/Card";
+import { FaqList } from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { Section } from "@/components/Section";
 import { BrandsAboutMediaGrid } from "@/components/BrandsAboutMediaGrid";
 import { getHomeArchiveCampaigns, type HomeCampaignCard } from "@/lib/campaign-archive";
 import { getPageContent } from "@/lib/cms";
+import { brandFaqs } from "@/lib/page-faqs";
 import { CLIENT_TESTIMONIALS, resolveClientTestimonials } from "@/lib/client-testimonials";
 import { getDb } from "@/lib/firebase";
 import {
@@ -288,6 +290,10 @@ export default function BrandsPage() {
               </Card>
             ))}
           </div>
+        </Section>
+
+        <Section title="What brands ask us" subtitle="Questions">
+          <FaqList items={brandFaqs} />
         </Section>
 
         <section className="section-container" style={{ paddingTop: 0, paddingBottom: "5rem" }}>

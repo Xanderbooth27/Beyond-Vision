@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SiteTracker from "@/components/SiteTracker";
+import { FORBES_ARTICLE } from "@/components/ForbesFeature";
 import { SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -51,11 +52,22 @@ export const metadata: Metadata = {
 const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
   name: "Beyond Vision",
   legalName: "Beyond Vision Ltd",
   url: SITE_URL,
   logo: `${SITE_URL}/logo_main.jpg`,
   description: HOME_DESC,
+  email: "campaigns@beyondvisionagency.com",
+  foundingDate: "2022",
+  founder: {
+    "@type": "Person",
+    name: "Cory Hodkinson",
+    jobTitle: "Founder and CEO",
+    subjectOf: { "@type": "Article", headline: FORBES_ARTICLE.title, url: FORBES_ARTICLE.url, datePublished: "2026-03-20" },
+  },
+  address: { "@type": "PostalAddress", addressCountry: "GB" },
+  knowsAbout: ["Influencer marketing", "TikTok marketing", "Creator management", "Creator rates and CPM"],
   areaServed: ["GB", "US"],
   sameAs: [
     "https://www.instagram.com/beyondvisionltd/",

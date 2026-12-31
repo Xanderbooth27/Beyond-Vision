@@ -10,6 +10,8 @@ import {
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { FaqJsonLd } from "@/components/Faq";
+import { homeFaqs, type Faq } from "@/lib/page-faqs";
 import HeroGrid from "@/components/HeroGrid";
 import CampaignPlanner from "@/components/CampaignPlanner";
 import { staticPosts } from "@/lib/blog-static";
@@ -54,14 +56,6 @@ type HomeBlog = {
 };
 
 type HomeStat = { value: string; label: string };
-type HomeFaqItem = { q: string; a?: string } | string;
-
-const DEFAULT_FAQ_ENTRIES = [
-    { q: "How do you vet creator fit?", a: "We look at audience fit, category alignment, content style, platform history, deliverables, usage needs, and whether the partnership can feel native to the creator's community." },
-    { q: "What campaign work do you manage?", a: "We handle sourcing, negotiation, deal terms, creative direction, content approvals, posting windows, partner communication, and campaign reporting." },
-    { q: "Do you support global activations?", a: "Yes. We support creator and brand partnerships across multiple markets, with campaign planning adjusted for platform, region, timing, and audience behavior." },
-];
-
 type HomePageContent = {
     hero_badge: string;
     hero_title: string;
@@ -74,7 +68,6 @@ type HomePageContent = {
     about_body: string;
     about_image: string;
     about_stats: HomeStat[];
-    faqs: HomeFaqItem[];
 };
 
 const HOME_FALLBACK_CONTENT: HomePageContent = {
@@ -92,7 +85,6 @@ const HOME_FALLBACK_CONTENT: HomePageContent = {
         { value: "GBP 4M+", label: "PAID TO CREATORS" },
         { value: "1BN+", label: "COMBINED REACH" },
     ],
-    faqs: DEFAULT_FAQ_ENTRIES,
 };
 
 function polishHomeContent(content: Partial<HomePageContent>): HomePageContent {
@@ -212,25 +204,14 @@ function AboutUsDetail() {
     );
 }
 
-function getFaqQuestion(item: HomeFaqItem) {
-    return typeof item === "string" ? item : item.q;
-}
-
-function getFaqAnswer(item: HomeFaqItem, index: number) {
-    if (typeof item === "object" && item.a?.trim()) return item.a;
-    const question = getFaqQuestion(item);
-    return DEFAULT_FAQ_ENTRIES[index]?.a ?? DEFAULT_FAQ_ENTRIES.find((entry) => entry.q === question)?.a ?? "";
-}
-
-function HomeFaqAccordion({ items }: { items: HomeFaqItem[] }) {
+function HomeFaqAccordion({ items }: { items: Faq[] }) {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
             {items.map((item, index) => {
                 const open = openIndex === index;
-                const question = getFaqQuestion(item);
-                const answer = getFaqAnswer(item, index);
+                const { q: question, a: answer } = item;
 
                 return (
                     <Card key={`${question}-${index}`} padding="0" hover={false} style={{ overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)" }}>
@@ -255,8 +236,9 @@ function HomeFaqAccordion({ items }: { items: HomeFaqItem[] }) {
                             <span style={{ fontWeight: 800, fontSize: "0.92rem", lineHeight: 1.45 }}>{question}</span>
                             {open ? <Minus size={16} color="var(--bv-muted)" aria-hidden /> : <Plus size={16} color="var(--bv-muted)" aria-hidden />}
                         </button>
-                        {open && answer ? (
+                        {/* Hidden, not removed: Google and AI assistants read the answers from the page. */}
                             <p
+                                hidden={!open}
                                 style={{
                                     margin: 0,
                                     padding: "0 1.35rem 1.15rem",
@@ -269,7 +251,6 @@ function HomeFaqAccordion({ items }: { items: HomeFaqItem[] }) {
                             >
                                 {answer}
                             </p>
-                        ) : null}
                     </Card>
                 );
             })}
@@ -737,7 +718,8 @@ export default function Home() {
             <div className="section-container home-qna-blog" style={{ padding: "calc(var(--section-y) * 0.82) var(--bv-space-3) calc(var(--section-y) * 0.7)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem" }}>
                 <div>
                     <h2 className="title-md" style={{ marginBottom: "2rem" }}>Creator + Brand Q&A</h2>
-                    <HomeFaqAccordion items={pageContent.faqs || DEFAULT_FAQ_ENTRIES} />
+                    <FaqJsonLd items={homeFaqs} />
+                    <HomeFaqAccordion items={homeFaqs} />
                 </div>
                 <div>
                     <h2 className="title-md" style={{ marginBottom: "2rem" }}>Industry Notes</h2>

@@ -98,10 +98,6 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       { key: "about_image", label: "About Image", type: "image" },
       { key: "about_stats", label: "About Stat Tiles", type: "array:object", itemFields: statFields },
       { key: "case_cards", label: "Case Study Cards", type: "array:object", itemFields: cardFields },
-      { key: "faqs", label: "Q&A Items", type: "array:object", itemFields: [
-        { key: "q", label: "Question" },
-        { key: "a", label: "Answer", type: "textarea" },
-      ] },
     ],
     defaults: {
       hero_badge: "Brands we work with",
@@ -128,11 +124,6 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
           image: "",
           href: "/case-studies",
         },
-      ],
-      faqs: [
-        { q: "How do you vet talent?", a: "We review performance data, audience fit, and brand safety before recommending talent." },
-        { q: "What are your primary KPIs?", a: "We focus on engagement quality, reach, conversion signals, and audience retention." },
-        { q: "Do you handle global scale?", a: "Yes. We support brand and creator activations across multiple regions." },
       ],
     },
   },

@@ -7,10 +7,12 @@ import Link from "next/link";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import { ArrowUpRight, ExternalLink, Play } from "lucide-react";
 import AmbientBackground from "@/components/AmbientBackground";
+import { FaqList } from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { Section } from "@/components/Section";
 import { getPageContent } from "@/lib/cms";
+import { caseStudyFaqs } from "@/lib/page-faqs";
 import { getDb } from "@/lib/firebase";
 import type { Campaign } from "@/lib/spec-data";
 import { driveCaseStudies, driveThumbnailUrl, type DriveCaseStudy } from "@/lib/drive-content";
@@ -176,6 +178,10 @@ export default function CaseStudiesPage() {
             <Link href="/influencer-rate-calculator#brands" className="case-link">what a video like these should cost</Link>.
           </p>
         </Section>
+        <Section title="About these results" subtitle="Questions">
+          <FaqList items={caseStudyFaqs} />
+        </Section>
+
       </main>
 
       <Footer />

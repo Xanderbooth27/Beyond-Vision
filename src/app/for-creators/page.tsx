@@ -8,11 +8,13 @@ import AmbientBackground from "@/components/AmbientBackground";
 import { BrandsTicker } from "@/components/BrandsTicker";
 import { TalentRosterCarousel } from "@/components/TalentRosterCarousel";
 import { Card, StatTile } from "@/components/Card";
+import { FaqList } from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { Section } from "@/components/Section";
 import RateCalculator from "@/components/RateCalculator";
 import { getPageContent } from "@/lib/cms";
+import { creatorFaqs } from "@/lib/page-faqs";
 import { getDb } from "@/lib/firebase";
 import {
   buildRosterCreators,
@@ -239,6 +241,10 @@ export default function CreatorsLandingPage() {
               </Card>
             ))}
           </div>
+        </Section>
+
+        <Section title="What creators ask us" subtitle="Questions">
+          <FaqList items={creatorFaqs} />
         </Section>
 
         <section className="section-container" style={{ paddingTop: 0, paddingBottom: "5rem" }}>
