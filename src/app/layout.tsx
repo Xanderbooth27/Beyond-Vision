@@ -12,7 +12,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 const HOME_TITLE = "Beyond Vision | UK Creator Management Agency for TikTok and Instagram";
-const HOME_DESC = "Beyond Vision is a UK creator management agency. We manage TikTok and Instagram creators and run influencer campaigns for brands, from casting and rates to content and results.";
+const HOME_DESC = "UK creator management and influencer marketing agency. We manage TikTok and Instagram creators and run campaigns for brands in the UK and US.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
