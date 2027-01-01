@@ -311,24 +311,6 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
     },
   },
   {
-    id: "work",
-    label: "Work Page",
-    path: "/work",
-    fields: [
-      ...baseHeroFields,
-      { key: "empty_msg", label: "Empty State Message" },
-      { key: "sync_msg", label: "Loading Message" },
-    ],
-    defaults: {
-      hero_badge: "The Performance Portfolio",
-      hero_title: "Impact-Driven Social-First Cases",
-      hero_text: "Engineering viral growth through community-first storytelling.",
-      hero_image: "",
-      empty_msg: "NO_CAMPAIGNS_FOUND_FOR_CRITERIA",
-      sync_msg: "SYNCING_PERFORMANCE_DATA...",
-    },
-  },
-  {
     id: "recent-campaigns",
     label: "Recent Campaigns Page",
     path: "/recent-campaigns",

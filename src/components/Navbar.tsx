@@ -161,6 +161,8 @@ export default function Navbar() {
                 {/* Mobile Menu Button */}
                 <button 
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={mobileMenuOpen}
                     style={{ 
                         width: "48px", 
                         height: "48px", 
@@ -272,10 +274,9 @@ export default function Navbar() {
                                         Send a brief
                                     </button>
                                 </Link>
-                                <div style={{ display: "flex", justifyContent: "space-between", color: "rgba(255,255,255,0.2)", fontSize: "0.6rem", fontWeight: 900, letterSpacing: "2px" }}>
-                                    <span>BV_ARCHIVE_NODE_8</span>
-                                    <span>IG: @BEYONDVISION</span>
-                                </div>
+                                <a href="https://www.instagram.com/beyondvisionltd/" target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", color: "rgba(255,255,255,0.62)", fontSize: "0.85rem", fontWeight: 700, textDecoration: "none" }}>
+                                    Instagram @beyondvisionltd
+                                </a>
                             </div>
                         </div>
                     </motion.div>

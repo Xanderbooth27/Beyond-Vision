@@ -38,6 +38,5 @@ export const PAGES: { path: string; priority: number }[] = [
   { path: "/contact", priority: 0.6 },
   { path: "/creators-what-we-offer", priority: 0.6 },
   { path: "/creators-why-we-do-it", priority: 0.5 },
-  { path: "/work", priority: 0.5 },
   { path: "/blog", priority: 0.5 },
 ];

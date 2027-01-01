@@ -27,11 +27,17 @@ export type HomeCampaignCard = {
   month: string;
   year: string;
   strategy: string;
+  postUrl: string;
 };
 
 function monthIndex(month: string) {
   const index = MONTH_ORDER.indexOf(month as (typeof MONTH_ORDER)[number]);
   return index === -1 ? 0 : index;
+}
+
+/** Only campaigns we can link to their real TikTok (Xander, 2026-11-17). */
+export function linkedCampaigns() {
+  return uniqueCampaignsByIdentity(driveCampaignContent.filter((c) => /tiktok\.com/.test(c.postUrl || "")));
 }
 
 /** Same campaign archive as /recent-campaigns, newest first. */
@@ -53,6 +59,7 @@ export function driveCampaignToHomeCard(campaign: DriveCampaignContent): HomeCam
     month: campaign.month,
     year: campaign.year,
     strategy: campaign.title,
+    postUrl: campaign.postUrl || "",
   };
 }
 
@@ -81,6 +88,6 @@ export function uniqueCampaignsByIdentity(campaigns: DriveCampaignContent[]) {
 }
 
 export function getHomeArchiveCampaigns(limit?: number): HomeCampaignCard[] {
-  const sorted = uniqueCampaignsByIdentity(sortCampaignsByRecency(driveCampaignContent)).map(driveCampaignToHomeCard);
+  const sorted = sortCampaignsByRecency(linkedCampaigns()).map(driveCampaignToHomeCard);
   return limit ? sorted.slice(0, limit) : sorted;
 }

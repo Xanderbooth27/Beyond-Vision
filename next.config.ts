@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     return [
       // The old site's creator pages, still in Google (Search Console, 2026-12-22).
       { source: "/our-talents/prettyxboi", destination: "/roster/prettyxboi", permanent: true },
+      // The old portfolio page, always empty (2027-01-01).
+      { source: "/work", destination: "/case-studies", permanent: true },
       { source: "/our-talents/:path*", destination: "/roster", permanent: true },
       { source: "/contact", has: [{ type: "query", key: "type", value: "brand" }], destination: "/brief", permanent: false },
       { source: "/contact", has: [{ type: "query", key: "service" }], destination: "/brief", permanent: false },

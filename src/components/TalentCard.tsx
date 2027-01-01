@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { TalentCardCreator } from "@/lib/talent-display";
 import { formatAudienceLine, formatNicheLabel, getCreatorPlatforms } from "@/lib/talent-display";
+import { findCreator } from "@/lib/public-pages";
 import styles from "@/components/TalentCard.module.css";
 
 export function TalentCard({ creator }: { creator: TalentCardCreator }) {
@@ -27,7 +28,7 @@ export function TalentCard({ creator }: { creator: TalentCardCreator }) {
                         </span>
                     ))}
                 </div>
-                <Link href="/roster" className={styles.cta}>
+                <Link href={creator.id && findCreator(creator.id) ? `/roster/${creator.id}` : "/roster"} className={styles.cta}>
                     View profile <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
                 </Link>
             </div>

@@ -21,7 +21,7 @@ export function CampaignCard({ campaign }: { campaign: HomeCampaignCard }) {
                     <span className={styles.platformPill}>{campaign.month}</span>
                     <span className={styles.platformPill}>{campaign.year}</span>
                 </div>
-                <Link href="/recent-campaigns" className={styles.cta}>
+                <Link href={campaign.postUrl} target="_blank" rel="noopener noreferrer" className={styles.cta}>
                     Watch campaign <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
                 </Link>
             </div>

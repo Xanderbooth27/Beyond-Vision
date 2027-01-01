@@ -12,8 +12,8 @@ import Navbar from "@/components/Navbar";
 import { Section } from "@/components/Section";
 import { ActionCTA } from "@/components/CTA";
 import { getPageContent } from "@/lib/cms";
-import { sortCampaignsByRecency, uniqueCampaignsByIdentity } from "@/lib/campaign-archive";
-import { campaignPlaybackUrl, driveCampaignContent, type DriveCampaignContent } from "@/lib/drive-content";
+import { sortCampaignsByRecency, linkedCampaigns } from "@/lib/campaign-archive";
+import { campaignPlaybackUrl, type DriveCampaignContent } from "@/lib/drive-content";
 
 const CAMPAIGN_YEAR = "2026";
 
@@ -30,10 +30,7 @@ export default function RecentCampaignsPage() {
   const [search, setSearch] = useState("");
   const [playingCampaign, setPlayingCampaign] = useState<DriveCampaignContent | null>(null);
   // Xander, 2026-11-17: only campaigns we can link to their real TikTok. No Drive copies.
-  const archiveCampaigns = useMemo(
-    () => uniqueCampaignsByIdentity(driveCampaignContent.filter((campaign) => /tiktok\.com/.test(campaign.postUrl || ""))),
-    []
-  );
+  const archiveCampaigns = useMemo(() => linkedCampaigns(), []);
 
   useEffect(() => {
     getPageContent("recent-campaigns").then((data) => {
