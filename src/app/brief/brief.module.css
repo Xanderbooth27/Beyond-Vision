@@ -266,6 +266,59 @@
     color: var(--bv-faint);
 }
 
+.drop {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 20px;
+    border: 1.5px dashed rgba(255, 244, 87, 0.5);
+    border-radius: 16px;
+    background: rgba(255, 244, 87, 0.05);
+    color: var(--accent);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.drop:hover,
+.drop:focus-visible {
+    background: rgba(255, 244, 87, 0.1);
+    border-color: var(--accent);
+}
+
+.drop > span {
+    flex: 1;
+}
+
+.drop svg {
+    flex: none;
+}
+
+.drop strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--bv-text);
+}
+
+.drop em {
+    display: block;
+    margin-top: 3px;
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--bv-muted);
+}
+
+.dropBig {
+    padding: 30px 24px;
+}
+
+.dropBig + .fileList {
+    padding-top: 14px;
+}
+
 .fileList {
     list-style: none;
     margin: 0;

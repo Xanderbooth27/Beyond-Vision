@@ -11,7 +11,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronUp, Paperclip, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronUp, Paperclip, Upload, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { driveCreators } from "@/lib/drive-content";
 import { CONTACT_EMAIL } from "@/lib/content-defaults";
@@ -102,6 +102,8 @@ function BriefFlow() {
     const [sent, setSent] = useState(false);
     const [error, setError] = useState("");
     const [paperOpen, setPaperOpen] = useState(false);
+    // "Upload my brief" (2027-01-01): a brand with a finished brief sends it from one short screen.
+    const [quick, setQuick] = useState(false);
     const [honey, setHoney] = useState("");
     const loadedAt = useRef<number>(0);
     const [ref, setRef] = useState("");
@@ -128,7 +130,7 @@ function BriefFlow() {
         }
     }, [params]);
 
-    const set = <K extends keyof Brief>(k: K, v: Brief[K]) => setB((prev) => ({ ...prev, [k]: v }));
+    const set = <K extends keyof Brief>(k: K, v: Brief[K]) => { setError(""); setB((prev) => ({ ...prev, [k]: v })); };
     // "Not sure yet" and "Worldwide" stand alone: picking one clears the rest, and the other way round.
     const ALONE = ["Not sure yet", "Worldwide"];
     const toggle = (k: "platforms" | "regions" | "creators", v: string) =>
@@ -171,6 +173,7 @@ function BriefFlow() {
 
     const addFiles = async (list: FileList | File[]) => {
         setFileError("");
+        setError("");
         const incoming = Array.from(list);
         const room = MAX_FILES - files.length;
         if (room <= 0) return setFileError(`Up to ${MAX_FILES} files.`);
@@ -193,7 +196,15 @@ function BriefFlow() {
         if (incoming.length > room) setFileError(`Up to ${MAX_FILES} files.`);
     };
 
+    const openQuick = () => {
+        setQuick(true);
+        setError("");
+        track("Opened Upload my brief");
+    };
+
     const send = async () => {
+        if (quick && !files.length && !b.message.trim()) return setError("Add your brief, or paste a link to it.");
+        if (quick && !filled.brand) return setError("Add your brand name.");
         if (!canSend) {
             setError(!filled.you ? "Add your name and an email we can reply to." : "Add your brand name on the first step.");
             return;
@@ -229,20 +240,51 @@ function BriefFlow() {
     };
 
     const onKey = (e: React.KeyboardEvent) => {
-        if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement)) {
+        if (e.key === "Enter" && e.target instanceof HTMLInputElement) {
             e.preventDefault();
-            if (step === STEPS.length - 1) send();
+            if (quick || step === STEPS.length - 1) send();
             else if (canContinue) next();
         }
     };
 
+    const pasteFiles = (e: React.ClipboardEvent) => {
+        const pasted = Array.from(e.clipboardData.files || []);
+        if (pasted.length) { e.preventDefault(); addFiles(pasted); }
+    };
+    // Used by both ways in: the questions and "Upload my brief".
+    const nameAndEmail = (
+        <div className={styles.twoUp}>
+            <label className={styles.field}>
+                <span>Your name</span>
+                <input value={b.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" maxLength={80} />
+            </label>
+            <label className={styles.field}>
+                <span>Work email</span>
+                <input type="email" value={b.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" maxLength={120} />
+            </label>
+        </div>
+    );
+    const fileList = files.length > 0 && (
+        <ul className={styles.fileList}>
+            {files.map((f, i) => (
+                <li key={i}>
+                    <span>{f.name}</span>
+                    <em>{fmtSize(f.size)}</em>
+                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}><X size={14} /></button>
+                </li>
+            ))}
+        </ul>
+    );
+    const trap = <input className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden value={honey} onChange={(e) => setHoney(e.target.value)} name="website_url_2" />;
+
     const paper = (
-        <Paper b={b} filled={filled} refNo={ref} today={today} sent={sent} files={files} onJump={sent ? undefined : (i) => { go(i); setPaperOpen(false); }} />
+        <Paper b={b} filled={filled} refNo={ref} today={today} sent={sent} files={files} short={quick} onJump={sent || quick ? undefined : (i) => { go(i); setPaperOpen(false); }} />
     );
 
     return (
         <main className={styles.page}>
             <Navbar />
+            <input ref={fileInput} type="file" accept={ACCEPT} multiple hidden aria-label="Add a file" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
             <div className={styles.shell}>
                 <section className={styles.ask} onKeyDown={onKey}>
                     {sent ? (
@@ -255,6 +297,42 @@ function BriefFlow() {
                             <div className={styles.doneActions}>
                                 <Link href="/case-studies" className={styles.primary}>See our work <ArrowUpRight size={18} /></Link>
                                 <Link href="/roster" className={styles.ghost}>Browse the roster</Link>
+                            </div>
+                        </motion.div>
+                    ) : quick ? (
+                        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+                            <h1 className={styles.q}>Upload your brief</h1>
+                            <p className={styles.hint}>We&apos;ll read it and reply with creators who fit, their rates and dates.</p>
+                            <div className={styles.fields}>
+                                <div>
+                                    <button type="button" className={`${styles.drop} ${styles.dropBig}`} onClick={() => fileInput.current?.click()}
+                                        onDragOver={(e) => e.preventDefault()}
+                                        onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); }}>
+                                        <Upload size={20} />
+                                        <span><strong>{files.length ? "Add another file" : "Choose a file"}</strong><em>or drop it here. PDF, deck, Word, Excel or image, up to 12 MB.</em></span>
+                                    </button>
+                                    {fileList}
+                                    {fileError && <p className={styles.err}>{fileError}</p>}
+                                </div>
+                                <label className={styles.field}>
+                                    <span>Brand</span>
+                                    <input value={b.brand} onChange={(e) => set("brand", e.target.value)} placeholder="e.g. Glow Labs" maxLength={80} />
+                                </label>
+                                {nameAndEmail}
+                                <div className={styles.field}>
+                                    <span>Anything else, or a link to your brief <em>optional</em></span>
+                                    <div className={styles.noteBox}>
+                                        <textarea value={b.message} onChange={(e) => set("message", e.target.value)} onPaste={pasteFiles} rows={3} maxLength={3000} aria-label="Anything else, or a link to your brief" placeholder="Budget, dates, a Google Drive link. You can paste a screenshot too." />
+                                    </div>
+                                </div>
+                                {trap}
+                            </div>
+                            {error && <p className={styles.err} role="alert">{error}</p>}
+                            <div className={styles.nav}>
+                                <button type="button" className={styles.back} onClick={() => { setQuick(false); setError(""); }}><ArrowLeft size={16} /> Back</button>
+                                <button type="button" className={styles.primary} disabled={sending} onClick={send}>
+                                    {sending ? "Sending…" : "Send brief"} {!sending && <ArrowUpRight size={18} />}
+                                </button>
                             </div>
                         </motion.div>
                     ) : (
@@ -282,6 +360,11 @@ function BriefFlow() {
 
                                     {stepKey === "brand" && (
                                         <div className={styles.fields}>
+                                            <button type="button" className={styles.drop} onClick={openQuick}>
+                                                <Upload size={20} />
+                                                <span><strong>Upload my brief</strong><em>Already have one? Send it and skip the questions.</em></span>
+                                                <ArrowRight size={18} />
+                                            </button>
                                             <label className={styles.field}>
                                                 <span>Brand</span>
                                                 <input autoFocus value={b.brand} onChange={(e) => set("brand", e.target.value)} placeholder="e.g. Glow Labs" maxLength={80} />
@@ -355,16 +438,7 @@ function BriefFlow() {
 
                                     {stepKey === "you" && (
                                         <div className={styles.fields}>
-                                            <div className={styles.twoUp}>
-                                                <label className={styles.field}>
-                                                    <span>Your name</span>
-                                                    <input autoFocus value={b.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" maxLength={80} />
-                                                </label>
-                                                <label className={styles.field}>
-                                                    <span>Work email</span>
-                                                    <input type="email" value={b.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" maxLength={120} />
-                                                </label>
-                                            </div>
+                                            {nameAndEmail}
                                             <label className={styles.field}>
                                                 <span>Phone or WhatsApp <em>optional</em></span>
                                                 <input type="tel" value={b.phone} onChange={(e) => set("phone", e.target.value)} autoComplete="tel" maxLength={40} />
@@ -379,10 +453,7 @@ function BriefFlow() {
                                                     <textarea
                                                         value={b.message}
                                                         onChange={(e) => set("message", e.target.value)}
-                                                        onPaste={(e) => {
-                                                            const pasted = Array.from(e.clipboardData.files || []);
-                                                            if (pasted.length) { e.preventDefault(); addFiles(pasted); }
-                                                        }}
+                                                        onPaste={pasteFiles}
                                                         rows={4}
                                                         maxLength={3000}
                                                         placeholder="The product, must-haves, creators you like, links. Paste a screenshot or drop your brief here."
@@ -392,23 +463,12 @@ function BriefFlow() {
                                                             <Paperclip size={15} /> Attach
                                                         </button>
                                                         <span className={styles.attachHint}>PDF, deck, image. Up to 3.</span>
-                                                        <input ref={fileInput} type="file" accept={ACCEPT} multiple hidden onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
                                                     </div>
-                                                    {files.length > 0 && (
-                                                        <ul className={styles.fileList}>
-                                                            {files.map((f, i) => (
-                                                                <li key={i}>
-                                                                    <span>{f.name}</span>
-                                                                    <em>{fmtSize(f.size)}</em>
-                                                                    <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}><X size={14} /></button>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    )}
+                                                    {fileList}
                                                 </div>
                                                 {fileError && <p className={styles.err}>{fileError}</p>}
                                             </div>
-                                            <input className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden value={honey} onChange={(e) => setHoney(e.target.value)} name="website_url_2" />
+                                            {trap}
                                         </div>
                                     )}
                                 </motion.div>
@@ -443,7 +503,7 @@ function BriefFlow() {
             </div>
 
             {/* Phone: the brief lives in a bar along the bottom and opens over the page. */}
-            {!sent && (
+            {!sent && !quick && (
                 <div className={styles.dock}>
                     <button type="button" className={styles.dockBar} onClick={() => setPaperOpen(true)}>
                         <span>Your brief</span>
@@ -484,8 +544,8 @@ function Chips({ options, on, onPick, multi = false }: { options: string[]; on: 
     );
 }
 
-function Paper({ b, filled, refNo, today, sent, files, onJump }: {
-    b: Brief; filled: Record<string, boolean>; refNo: string; today: string; sent: boolean; files: Attached[]; onJump?: (i: number) => void;
+function Paper({ b, filled, refNo, today, sent, files, short = false, onJump }: {
+    b: Brief; filled: Record<string, boolean>; refNo: string; today: string; sent: boolean; files: Attached[]; short?: boolean; onJump?: (i: number) => void;
 }) {
     const picked = ROSTER.filter((r) => b.creators.includes(r.id)).map((r) => r.name);
     const rows: { k: string; label: string; value: string; i: number }[] = [
@@ -509,7 +569,7 @@ function Paper({ b, filled, refNo, today, sent, files, onJump }: {
                 <span>{today}</span>
             </div>
             <ol className={styles.paperRows}>
-                {rows.map((r) => (
+                {rows.filter((r) => !short || r.value || r.k === "brand" || r.k === "you").map((r) => (
                     <li key={r.k}>
                         <button type="button" disabled={!onJump} onClick={() => onJump?.(r.i)} className={styles.paperRow}>
                             <span className={styles.paperLabel}>{r.label}</span>
