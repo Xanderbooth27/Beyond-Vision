@@ -1,0 +1,41 @@
+# After a deploy goes live, tell Bing which pages changed (scripts/indexnow.mjs).
+name: IndexNow
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  deployments: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  tell-bing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait until this version is live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&environment=Production" --jq '.[0].id // empty')
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // empty')
+              echo "deploy: $state"
+              [ "$state" = success ] && sleep 20 && exit 0
+              case "$state" in failure|error) exit 1;; esac
+            fi
+            sleep 10
+          done
+          echo "the deploy did not finish in time"; exit 1
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - run: node scripts/indexnow.mjs
