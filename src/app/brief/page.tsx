@@ -34,7 +34,7 @@ const ACCEPT = ".pdf,.png,.jpg,.jpeg,.gif,.webp,.docx,.pptx,.xlsx";
 
 const ROSTER = driveCreators
     .filter((c) => c.id !== "realglorious-500k")
-    .map((c) => ({ id: c.id, name: c.name, followers: c.followers, tiktok: c.tiktokUrl || "", img: `/drive-content/creators/${c.id}.png` }));
+    .map((c) => ({ id: c.id, name: c.name, followers: c.followers, tiktok: c.tiktokUrl || "", img: `/drive-content/creators/${c.id}.webp` }));
 
 type Attached = { name: string; size: number; data: string };
 

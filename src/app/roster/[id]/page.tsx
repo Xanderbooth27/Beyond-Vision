@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { DetailFrame, MoreCard, Stat } from "@/components/DetailPage";
 import { ShortlistBar, ShortlistButton } from "@/components/Shortlist";
-import { caseImage, casesForCreator, creatorImage, findCreator, rosterCreators } from "@/lib/public-pages";
+import { shareImage, caseImage, casesForCreator, creatorImage, findCreator, rosterCreators } from "@/lib/public-pages";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     true,
   );
   // Link previews and Google Images show this page's own picture, not the logo.
-  return { ...m, openGraph: { ...m.openGraph, images: [{ url: creatorImage(r), alt: r.name }] }, twitter: { ...m.twitter, images: [creatorImage(r)] } };
+  return { ...m, openGraph: { ...m.openGraph, images: [{ url: shareImage(creatorImage(r)), alt: r.name }] }, twitter: { ...m.twitter, images: [creatorImage(r)] } };
 }
 
 export default async function CreatorPage({ params }: { params: Promise<{ id: string }> }) {

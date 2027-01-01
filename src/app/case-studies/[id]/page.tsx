@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { DetailFrame, MoreCard, Stat } from "@/components/DetailPage";
-import { caseImage, caseStudies, creatorForCase, engagementRate, findCaseStudy } from "@/lib/public-pages";
+import { shareImage, caseImage, caseStudies, creatorForCase, engagementRate, findCaseStudy } from "@/lib/public-pages";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     true,
   );
   // Link previews and Google Images show this page's own picture, not the logo.
-  return { ...m, openGraph: { ...m.openGraph, images: [{ url: caseImage(c), alt: `${c.creator} x ${c.brand}` }] }, twitter: { ...m.twitter, images: [caseImage(c)] } };
+  return { ...m, openGraph: { ...m.openGraph, images: [{ url: shareImage(caseImage(c)), alt: `${c.creator} x ${c.brand}` }] }, twitter: { ...m.twitter, images: [caseImage(c)] } };
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ id: string }> }) {

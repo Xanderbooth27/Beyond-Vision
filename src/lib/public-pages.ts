@@ -53,3 +53,6 @@ export function engagementRate(c: DriveCaseStudy): string | null {
   const rate = ((parseCount(c.metrics.likes) + parseCount(c.metrics.comments)) / views) * 100;
   return rate.toFixed(1);
 }
+
+/** The picture in a link preview: the PNG, since some apps do not show WebP. */
+export const shareImage = (url: string) => url.replace(/\.webp$/, ".png");

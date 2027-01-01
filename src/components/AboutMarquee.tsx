@@ -25,7 +25,7 @@ const creatorRules = {
 function CreatorCard({ creator }: { creator: PublicCreator }) {
     return (
         <div className={styles.card}>
-            <img src={creator.imageUrl} alt={creator.name} className={styles.image} />
+            <img src={creator.imageUrl} alt={creator.name} className={styles.image} loading="lazy" decoding="async" />
         </div>
     );
 }

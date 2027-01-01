@@ -4,7 +4,8 @@
 // headline. Every clip is one continuous shot (no scene cut inside it), 2.5 to
 // 8 seconds, silent, fading up from dark and back down at its ends, so a loop
 // is a soft dip, never a jump. Columns flow continuously, alternating up and
-// down. Clips live in /public/hero-clips (about 8 MB in total).
+// down. Clips live in /public/hero-clips: 5 MB for computers, and a "-sm" copy of
+// each for phones (1.4 MB). Each clip downloads once and every tile shares it.
 
 import { useEffect, useRef, useState } from "react";
 
@@ -47,7 +48,7 @@ function columnClips(c: number): string[] {
     return Array.from({ length: PER_COLUMN }, (_, r) => {
         const n = c * PER_COLUMN + r;
         const deal = DEALS[n % DEALS.length];
-        return `${deal[Math.floor(n / DEALS.length) % deal.length]}#t=${(c * 3 + r * 5) % 4}`;
+        return deal[Math.floor(n / DEALS.length) % deal.length];
     });
 }
 
@@ -58,6 +59,7 @@ export default function HeroGrid() {
     // anyway (they used to download them regardless).
     const [ready, setReady] = useState(false);
     const [wide, setWide] = useState(false);
+    const [clipUrls, setClipUrls] = useState<Record<string, string>>({});
     const root = useRef<HTMLDivElement>(null);
     const label = useRef<HTMLDivElement>(null);
 
@@ -75,6 +77,47 @@ export default function HeroGrid() {
             window.removeEventListener("load", go);
             if (t) clearTimeout(t);
         };
+    }, []);
+
+    // One download per clip (2027-01-01): the same clip sits in several tiles,
+    // and each tile used to fetch its own copy.
+    useEffect(() => {
+        if (!ready) return;
+        const stop = new AbortController();
+        const made: string[] = [];
+        const cols = Array.from({ length: COLUMNS }, (_, c) => c).filter((c) => wide || (c > 0 && c < COLUMNS - 1));
+        const queue = [...new Set(cols.flatMap(columnClips))];
+        const worker = async () => {
+            for (let src = queue.shift(); src && !stop.signal.aborted; src = queue.shift()) {
+                try {
+                    const res = await fetch(wide ? src : src.replace(".webm", "-sm.webm"), { signal: stop.signal });
+                    if (!res.ok) continue;
+                    const url = URL.createObjectURL(await res.blob());
+                    made.push(url);
+                    const key = src;
+                    setClipUrls((prev) => ({ ...prev, [key]: url }));
+                } catch {
+                    // That tile stays dark.
+                }
+            }
+        };
+        for (let i = 0; i < 3; i++) worker();
+        return () => {
+            stop.abort();
+            made.forEach((u) => URL.revokeObjectURL(u));
+            setClipUrls({});
+        };
+    }, [ready, wide]);
+
+    // Nothing plays while the hero is off screen.
+    useEffect(() => {
+        const box = root.current;
+        if (!box) return;
+        const io = new IntersectionObserver(([e]) => {
+            box.querySelectorAll("video").forEach((v) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+        });
+        io.observe(box);
+        return () => io.disconnect();
     }, []);
 
     useEffect(() => {
@@ -201,8 +244,9 @@ export default function HeroGrid() {
                                         data-clip={clipLabel(src)}
                                         style={{ position: "relative", aspectRatio: "9 / 16", marginBottom: "10px", borderRadius: "14px", overflow: "hidden", background: "#141414" }}
                                     >
-                                        {ready && <video
-                                            src={src}
+                                        {clipUrls[src] && <video
+                                            src={clipUrls[src]}
+                                            onLoadedMetadata={(e) => { const v = e.currentTarget; v.currentTime = ((c * 3 + (i % PER_COLUMN) * 5) % 4) % (v.duration || 4); }}
                                             autoPlay
                                             muted
                                             loop

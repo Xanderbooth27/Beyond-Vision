@@ -293,7 +293,7 @@ function CampaignCard({ campaign }: { campaign: CaseCampaign }) {
     <article className="campaign-card">
       <Link href={campaign.href} target="_blank" rel="noopener noreferrer" className="campaign-media" aria-label={`Open ${campaign.creator} x ${campaign.brand} campaign video`}>
         {campaign.thumbnail && (
-          <img src={campaign.thumbnail} alt={`${campaign.creator} x ${campaign.brand}`} className="campaign-thumb" />
+          <img src={campaign.thumbnail} alt={`${campaign.creator} x ${campaign.brand}`} className="campaign-thumb" loading="lazy" decoding="async" />
         )}
         <div className="campaign-scrim" />
         <div className="campaign-tags">

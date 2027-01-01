@@ -215,7 +215,7 @@ function CreatorCard({ creator, index, onWorkWithMe }: { creator: PublicCreator;
     >
       {HAS_PAGE.has(creator.id) && <ShortlistButton id={creator.id} name={creator.name} />}
       <div className="creator-image-wrap">
-        <img src={creator.imageUrl} alt={creator.name} className="creator-image" />
+        <img src={creator.imageUrl} alt={creator.name} className="creator-image" loading="lazy" decoding="async" />
       </div>
 
       <div className="creator-info">

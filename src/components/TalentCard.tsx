@@ -16,7 +16,7 @@ export function TalentCard({ creator }: { creator: TalentCardCreator }) {
 
     return (
         <article className={styles.card}>
-            <img className={styles.image} src={src} alt={name} />
+            <img className={styles.image} src={src} alt={name} loading="lazy" decoding="async" />
             <div className={styles.info}>
                 <h3 className={styles.name}>{name}</h3>
                 <p className={styles.category}>{niche}</p>

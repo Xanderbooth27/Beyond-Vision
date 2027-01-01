@@ -12,7 +12,7 @@ export function CampaignCard({ campaign }: { campaign: HomeCampaignCard }) {
 
     return (
         <article className={styles.card}>
-            <img className={styles.image} src={campaign.thumbnail} alt={headline} />
+            <img className={styles.image} src={campaign.thumbnail} alt={headline} loading="lazy" decoding="async" />
             <div className={styles.info}>
                 <h3 className={styles.name}>{headline}</h3>
                 <p className={styles.category}>Campaign</p>

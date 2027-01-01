@@ -79,10 +79,10 @@ export function driveOpenUrl(fileId: string) {
 
 export function driveThumbnailUrl(fileId: string, size = 1000) {
   const caseItem = driveCaseStudies.find((item) => item.driveFileId === fileId);
-  if (caseItem) return `/drive-content/cases/${caseItem.id}.png`;
+  if (caseItem) return `/drive-content/cases/${caseItem.id}.webp`;
 
   const creatorItem = driveCreators.find((item) => item.driveFileId === fileId);
-  if (creatorItem) return `/drive-content/creators/${creatorItem.id}.png`;
+  if (creatorItem) return `/drive-content/creators/${creatorItem.id}.webp`;
 
   return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
 }
@@ -102,7 +102,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "Phantom Blade Zero",
     month: "October",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/xero-phantom-blade-zero.jpg",
+    thumbnail: "/drive-content/campaign-content/xero-phantom-blade-zero.webp",
     postUrl: "https://www.tiktok.com/@yexero/video/7691259616121933087",
     stats: { views: "27.6K", likes: "88", comments: "7" },
   },
@@ -113,7 +113,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "Gauth",
     month: "August",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/ayeeshaad-gauth.jpg",
+    thumbnail: "/drive-content/campaign-content/ayeeshaad-gauth.webp",
     postUrl: "https://www.tiktok.com/@ayee_shaad/video/7672895859633212686",
     stats: { views: "5.8M", likes: "176.9K", comments: "235" },
   },
@@ -124,7 +124,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "DarryRing",
     month: "October",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/ayeeshaad-darryring.jpg",
+    thumbnail: "/drive-content/campaign-content/ayeeshaad-darryring.webp",
     postUrl: "https://www.tiktok.com/@ayee_shaad/video/7699694133870464270",
     stats: { views: "27.4K", likes: "4.8K", comments: "31" },
   },
@@ -135,7 +135,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "Facemoji",
     month: "September",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/flyguycarter-facemoji.jpg",
+    thumbnail: "/drive-content/campaign-content/flyguycarter-facemoji.webp",
     postUrl: "https://www.youtube.com/watch?v=QNcB7YuElPg",
     stats: { views: "27K", likes: "551", comments: "14" },
   },
@@ -146,7 +146,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "Halara",
     month: "August",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/sizebysize-halara.jpg",
+    thumbnail: "/drive-content/campaign-content/sizebysize-halara.webp",
     postUrl: "https://www.youtube.com/watch?v=LEkt3cTd7os",
     stats: { views: "12.5K", likes: "488", comments: "24" },
   },
@@ -157,7 +157,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "ExitLag",
     month: "August",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/ntswitches-exitlag.jpg",
+    thumbnail: "/drive-content/campaign-content/ntswitches-exitlag.webp",
     postUrl: "https://www.youtube.com/watch?v=fihcssC0gwo",
     stats: { views: "22.2K", likes: "608", comments: "104" },
   },
@@ -168,7 +168,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     brand: "PolyBuzz",
     month: "July",
     year: "2026",
-    thumbnail: "/drive-content/campaign-content/nikscopes-polybuzz.jpg",
+    thumbnail: "/drive-content/campaign-content/nikscopes-polybuzz.webp",
     postUrl: "https://www.tiktok.com/@nikscopes/video/7660579415188835615",
     stats: { views: "10.1M", likes: "64.2K", comments: "852" },
   },
@@ -180,7 +180,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "May",
     year: "2026",
     driveFileId: "16v-RqKnioEP7Cg0Diw3-xxffujwt03xL",
-    thumbnail: "/drive-content/campaign-content/may-img-2330-a.png",
+    thumbnail: "/drive-content/campaign-content/may-img-2330-a.webp",
   },
   {
     id: "may-img-2330-b",
@@ -190,7 +190,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "May",
     year: "2026",
     driveFileId: "1ggnogfUZexuFR2yPshTTr4pYmdBNwWHM",
-    thumbnail: "/drive-content/campaign-content/may-img-2330-b.png",
+    thumbnail: "/drive-content/campaign-content/may-img-2330-b.webp",
   },
   {
     id: "ayeeshaad-emochi",
@@ -200,7 +200,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "May",
     year: "2026",
     driveFileId: "16P_-WcPwK3LjcCvjbiGYrWlUIilb4OoF",
-    thumbnail: "/drive-content/campaign-content/ayeeshaad-emochi.png",
+    thumbnail: "/drive-content/campaign-content/ayeeshaad-emochi.webp",
     postUrl: "https://www.tiktok.com/@ayee_shaad/video/7637244178929437966",
     stats: { views: "317K", likes: "5.8K", comments: "49" },
   },
@@ -212,7 +212,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "May",
     year: "2026",
     driveFileId: "1fdXvK9WPxUGXVi7W0ENuhDr5D-iPamsC",
-    thumbnail: "/drive-content/campaign-content/patrick-minor-pet-live.png",
+    thumbnail: "/drive-content/campaign-content/patrick-minor-pet-live.webp",
     postUrl: "https://www.tiktok.com/@ayypatrick/video/7604691278432832798",
     stats: { views: "544K", likes: "53.3K", comments: "171" },
   },
@@ -224,7 +224,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "March",
     year: "2026",
     driveFileId: "12REeqzec0D5TFT9yC-ImRor5Td0umMA5",
-    thumbnail: "/drive-content/campaign-content/supercars-temu.png",
+    thumbnail: "/drive-content/campaign-content/supercars-temu.webp",
   },
   {
     id: "studyfairy-terabox",
@@ -234,7 +234,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "March",
     year: "2026",
     driveFileId: "1vMS_tECVA8Pcg03P29w_ahOyNU41dC6w",
-    thumbnail: "/drive-content/campaign-content/studyfairy-terabox.png",
+    thumbnail: "/drive-content/campaign-content/studyfairy-terabox.webp",
     postUrl: "https://www.tiktok.com/@studyfairyy/video/7613610574836043039",
     stats: { views: "2.7K", likes: "68", comments: "1" },
   },
@@ -246,7 +246,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "March",
     year: "2026",
     driveFileId: "1u8OgPdWB_Vh9LPfsx3LAHIGYFUQRuzu7",
-    thumbnail: "/drive-content/campaign-content/ry2ky-shein.png",
+    thumbnail: "/drive-content/campaign-content/ry2ky-shein.webp",
     postUrl: "https://www.tiktok.com/@ry2ky/video/7655083447198731533",
     stats: { views: "29.1K", likes: "769", comments: "6" },
   },
@@ -258,7 +258,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "March",
     year: "2026",
     driveFileId: "1nhqKHz1nnJRyIDN7VTq9DW72uLo7ZMAi",
-    thumbnail: "/drive-content/campaign-content/ayeeshaad-whiteout-survival.png",
+    thumbnail: "/drive-content/campaign-content/ayeeshaad-whiteout-survival.webp",
     postUrl: "https://www.tiktok.com/@ayee_shaad/video/7571193712131329335",
     stats: { views: "972K", likes: "51.4K", comments: "126" },
   },
@@ -270,7 +270,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "March",
     year: "2026",
     driveFileId: "1WOKFL-tMsMVY9vRYkUP1yxnzgg_EN-as",
-    thumbnail: "/drive-content/campaign-content/ayeeshaad-duet.png",
+    thumbnail: "/drive-content/campaign-content/ayeeshaad-duet.webp",
     postUrl: "https://www.tiktok.com/@ayee_shaad/video/7532909619082038583",
     stats: { views: "1M", likes: "32.3K", comments: "99" },
   },
@@ -282,7 +282,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "February",
     year: "2026",
     driveFileId: "15iY0psygAg7kC5NRusUnaxXJYqEXnk5a",
-    thumbnail: "/drive-content/campaign-content/janette-huckleberry.png",
+    thumbnail: "/drive-content/campaign-content/janette-huckleberry.webp",
   },
   {
     id: "sandie-vivavideoapp",
@@ -292,7 +292,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "February",
     year: "2026",
     driveFileId: "1ZSHVsN-lq8TIm7K78K2Yr2ZOsex79qcr",
-    thumbnail: "/drive-content/campaign-content/sandie-vivavideoapp.png",
+    thumbnail: "/drive-content/campaign-content/sandie-vivavideoapp.webp",
   },
   {
     id: "sarai-jones-halara",
@@ -302,7 +302,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "February",
     year: "2026",
     driveFileId: "1CeXUP1FAQM22F8saYzKsr68z_1v5XWD4",
-    thumbnail: "/drive-content/campaign-content/sarai-jones-halara.png",
+    thumbnail: "/drive-content/campaign-content/sarai-jones-halara.webp",
   },
   {
     id: "cam-thrifts-ai-stylist",
@@ -312,7 +312,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "January",
     year: "2026",
     driveFileId: "1lcU9w8EfiMGlHFkl7BxaEgfZILbbdWoO",
-    thumbnail: "/drive-content/campaign-content/cam-thrifts-ai-stylist.png",
+    thumbnail: "/drive-content/campaign-content/cam-thrifts-ai-stylist.webp",
   },
   {
     id: "ashleykeno-monkey",
@@ -322,7 +322,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "January",
     year: "2026",
     driveFileId: "157mRJIz3LRrEFemzPe_r_LVWFsitkJ67",
-    thumbnail: "/drive-content/campaign-content/ashleykeno-monkey.png",
+    thumbnail: "/drive-content/campaign-content/ashleykeno-monkey.webp",
   },
   {
     id: "br-rm-polybuzz",
@@ -332,7 +332,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "January",
     year: "2026",
     driveFileId: "1WEcfyUPqxuqykaCPyuhmynSvCTg_0iFG",
-    thumbnail: "/drive-content/campaign-content/br-rm-polybuzz.png",
+    thumbnail: "/drive-content/campaign-content/br-rm-polybuzz.webp",
   },
   {
     id: "diarra-sylla-i-envy",
@@ -342,7 +342,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "January",
     year: "2026",
     driveFileId: "1VuQ0i6-79K4lABXRqEACb2PyRA7R-sO4",
-    thumbnail: "/drive-content/campaign-content/diarra-sylla-i-envy.png",
+    thumbnail: "/drive-content/campaign-content/diarra-sylla-i-envy.webp",
   },
   {
     id: "lifeaseva-iclever",
@@ -352,7 +352,7 @@ export const driveCampaignContent: DriveCampaignContent[] = [
     month: "January",
     year: "2026",
     driveFileId: "1O_0k-I0-X-2-GFBkHeL96JEOQIVZmtL3",
-    thumbnail: "/drive-content/campaign-content/lifeaseva-iclever.png",
+    thumbnail: "/drive-content/campaign-content/lifeaseva-iclever.webp",
   },
 ];
 

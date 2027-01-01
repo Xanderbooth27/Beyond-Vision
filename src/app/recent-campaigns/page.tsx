@@ -551,7 +551,7 @@ function CampaignContentCard({
         disabled={!canWatch}
         aria-label={canWatch ? `Watch ${campaign.title}` : `${campaign.title}, video not available yet`}
       >
-        <img src={campaign.thumbnail} alt={campaign.title} />
+        <img src={campaign.thumbnail} alt={campaign.title} loading="lazy" decoding="async" />
         <span className="campaign-scrim" aria-hidden />
         <span className="campaign-month-badge">{campaign.month}</span>
         <span className="campaign-play" aria-hidden>
