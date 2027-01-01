@@ -24,7 +24,7 @@ export const creatorFaqs: Faq[] = [
   { q: "What does a creator management agency do?", a: "It runs the business side of being a creator: finding brand deals, agreeing rates, handling contracts and deadlines, sending invoices and making sure you get paid." },
   { q: "Do you charge creators to join?", a: "No. We earn a share of the brand deals we bring you, nothing up front." },
   { q: "How many followers do I need to get a manager?", a: "Views matter more than followers. If your videos regularly get 100K views or more, get in touch." },
-  { q: "When do creators get paid for brand deals?", a: "We pay you as soon as the brand pays us, and we chase every invoice." },
+  { q: "When do creators get paid for brand deals?", a: "Within 7 days. We handle the invoices, so you never have to chase anyone." },
 ];
 
 export const caseStudyFaqs: Faq[] = [

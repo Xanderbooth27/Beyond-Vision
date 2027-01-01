@@ -26,9 +26,9 @@ const offerSections = [
     ],
   },
   {
-    title: "Get Paid Immediately",
+    title: "Get Paid Within 7 Days",
     icon: <BadgeDollarSign size={34} />,
-    body: "Once a deal is confirmed, we pay you upfront - often within 24 hours - before the brand even pays us. No delays. No chasing invoices. Just consistent cash flow.",
+    body: "We pay you within 7 days. We handle the invoices, so you never have to chase anyone.",
     points: [],
   },
   {
