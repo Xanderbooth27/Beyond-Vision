@@ -419,7 +419,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
     defaults: {
       hero_badge: "Performance Data Verified",
       hero_title: "Influencer marketing case studies",
-      hero_text: "Ten TikTok campaigns we ran for brands, with the real numbers for each. Together they reached about 36M views. The median video got 1.2M views and a 4.3% engagement rate.",
+      hero_text: "",
       hero_image: "",
       cta_text: "Start Your Campaign",
       section_title: "Recent campaign case studies",

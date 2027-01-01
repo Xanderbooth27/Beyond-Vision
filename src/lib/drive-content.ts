@@ -11,7 +11,12 @@ export type DriveCaseStudy = {
     likes: string;
     comments: string;
     engagement: string;
+    saves?: string;
+    shares?: string;
   };
+  platforms?: string; // where the views come from, when it is more than TikTok
+  underCpm?: boolean; // cost the brand under $12 per 1,000 views
+  story?: { idea: string; video: string; why: string };
 };
 
 export type DriveCreator = {
@@ -357,6 +362,88 @@ export const driveCampaignContent: DriveCampaignContent[] = [
 ];
 
 export const driveCaseStudies: DriveCaseStudy[] = [
+  // Under $12 per 1,000 views, from the dashboard's Results page (2027-01-01).
+  {
+    id: "nikscopes-polybuzz",
+    creator: "Nikscopes",
+    brand: "PolyBuzz",
+    category: "Gaming",
+    year: "2026",
+    driveFileId: "nikscopes-polybuzz",
+    tiktokUrl: "https://www.tiktok.com/@nikscopes/video/7660579415188835615",
+    metrics: { views: "10.3M", likes: "65.9K", comments: "867", engagement: "74.4K", saves: "5.7K", shares: "1.9K" },
+    underCpm: true,
+    story: {
+      idea: "SpongeBob sets the challenge. Nikscopes asked a PolyBuzz character to dare him in Fortnite, and the answer was simple: just get a win.",
+      video: "He plays the match, wins it, then shows what else the app does: chat to characters, make your own, and start group chats with friends.",
+      why: "The app gave him a reason to make the video his viewers already come for. The gameplay is the hook and the product starts the story.",
+    },
+  },
+  {
+    id: "codymillers-polybuzz",
+    creator: "Codymillers",
+    brand: "PolyBuzz",
+    category: "Entertainment",
+    year: "2026",
+    driveFileId: "codymillers-polybuzz",
+    tiktokUrl: "https://www.tiktok.com/@codymillers/video/7667632013150588181",
+    metrics: { views: "531K", likes: "2.7K", comments: "112", engagement: "3.3K", saves: "204", shares: "283" },
+    underCpm: true,
+    story: {
+      idea: "Turn a chat app into an anime power up, in 14 seconds.",
+      video: "His hair flashes green, then the phone comes out: over 20 million characters, and a battle with one of them playing out in the chat.",
+      why: "No speech and no set up. The effect stops the scroll, and you see the product working before you could swipe away.",
+    },
+  },
+  {
+    id: "ninjszn-polybuzz",
+    creator: "Ninjszn",
+    brand: "PolyBuzz",
+    category: "Gaming",
+    year: "2026",
+    driveFileId: "ninjszn-polybuzz",
+    tiktokUrl: "https://www.tiktok.com/@ninjszn/video/7665064672667766046",
+    metrics: { views: "482K", likes: "2.7K", comments: "93", engagement: "3.2K", saves: "254", shares: "132" },
+    underCpm: true,
+    story: {
+      idea: "Caught laughing at his phone between games, and his teammate wants to know who he is talking to.",
+      video: "He admits it is PolyBuzz, and that he has been chatting to Fortnite characters the whole time. She does not let him live it down.",
+      why: "It is an argument people have had themselves. The app is the punchline, so explaining it never feels like an ad break.",
+    },
+  },
+  {
+    id: "africanamericanfam-aliexpress",
+    creator: "Africanamericanfam",
+    brand: "AliExpress",
+    category: "Family",
+    year: "2026",
+    driveFileId: "africanamericanfam-aliexpress",
+    tiktokUrl: "https://www.tiktok.com/@africanamericanfam/video/7696405360508210453",
+    metrics: { views: "253K", likes: "18.5K", comments: "56", engagement: "19.5K", saves: "831", shares: "80" },
+    underCpm: true,
+    story: {
+      idea: "He bought the most random car gadgets he could find. His wife decides if he wasted the money.",
+      video: "One gadget after another, each with her verdict. She starts out sure he wasted it and ends up wanting to keep everything.",
+      why: "Viewers wait for the next verdict, so they watch every product. It is the couple's normal humour with a shopping list inside it.",
+    },
+  },
+  {
+    id: "sandiecameron-darryring",
+    creator: "Sandie Cameron",
+    brand: "DarryRing",
+    category: "Comedy",
+    year: "2026",
+    driveFileId: "sandiecameron-darryring",
+    tiktokUrl: "https://www.tiktok.com/@sandiecameron/video/7706261432026909982",
+    metrics: { views: "251K", likes: "4.8K", comments: "70", engagement: "5K", saves: "119", shares: "24" },
+    platforms: "TikTok and Instagram",
+    underCpm: true,
+    story: {
+      idea: "You can only buy a DarryRing for one person in your life. So what happens when someone asks for two?",
+      video: "Sandie plays both the shop assistant and the customer, who gives himself away one question at a time and gets thrown out.",
+      why: "The rule that makes the brand different is the joke. By the end you know exactly how DarryRing works.",
+    },
+  },
   {
     id: "africanamericanfam-darryring",
     creator: "Africanamericanfam",
@@ -366,6 +453,11 @@ export const driveCaseStudies: DriveCaseStudy[] = [
     driveFileId: "1tE8-wWdGFmSr5R7JfIhGjfQj_9AhP5I2",
     tiktokUrl: "https://www.tiktok.com/@africanamericanfam/video/7521035194556566789",
     metrics: { views: "6.7M", likes: "620K", comments: "4K", engagement: "650K" },
+    story: {
+      idea: "\"POV: you finally paid lobola\". A family moment that the audience recognises straight away.",
+      video: "It opens on that one line of text, and the ring is part of the moment instead of the subject of the video.",
+      why: "It is the same kind of video this family always makes, so it never looked like an ad in the feed.",
+    },
   },
   {
     id: "ayeeshaad-gauth",
@@ -376,6 +468,11 @@ export const driveCaseStudies: DriveCaseStudy[] = [
     driveFileId: "1o5cKQ26D-k5WTStm2Yc79y-qUGSU_GQ3",
     tiktokUrl: "https://www.tiktok.com/@ayee_shaad/video/7574906051292581175",
     metrics: { views: "11M", likes: "300K", comments: "800", engagement: "330K" },
+    story: {
+      idea: "\"That one dude who didn't graduate\". Everyone knew someone like that, so everyone kept watching.",
+      video: "It plays like any other sketch in his feed, with the study app as part of the story.",
+      why: "The joke lands in the first second, and the product belongs in it. Nothing interrupts the video.",
+    },
   },
   {
     id: "brrm-duet",

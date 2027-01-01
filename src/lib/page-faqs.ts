@@ -1,6 +1,7 @@
 // Questions people ask Google and AI assistants, answered with numbers this
 // site already publishes (2026-12-31). No dashes in the copy. Prices come from
-// lib/deal-numbers.ts; views and engagement from the ten case studies.
+// lib/deal-numbers.ts; views and engagement worked out from the case studies.
+import { caseTotals as T } from "@/lib/public-pages";
 import { FEE_HIGH, FEE_LOW, FEE_MEDIAN, PLAN_CPM, usd } from "@/lib/deal-numbers";
 
 export type Faq = { q: string; a: string };
@@ -15,7 +16,7 @@ export const homeFaqs: Faq[] = [
 export const brandFaqs: Faq[] = [
   { q: "How much does it cost to hire a TikTok creator?", a: `Across our deals the median creator fee is ${usd(FEE_MEDIAN)}, and the middle half land between ${usd(FEE_LOW)} and ${usd(FEE_HIGH)}. The price depends mostly on the views the creator usually gets.` },
   { q: "What is a good CPM for influencer marketing?", a: `CPM is what you pay per 1,000 views. We aim for under ${usd(PLAN_CPM)}.` },
-  { q: "How many views does a sponsored TikTok get?", a: "Across our ten published case studies the median video got 1.2M views and the best got 11M. Results depend on the creator and the product." },
+  { q: "How many views does a sponsored TikTok get?", a: `Across our ${T.count} published case studies the median video got ${T.median} views and the best got ${T.best}. Results depend on the creator and the product.` },
   { q: "How long does an influencer campaign take?", a: "Usually two to four weeks from brief to posting, depending on how quickly drafts are approved." },
   { q: "Do brands approve the content before it is posted?", a: "Yes. You review every draft before it goes live." },
 ];
@@ -28,7 +29,7 @@ export const creatorFaqs: Faq[] = [
 ];
 
 export const caseStudyFaqs: Faq[] = [
-  { q: "What is a good engagement rate for a sponsored TikTok?", a: "Across these ten campaigns the median is 4.3%, with a range from 1.5% to 12.2%. That is likes plus comments, divided by views." },
-  { q: "How many views does a sponsored TikTok get?", a: "The median video here got 1.2M views. The biggest was Gauth with 11M, and the ten together reached about 36M." },
+  { q: "What is a good engagement rate for a sponsored TikTok?", a: `Across these ${T.count} campaigns the median is ${T.rate}, with a range from ${T.rateLow} to ${T.rateHigh}. That is likes plus comments, divided by views.` },
+  { q: "How many views does a sponsored TikTok get?", a: `The median video here got ${T.median} views. The biggest was Gauth with ${T.best}, and all ${T.count} together reached about ${T.views}.` },
   { q: "Can I check these numbers?", a: "Yes. Every case study links to the original video on TikTok." },
 ];

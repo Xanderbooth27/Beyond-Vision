@@ -16,7 +16,7 @@ import { caseStudyFaqs } from "@/lib/page-faqs";
 import { getDb } from "@/lib/firebase";
 import type { Campaign } from "@/lib/spec-data";
 import { driveCaseStudies, driveThumbnailUrl, type DriveCaseStudy } from "@/lib/drive-content";
-import { engagementRate, parseCount } from "@/lib/public-pages";
+import { caseSummary, engagementRate, parseCount } from "@/lib/public-pages";
 
 const BY_VIEWS = [...driveCaseStudies].sort((a, b) => parseCount(b.metrics.views) - parseCount(a.metrics.views));
 
@@ -78,10 +78,10 @@ export default function CaseStudiesPage() {
   const [pageContent, setPageContent] = useState({
     hero_badge: "Verified campaign data",
     hero_title: "Influencer marketing case studies",
-    hero_text: "Ten TikTok campaigns we ran for brands, with the real numbers for each. Together they reached about 36M views. The median video got 1.2M views and a 4.3% engagement rate.",
+    hero_text: caseSummary,
     cta_text: "Start Your Campaign",
     section_title: "Strong data case studies",
-    section_subtitle: "Drive verified",
+    section_subtitle: "Real numbers",
   });
 
   useEffect(() => {
@@ -91,10 +91,8 @@ export default function CaseStudiesPage() {
           ...prev,
           hero_badge: data.hero_badge || prev.hero_badge,
           hero_title: data.hero_title || prev.hero_title,
-          hero_text: data.hero_text || prev.hero_text,
           cta_text: data.cta_text || prev.cta_text,
           section_title: data.section_title || prev.section_title,
-          section_subtitle: data.section_subtitle || prev.section_subtitle,
         }));
       }
     });
@@ -112,7 +110,7 @@ export default function CaseStudiesPage() {
   }, []);
 
   const allCampaigns = useMemo(() => {
-    const driveItems = driveCaseStudies.map(fromDriveCase);
+    const driveItems = BY_VIEWS.map(fromDriveCase);
     const seen = new Set(driveItems.map((item) => normalizeKey(item.creator, item.brand)));
     const firebaseItems = dbCampaigns.filter((item) => !seen.has(normalizeKey(item.creator, item.brand)));
     return [...driveItems, ...firebaseItems];
@@ -153,7 +151,7 @@ export default function CaseStudiesPage() {
         </Section>
 
         {/* Every result side by side (2026-12-22): people search "influencer marketing case studies". */}
-        <Section title="All ten results" subtitle="The numbers">
+        <Section title={`All ${driveCaseStudies.length} results`} subtitle="The numbers">
           <div className="case-table">
             <table>
               <thead>

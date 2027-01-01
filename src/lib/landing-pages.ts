@@ -1,5 +1,7 @@
 // Landing pages for the searches brands and creators type (2026-11-18).
 // Approved by Xander before going live. No dashes in the copy.
+import { caseTotals as T } from "@/lib/public-pages";
+
 export type LandingPage = {
   id: string;
   title: string;
@@ -18,7 +20,7 @@ export const landingPages: LandingPage[] = [
     "title": "Influencer marketing agency, based in the UK",
     "seoTitle": "Influencer Marketing Agency UK | Beyond Vision",
     "description": "Beyond Vision is a UK influencer marketing agency running TikTok and Instagram creator campaigns for brands, from casting and rates to content and results.",
-    "body": "We run TikTok and Instagram creator campaigns for brands in the UK and the US. You tell us the product and the budget. We find the creators, agree the rates, manage the content and report the results.\n\n### What you get\n\n- **The right creators.** We pick creators by the views their recent videos get and by who watches them, not by follower count.\n- **Fair rates.** We negotiate creator fees every day, so we know what a fair price is. Across our deals the median fee is $2,000 per campaign.\n- **Content that sounds like the creator.** We brief creators on the one thing viewers should remember, then let them make it their own. That is what gets watched.\n- **One point of contact.** Briefs, contracts, drafts, posting dates and payments all go through us.\n- **Clear results.** Views, likes, comments and cost per thousand views for every video.\n\n### Results\n\nOur 10 published case studies add up to 36M views. Our biggest single video reached 11M views for Gauth. [See the case studies](/case-studies).\n\n### Our creators\n\n25 creators on our own roster, with about 78M followers between them, across comedy, family, beauty, lifestyle, gaming and more. [Meet the roster](/roster).\n\n### How it works\n\n1. Tell us about the product, the audience and the budget.\n2. We send you a shortlist of creators with their recent views and rates.\n3. You pick, we agree terms and brief the creators.\n4. Creators film drafts, you review them, they post.\n5. We send you the results after 7 and 30 days.",
+    "body": "We run TikTok and Instagram creator campaigns for brands in the UK and the US. You tell us the product and the budget. We find the creators, agree the rates, manage the content and report the results.\n\n### What you get\n\n- **The right creators.** We pick creators by the views their recent videos get and by who watches them, not by follower count.\n- **Fair rates.** We negotiate creator fees every day, so we know what a fair price is. Across our deals the median fee is $2,000 per campaign.\n- **Content that sounds like the creator.** We brief creators on the one thing viewers should remember, then let them make it their own. That is what gets watched.\n- **One point of contact.** Briefs, contracts, drafts, posting dates and payments all go through us.\n- **Clear results.** Views, likes, comments and cost per thousand views for every video.\n\n### Results\n\nOur 15 published case studies add up to 48M views. Our biggest single video reached 11M views for Gauth. [See the case studies](/case-studies).\n\n### Our creators\n\n25 creators on our own roster, with about 78M followers between them, across comedy, family, beauty, lifestyle, gaming and more. [Meet the roster](/roster).\n\n### How it works\n\n1. Tell us about the product, the audience and the budget.\n2. We send you a shortlist of creators with their recent views and rates.\n3. You pick, we agree terms and brief the creators.\n4. Creators film drafts, you review them, they post.\n5. We send you the results after 7 and 30 days.",
     "ctaLabel": "Plan a campaign",
     "ctaHref": "/brief",
     "forCreators": false,
@@ -61,11 +63,11 @@ export const landingPages: LandingPage[] = [
       },
       {
         "q": "How many views can I expect?",
-        "a": "Across our 10 published case studies the median video reached 1.2M views. Results depend on the creator and the product."
+        "a": `Across our ${T.count} published case studies the median video reached ${T.median} views. Results depend on the creator and the product.`
       },
       {
         "q": "What is a good engagement rate on TikTok?",
-        "a": "Across our case studies the median is 4.3%, with a range from 1.5% to 12.2%."
+        "a": `Across our case studies the median is ${T.rate}, with a range from ${T.rateLow} to ${T.rateHigh}.`
       },
       {
         "q": "How do you choose the creators?",

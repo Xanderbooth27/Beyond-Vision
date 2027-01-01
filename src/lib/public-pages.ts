@@ -57,6 +57,27 @@ export function engagementRate(c: DriveCaseStudy): string | null {
   return rate.toFixed(1);
 }
 
+// Totals across the case studies, worked out so the copy is never out of date.
+const mid = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const caseViews = caseStudies.map((c) => parseCount(c.metrics.views));
+const caseRates = caseStudies.map((c) => Number(engagementRate(c)));
+export const caseTotals = {
+  count: caseStudies.length,
+  views: `${Math.round(caseViews.reduce((a, b) => a + b, 0) / 1e6)}M`,
+  median: `${(mid(caseViews) / 1e6).toFixed(1).replace(/\.0$/, "")}M`,
+  best: `${Math.max(...caseViews) / 1e6}M`,
+  rate: `${mid(caseRates).toFixed(1).replace(/\.0$/, "")}%`,
+  rateLow: `${Math.min(...caseRates)}%`,
+  rateHigh: `${Math.max(...caseRates)}%`,
+};
+export const caseSummary = `${caseTotals.count} campaigns we ran for brands, with the real numbers for each. Together they reached about ${caseTotals.views} views. The median video got ${caseTotals.median} views and a ${caseTotals.rate} engagement rate.`;
+
+/** When a TikTok went up: its id starts with the time. Null for short links. */
+export function postedOn(c: DriveCaseStudy): Date | null {
+  const id = c.tiktokUrl.match(/video\/(\d{17,20})/)?.[1];
+  return id ? new Date(Number(BigInt(id) >> BigInt(32)) * 1000) : null;
+}
+
 /** The picture in a link preview: the PNG, since some apps do not show WebP. */
 export const shareImage = (url: string) => url.replace(/\.webp$/, ".png");
 
