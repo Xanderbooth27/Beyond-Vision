@@ -50,6 +50,7 @@ export function ForCreators() {
       <div className={s.photo}><img src="/drive-content/creators/prettyxboi.webp" alt="Prettyxboi, one of our creators" loading="lazy" /></div>
       <div className={s.pitch}>
         <h2 className="h-l">For creators, we run the business side</h2>
+        <p className="lede">We&apos;ve paid creators more than £3M since 2022.</p>
         <ul>
           <li>We bring you brand deals and agree the rate.</li>
           <li>We check the contract and send the invoice.</li>

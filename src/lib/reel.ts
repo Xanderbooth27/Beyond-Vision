@@ -1,5 +1,5 @@
-// The newest posts, on the homepage and /recent-campaigns. Views are the dashboard's Results page totals
-// (every platform a video went up on), read 2027-01-02.
+// The newest posts, on the homepage and /recent-campaigns. They come from the dashboard's Results page by
+// themselves (latestPosts below). The list here is the backup, and gives creators' names as we write them.
 export type ReelItem = {
   id: string;
   creator: string;
@@ -28,3 +28,38 @@ export const justPosted: ReelItem[] = [
   { id: "jp-darryring-ayeeshaad", creator: "AyeeShaad", brand: "DarryRing", date: "23 Oct", views: "36K", handle: "ayee_shaad", tiktok: "7699694133870464270", poster: posted("ayee_shaad") },
   { id: "jp-aliexpress", creator: "Africanamericanfam", brand: "AliExpress", date: "14 Oct", views: "253K", handle: "africanamericanfam", tiktok: "7696405360508210453", poster: posted("africanamericanfam") },
 ];
+
+const FEED = process.env.LATEST_ENDPOINT || "https://dash.beyondvisionltd.org/api/site-latest";
+type FeedPost = { id: string; brand: string; creator: string; handle: string; views: number; postedAt: string; cover: string };
+
+const short = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M` : `${Math.round(n / 1e3)}K`);
+/** Our server keeps a small copy of each cover, so the page doesn't wait on the dashboard. */
+const cover = (file: string) => {
+  const url = `${FEED}/img/${encodeURIComponent(file)}`;
+  return url.startsWith("https:") ? `/_next/image?url=${encodeURIComponent(url)}&w=640&q=75` : url;
+};
+
+/** Newest first, read again every 30 minutes. Anything wrong with the feed and the list above shows instead. */
+export async function latestPosts(): Promise<ReelItem[]> {
+  try {
+    const res = await fetch(FEED, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return justPosted;
+    const { posts } = (await res.json()) as { posts: FeedPost[] };
+    const fresh = posts.filter((p) => /^\d+$/.test(p.id) && /^[\w.]+$/.test(p.handle)).map((p): ReelItem => {
+      const known = justPosted.find((k) => k.tiktok === p.id);
+      return {
+        id: `jp-${p.id}`,
+        creator: justPosted.find((k) => k.handle === p.handle)?.creator || p.creator,
+        brand: p.brand,
+        views: p.views >= 1e4 ? short(p.views) : undefined,
+        date: new Date(p.postedAt).toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short" }),
+        tiktok: p.id,
+        handle: p.handle,
+        poster: known?.poster || cover(p.cover),
+      };
+    });
+    return fresh.length >= 6 ? fresh : justPosted;
+  } catch {
+    return justPosted;
+  }
+}

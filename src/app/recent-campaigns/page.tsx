@@ -4,10 +4,13 @@ import Footer from "@/components/Footer";
 import PageTop from "@/components/PageTop";
 import { PostCard, Posts, Shelf } from "@/components/Grid";
 import { linkedCampaigns, sortCampaignsByRecency } from "@/lib/campaign-archive";
-import { justPosted } from "@/lib/reel";
+import { justPosted, latestPosts } from "@/lib/reel";
 
-export default function RecentCampaignsPage() {
-  const shown = new Set(justPosted.map((p) => p.tiktok));
+export default async function RecentCampaignsPage() {
+  const latest = await latestPosts();
+  // Ones that have dropped off the feed stay on this page.
+  const newest = [...latest, ...justPosted.filter((p) => !latest.some((l) => l.tiktok === p.tiktok))];
+  const shown = new Set(newest.map((p) => p.tiktok));
   const older = sortCampaignsByRecency(linkedCampaigns()).filter((c) => !shown.has(c.postUrl?.match(/video\/(\d+)/)?.[1] || ""));
   return (
     <>
@@ -16,7 +19,7 @@ export default function RecentCampaignsPage() {
           <Link href="/brief" className="b">Send a brief <ArrowUpRight size={18} /></Link>
         </PageTop>
         <Shelf title="Newest" more={["Most watched", "/case-studies"]}>
-          <Posts>{justPosted.map((p) => <PostCard key={p.id} out href={`https://www.tiktok.com/@${p.handle}/video/${p.tiktok}`} img={p.poster} title={p.brand} sub={`${p.creator}, ${p.date}`} stat={p.views} />)}</Posts>
+          <Posts>{newest.map((p) => <PostCard key={p.id} out href={`https://www.tiktok.com/@${p.handle}/video/${p.tiktok}`} img={p.poster} title={p.brand} sub={`${p.creator}, ${p.date}`} stat={p.views} />)}</Posts>
         </Shelf>
         {older.length > 0 && (
           <Shelf title="Earlier in 2026">

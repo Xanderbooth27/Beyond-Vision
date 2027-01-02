@@ -7,8 +7,10 @@ import { Forbes, ForCreators, Logos, Questions, Roster } from "@/components/home
 import Process from "@/components/home/Process";
 import Results from "@/components/home/Results";
 import { homeFaqs } from "@/lib/page-faqs";
+import { latestPosts } from "@/lib/reel";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await latestPosts();
   return (
     <>
       <Navbar />
@@ -19,7 +21,7 @@ export default function Home() {
         <Process />
         <Roster />
         <Budget />
-        <Latest />
+        <Latest posts={posts} />
         <ForCreators />
         <Forbes />
         <Questions items={homeFaqs} />

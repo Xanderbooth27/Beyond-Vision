@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Covers for "Latest posts" (src/lib/reel.ts).
+  images: { remotePatterns: [new URL("https://dash.beyondvisionltd.org/api/site-latest/img/**")] },
   // Brands send a brief now (2026-12-16). Every old "contact us" link for a
   // brand lands on /brief; the query (e.g. ?talent=Depeet) comes along.
   // Photos and clips are kept by the browser for 30 days. Change a picture? Give it a new name.
