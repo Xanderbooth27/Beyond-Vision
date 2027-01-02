@@ -25,6 +25,10 @@ export const creatorFacts: Record<string, CreatorFacts> = {
   "prettyxboi": { handle: "prettyxboi", followers: 2848606, likes: 165870600, videos: 2758, makes: "lifestyle and couples", from: "the US" },
   "nikeishalouise": { handle: "nikeishalouise", followers: 222555, likes: 5030229, videos: 1991, makes: "fashion", from: "the UK" },
   "ryan-hoffmann": { handle: "ryxnhxffmxnn", followers: 1227557, likes: 85510207, videos: 1187, makes: "dance and lifestyle" },
+  "hollielouise93": { handle: "hollie_louise_93", followers: 326845, likes: 15745173, videos: 2350, makes: "comedy and lifestyle", from: "the UK" },
+  "itsgracebrooks": { handle: "itsgracebrooks", followers: 108587, likes: 1563186, videos: 142, makes: "beauty and fashion", from: "the UK" },
+  "visionfaq": { handle: "visionfaq", followers: 418031, likes: 4225390, videos: 742, makes: "gaming", from: "the US" },
+  "katy3ey": { handle: "katy3ey", followers: 310109, likes: 8587699, videos: 1998, makes: "travel and lifestyle", from: "the UK" },
   "nikscopes": { handle: "nikscopes", followers: 626500, likes: 20500000, videos: 738, makes: "gaming" },
   "ayeeshaad": { handle: "ayee_shaad", followers: 1150935, likes: 24688140, videos: 183, makes: "comedy", from: "the US" },
 };

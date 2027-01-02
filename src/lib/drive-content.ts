@@ -579,6 +579,10 @@ export const driveCreators: DriveCreator[] = [
   { id: "prettyxboi", name: "Prettyxboi", followers: "4M", driveFileId: "1EEUIirKA3L-jwOtqPAcKm-7dq12R_YGU", tiktokUrl: "https://www.tiktok.com/@prettyxboi?lang=en", instagramUrl: "https://www.instagram.com/ortizxadrian?igshid=NjIwNzIyMDk2Mg%3D%3D" },
   { id: "nikeishalouise", name: "nikeishalouise", followers: "300K", driveFileId: "1F3vVbp42akT14nRarXCtfq9OmbwAfKHb", tiktokUrl: "https://www.tiktok.com/@nikeishalouise", instagramUrl: "https://www.instagram.com/nikeishalouise/?hl=en" },
   { id: "ryan-hoffmann", name: "Ryan Hoffmann", followers: "1.2M", driveFileId: "local-ryan-hoffmann", tiktokUrl: "https://www.tiktok.com/@ryxnhxffmxnn" },
+  { id: "hollielouise93", name: "HollieLouise93", followers: "327K", driveFileId: "local-hollielouise93", tiktokUrl: "https://www.tiktok.com/@hollie_louise_93", instagramUrl: "https://www.instagram.com/hol_x93/" },
+  { id: "itsgracebrooks", name: "Grace Brooks", followers: "109K", driveFileId: "local-itsgracebrooks", tiktokUrl: "https://www.tiktok.com/@itsgracebrooks" },
+  { id: "visionfaq", name: "VisionFAQ", followers: "418K", driveFileId: "local-visionfaq", tiktokUrl: "https://www.tiktok.com/@visionfaq" },
+  { id: "katy3ey", name: "Katy3ey", followers: "310K", driveFileId: "local-katy3ey", tiktokUrl: "https://www.tiktok.com/@katy3ey", instagramUrl: "https://www.instagram.com/katy3ey/" },
   { id: "nikscopes", name: "Nikscopes", followers: "627K", driveFileId: "local-nikscopes", tiktokUrl: "https://www.tiktok.com/@nikscopes" },
   { id: "ayeeshaad", name: "AyeeShaad", followers: "1.4M", driveFileId: "18zhEnFyfXgGsPH-0oc6Pd3o99O8OERkz", tiktokUrl: "https://www.tiktok.com/@ayee_shaad" },
 ];
