@@ -1,0 +1,15 @@
+.shelf { padding: var(--pad) var(--gut); }
+.shelf + .shelf { padding-top: 0; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 18px 40px; margin-bottom: clamp(28px, 3.2vw, 50px); }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(12px, 1.3vw, 20px); }
+.card { display: block; color: #fff; text-decoration: none; line-height: 1.35; }
+.pic { display: block; aspect-ratio: 9 / 14; margin-bottom: 14px; overflow: hidden; border-radius: 18px; background: var(--ink-3); }
+.pic img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.3,.8,.2,1); }
+.card:hover .pic img { scale: 1.04; }
+.line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.line b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.1rem; font-weight: 600; letter-spacing: -.018em; }
+.line strong { font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; }
+.sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pic { border-radius: 14px; } }

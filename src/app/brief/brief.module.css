@@ -6,15 +6,6 @@
     overflow-x: clip;
 }
 
-.page::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 520px;
-    background: radial-gradient(60% 70% at 85% 0%, rgba(255, 244, 87, 0.07), transparent 70%);
-    pointer-events: none;
-}
-
 .shell {
     position: relative;
     max-width: var(--container-wide);
@@ -50,7 +41,7 @@
 }
 
 .tickDone {
-    background: rgba(255, 244, 87, 0.45);
+    background: rgba(255, 246, 117, 0.45);
 }
 
 .tickNow {
@@ -61,10 +52,7 @@
 .kicker {
     display: block;
     margin: 22px 0 18px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: .97rem; font-weight: 500;
     color: var(--bv-muted);
 }
 
@@ -73,8 +61,8 @@
 }
 
 .q {
-    font-size: clamp(2.4rem, 4.4vw, 4.1rem);
-    font-weight: 800;
+    font-size: clamp(2.2rem, 3.7vw, 3.5rem);
+    font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1;
     margin: 0;
@@ -104,8 +92,8 @@
     display: inline-flex;
     align-items: center;
     padding: 14px 20px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     background: rgba(255, 255, 255, 0.03);
     color: var(--bv-text);
     font: inherit;
@@ -160,10 +148,7 @@
 .field > span {
     display: block;
     margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: .97rem; font-weight: 500;
     color: var(--bv-muted);
 }
 
@@ -212,7 +197,7 @@
 }
 
 .noteBox:focus-within {
-    border-color: rgba(255, 244, 87, 0.6);
+    border-color: rgba(255, 246, 117, 0.6);
 }
 
 .noteBox textarea {
@@ -247,7 +232,7 @@
     align-items: center;
     gap: 6px;
     padding: 7px 12px;
-    border-radius: 999px;
+    border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: transparent;
     color: var(--bv-text);
@@ -272,9 +257,9 @@
     gap: 16px;
     width: 100%;
     padding: 18px 20px;
-    border: 1.5px dashed rgba(255, 244, 87, 0.5);
+    border: 1.5px dashed rgba(255, 246, 117, 0.5);
     border-radius: 16px;
-    background: rgba(255, 244, 87, 0.05);
+    background: rgba(255, 246, 117, 0.05);
     color: var(--accent);
     font: inherit;
     text-align: left;
@@ -284,7 +269,7 @@
 
 .drop:hover,
 .drop:focus-visible {
-    background: rgba(255, 244, 87, 0.1);
+    background: rgba(255, 246, 117, 0.1);
     border-color: var(--accent);
 }
 
@@ -361,16 +346,13 @@
     align-items: baseline;
     justify-content: space-between;
     margin: 32px 0 14px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: .97rem; font-weight: 500;
     color: var(--bv-muted);
 }
 
 .pickedCount {
     color: var(--accent);
-    letter-spacing: 0.08em;
+    
 }
 
 .roster {
@@ -460,14 +442,14 @@
     display: inline-flex;
     padding: 4px;
     margin-bottom: 18px;
-    border-radius: 999px;
+    border-radius: 12px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .currency button {
     padding: 8px 16px;
-    border-radius: 999px;
+    border-radius: 12px;
     border: 0;
     background: transparent;
     color: var(--bv-muted);
@@ -495,10 +477,10 @@
     align-items: center;
     gap: 10px;
     padding: 16px 28px;
-    border-radius: 999px;
+    border-radius: 12px;
     font: inherit;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
@@ -634,7 +616,6 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     text-transform: uppercase;
 }
 
@@ -645,7 +626,7 @@
 }
 
 .paperMark {
-    font-weight: 800;
+    font-weight: 600;
     color: #111;
 }
 
@@ -690,7 +671,6 @@
 
 .paperLabel {
     padding-top: 3px;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -708,7 +688,7 @@
 .paperValue mark {
     color: inherit;
     padding: 0 2px;
-    background-image: linear-gradient(transparent 58%, rgba(255, 244, 87, 0.95) 58%, rgba(255, 244, 87, 0.95) 92%, transparent 92%);
+    background-image: linear-gradient(transparent 58%, rgba(255, 246, 117, 0.95) 58%, rgba(255, 246, 117, 0.95) 92%, transparent 92%);
     background-repeat: no-repeat;
     background-size: 100% 100%;
     animation: ink 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -745,7 +725,6 @@
 }
 
 .paperFiles {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 11px;
     color: #8a8476;
 }
@@ -768,7 +747,7 @@
     font-weight: 900;
     letter-spacing: 0.2em;
     color: #141414;
-    background: rgba(255, 244, 87, 0.85);
+    background: rgba(255, 246, 117, 0.85);
     mix-blend-mode: multiply;
     pointer-events: none;
 }
@@ -851,7 +830,7 @@
         background: #f2eee3;
         color: #141414;
         font: inherit;
-        font-weight: 800;
+        font-weight: 600;
         font-size: 0.95rem;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
         cursor: pointer;
@@ -860,7 +839,6 @@
 
     .dockCount {
         margin-left: auto;
-        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         font-size: 12px;
         font-weight: 600;
         color: #6f6a5e;

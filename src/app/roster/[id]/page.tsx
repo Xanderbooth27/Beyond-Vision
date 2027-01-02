@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { DetailFrame, MoreCard, Stat } from "@/components/DetailPage";
-import { FaqList } from "@/components/Faq";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import { PostCard, Posts, Shelf } from "@/components/Grid";
+import { Questions } from "@/components/home/Blocks";
 import { ShortlistBar, ShortlistButton } from "@/components/Shortlist";
 import { CHECKED, creatorFacts } from "@/lib/creator-facts";
-import { shareImage, caseImage, casesForCreator, creatorImage, creatorQuestions, findCreator, postsForCreator, rosterCreators, shortCount } from "@/lib/public-pages";
+import { shareImage, caseImage, casesForCreator, creatorImage, creatorQuestions, findCreator, followersOf, postsForCreator, rosterCreators, shortCount } from "@/lib/public-pages";
 import { pageMeta, SITE_URL } from "@/lib/seo";
+import s from "./creator.module.css";
 
 export const dynamicParams = false;
 
@@ -57,81 +60,50 @@ export default async function CreatorPage({ params }: { params: Promise<{ id: st
     },
   };
 
+  const numbers: [string, string][] = f ? [[shortCount(f.followers), "TikTok followers"], [shortCount(f.likes), "Likes"], [f.videos.toLocaleString("en-US"), "Videos"]] : [[r.followers, "Followers"]];
   return (
-    <DetailFrame>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Link href="/roster" className="dp-back">← All creators</Link>
-      <div className="dp-top">
-        <div>
-          <div className="accent-badge" style={{ marginBottom: "1.25rem" }}>
-            <span className="accent-badge-dot" />
-            Beyond Vision roster
-          </div>
-          <h1 className="title-xl" style={{ marginBottom: "1.25rem" }}>{r.name}</h1>
-          <p className="dp-text">
-            {r.name} is {f?.makes ? `${/^[aeiou]/.test(f.makes) ? "an" : "a"} ${f.makes}` : `a ${platforms}`} creator
-            {f?.from ? ` from ${f.from}` : ""} with {followers} {f ? "TikTok " : ""}followers{f ? ` and ${shortCount(f.likes)} likes` : ""}.
-            Brands book {r.name} through Beyond Vision: we handle the brief, the rate and the content.
-          </p>
-          <div className="dp-stats" style={{ gridTemplateColumns: `repeat(${f ? 3 : 1}, minmax(0, 1fr))`, maxWidth: f ? 520 : 220 }}>
-            <Stat value={followers} label={f ? "TikTok followers" : "Followers"} />
-            {f && <Stat value={shortCount(f.likes)} label="Likes" />}
-            {f && <Stat value={f.videos.toLocaleString("en-US")} label="Videos" />}
-          </div>
-          <div className="dp-links">
-            <Link href={`/brief?creators=${r.id}`}>
-              <button className="btn-primary" style={{ padding: "1rem 2rem" }}>
-                Book {r.name} <ArrowUpRight size={18} />
-              </button>
-            </Link>
-            <ShortlistButton id={r.id} name={r.name} full />
-            {r.tiktokUrl && (
-              <a href={r.tiktokUrl} target="_blank" rel="noopener noreferrer">
-                <button className="btn-secondary" style={{ padding: "1rem 2rem", background: "transparent" }}>TikTok</button>
-              </a>
+    <>
+      <Navbar />
+      <main className="v">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <section className={s.top}>
+          {img && <div className={s.photo}><img src={img} alt={`${r.name}, ${platforms} creator`} /></div>}
+          <div>
+            <Link href="/roster" className={s.back}>All creators</Link>
+            <h1 className="h-xl">{r.name}</h1>
+            <p className="lede">
+              {r.name} is {f?.makes ? `${/^[aeiou]/.test(f.makes) ? "an" : "a"} ${f.makes}` : `a ${platforms}`} creator{f?.from ? ` from ${f.from}` : ""}. Brands book {r.name} through Beyond Vision: we handle the brief, the rate and the content.
+            </p>
+            <dl className={s.nums}>{numbers.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+            <div className={s.go}>
+              <Link href={`/brief?creators=${r.id}`} className="b">Book {r.name} <ArrowUpRight size={18} /></Link>
+              <ShortlistButton id={r.id} name={r.name} full />
+            </div>
+            {(r.tiktokUrl || r.instagramUrl) && (
+              <p className={s.social}>
+                {r.tiktokUrl && <a href={r.tiktokUrl} target="_blank" rel="noopener noreferrer" className="link">TikTok</a>}
+                {r.instagramUrl && <a href={r.instagramUrl} target="_blank" rel="noopener noreferrer" className="link">Instagram</a>}
+              </p>
             )}
-            {r.instagramUrl && (
-              <a href={r.instagramUrl} target="_blank" rel="noopener noreferrer">
-                <button className="btn-secondary" style={{ padding: "1rem 2rem", background: "transparent" }}>Instagram</button>
-              </a>
-            )}
-          </div>
-        </div>
-        {img && (
-          <div className="dp-media">
-            <img src={img} alt={`${r.name}, ${platforms} creator`} />
-          </div>
-        )}
-      </div>
-
-      {cases.length + posts.length > 0 && (
-        <section className="dp-more">
-          <h2>Brand videos by {r.name}</h2>
-          <div className="dp-grid">
-            {cases.map((c) => (
-              <MoreCard key={c.id} href={`/case-studies/${c.id}`} title={`${c.brand} x ${c.creator}`} sub={`${c.metrics.views} views`} img={caseImage(c)} thumb />
-            ))}
-            {posts.map((c) => (
-              <MoreCard key={c.id} href={c.postUrl || "/recent-campaigns"} title={`${c.brand} x ${c.creator}`} sub={c.stats ? `${c.stats.views} views` : c.year} img={c.thumbnail} thumb />
-            ))}
           </div>
         </section>
-      )}
 
-      <section className="dp-more">
-        <h2>Questions about {r.name}</h2>
-        <FaqList items={creatorQuestions(r)} />
-      </section>
-
-      <section className="dp-more">
-        <h2>More creators</h2>
-        <div className="dp-grid">
-          {others.map((o) => (
-            <MoreCard key={o.id} href={`/roster/${o.id}`} title={o.name} sub={creatorFacts[o.id] ? `${shortCount(creatorFacts[o.id].followers)} on TikTok` : `${o.followers} followers`} img={creatorImage(o)} />
-          ))}
-        </div>
-      </section>
+        {cases.length + posts.length > 0 && (
+          <Shelf title={`Brand videos by ${r.name}`}>
+            <Posts>
+              {cases.map((c) => <PostCard key={c.id} href={`/case-studies/${c.id}`} img={caseImage(c)} title={c.brand} sub={c.year} stat={c.metrics.views} />)}
+              {posts.map((c) => <PostCard key={c.id} out href={c.postUrl || "/recent-campaigns"} img={c.thumbnail} title={c.brand} sub={`${c.month} ${c.year}`} stat={c.stats?.views} />)}
+            </Posts>
+          </Shelf>
+        )}
+        <Questions items={creatorQuestions(r)} title={`About ${r.name}`} />
+        <section className={s.more}>
+          <h2 className="h-l">More creators</h2>
+          <div className={s.row}>{others.map((o) => <Link key={o.id} href={`/roster/${o.id}`}><span><img src={creatorImage(o)} alt="" loading="lazy" /></span><b>{o.name}</b><em>{shortCount(followersOf(o))} followers</em></Link>)}</div>
+        </section>
+      </main>
+      <Footer />
       <ShortlistBar />
-    </DetailFrame>
+    </>
   );
 }

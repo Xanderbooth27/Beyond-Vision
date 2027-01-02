@@ -1,0 +1,12 @@
+.top { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 7vw; align-items: center; padding: calc(76px + clamp(44px, 5vw, 84px)) var(--gut) clamp(48px, 5.4vw, 92px); border-bottom: 1px solid var(--rule); overflow: hidden; }
+.plain { grid-template-columns: minmax(0, 1fr); padding-block: calc(76px + clamp(60px, 7vw, 120px)) clamp(54px, 6.4vw, 110px); }
+.shape { --mark-a: #13161B; --mark-b: #171A21; position: absolute; right: -12vw; top: 50%; width: 76vw; height: auto; transform: translateY(-46%); }
+.words { position: relative; z-index: 1; max-width: 50em; }
+.words h1 { max-width: 12em; }
+.text { margin-top: 1.3em; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.1em; }
+.top figure { position: relative; z-index: 1; justify-self: end; width: min(100%, 440px); margin: 0; overflow: hidden; border-radius: 26px; background: var(--ink-3); aspect-ratio: 4 / 5; }
+.top .tall { width: min(100%, 340px); aspect-ratio: 9 / 15; }
+.top figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.top figcaption { position: absolute; inset: auto 0 0; padding: 60px 20px 17px; background: linear-gradient(transparent, rgba(11,12,15,.84)); font-weight: 600; }
+@media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 124px; } .top figure { justify-self: stretch; width: 100%; aspect-ratio: 1; } .top .tall { justify-self: start; width: min(74vw, 320px); aspect-ratio: 9 / 15; } .shape { width: 180vw; } .go > * { flex: 1 1 auto; } }

@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
+import "./look.css";
 import SiteTracker from "@/components/SiteTracker";
 import { FORBES_ARTICLE } from "@/components/ForbesFeature";
 import { SITE_URL, OG_IMAGE } from "@/lib/seo";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
+const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 const HOME_TITLE = "Beyond Vision | UK Creator Management Agency for TikTok and Instagram";
 const HOME_DESC = "UK creator management and influencer marketing agency. We manage TikTok and Instagram creators and run campaigns for brands in the UK and US.";
@@ -82,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
+    <html lang="en" className={text.variable} suppressHydrationWarning>
       <head>
         <style>{`
           html, body { background: var(--bv-bg-deep) !important; color-scheme: dark; }

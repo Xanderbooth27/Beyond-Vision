@@ -109,3 +109,7 @@ export function creatorQuestions(r: DriveCreator): { q: string; a: string }[] {
     { q: `How do I book ${r.name} for a brand deal?`, a: `Send Beyond Vision a short brief with your product, dates and budget. We reply with the rate and when ${r.name} can post. Across all our deals the median creator fee is ${usd(FEE_MEDIAN)}, and the price depends on views, the number of videos and how you want to use them.` },
   ];
 }
+
+/** Followers of one creator: the checked TikTok number when we have it. */
+export const followersOf = (r: DriveCreator) => creatorFacts[r.id]?.followers ?? parseCount(r.followers);
+export const rosterTotals = { count: rosterCreators.length, total: `${Math.floor(rosterCreators.reduce((n, r) => n + followersOf(r), 0) / 1e6)}M` };

@@ -27,15 +27,6 @@ export function FaqList({ items }: { items: Faq[] }) {
           <p>{f.a}</p>
         </details>
       ))}
-      <style>{`
-        .lp-faq { max-width: 68ch; }
-        .lp-faq details { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem 0; }
-        .lp-faq summary { cursor: pointer; font-weight: 700; color: #fff; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-        .lp-faq summary::-webkit-details-marker { display: none; }
-        .lp-faq summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
-        .lp-faq details[open] summary::after { content: "-"; }
-        .lp-faq p { color: rgba(255,255,255,0.75); line-height: 1.7; margin-top: 0.6rem; }
-      `}</style>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function ShortlistButton({ id, name, full = false }: { id: string; name: 
   const on = useShortlist().includes(id);
   if (full) {
     return (
-      <button type="button" className={`btn-secondary ${on ? styles.fullOn : ""}`} aria-pressed={on} onClick={() => toggleShortlist(id)}>
+      <button type="button" className={`b line ${on ? styles.fullOn : ""}`} aria-pressed={on} onClick={() => toggleShortlist(id)}>
         {on ? <Check size={16} strokeWidth={3} /> : <Plus size={16} />} {on ? "Shortlisted" : "Shortlist"}
       </button>
     );
@@ -45,7 +45,7 @@ export function ShortlistBar() {
               <strong>{picked.length} shortlisted</strong>
               <span>{short(reach)} followers</span>
             </p>
-            <Link href={`/brief?creators=${picked.map((r) => r.id).join(",")}`} className={`btn-primary ${styles.go}`}>
+            <Link href={`/brief?creators=${picked.map((r) => r.id).join(",")}`} className={`b ${styles.go}`}>
               Send a brief <ArrowUpRight size={16} />
             </Link>
             <button type="button" className={styles.clear} onClick={clearShortlist} aria-label="Clear the shortlist"><X size={18} /></button>

@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Play } from "lucide-react";
-import { DetailFrame, MoreCard, Stat } from "@/components/DetailPage";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import { CaseGrid, Shelf } from "@/components/Grid";
 import { shareImage, caseImage, caseStudies, creatorForCase, engagementRate, findCaseStudy, parseCount, postedOn } from "@/lib/public-pages";
 import { PLAN_CPM } from "@/lib/deal-numbers";
 import { pageMeta, SITE_URL } from "@/lib/seo";
+import s from "./case.module.css";
 
 export const dynamicParams = false;
 
@@ -53,85 +56,40 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
     }] : []),
   ];
 
+  const when = posted ? posted.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "Europe/London" }) : c.year;
   return (
-    <DetailFrame>
-      <Link href="/case-studies" className="dp-back">← All case studies</Link>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="dp-top">
-        <div>
-          <div className="accent-badge" style={{ marginBottom: "1.25rem" }}>
-            <span className="accent-badge-dot" />
-            {c.category} campaign, {posted ? posted.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "Europe/London" }) : c.year}
+    <>
+      <Navbar />
+      <main className="v">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <section className={s.top}>
+          <div>
+            <Link href="/case-studies" className={s.back}>All case studies</Link>
+            <h1 className="h-xl">{c.brand} x {c.creator}</h1>
+            <p className="lede">
+              {c.category} campaign, {when}{c.platforms ? `, on ${c.platforms}` : ""}. We picked {creator ? <Link href={`/roster/${creator.id}`}>{c.creator}</Link> : c.creator}, agreed the rate and managed the video from draft to posting.
+            </p>
+            <p className={s.big}><b>{c.metrics.views}</b> views</p>
+            {c.underCpm && <p className={s.cpm}>Under ${PLAN_CPM} per 1,000 views</p>}
+            <dl className={s.stats}>{stats.map(([l, n]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+            <div className={s.go}>
+              <Link href="/brief" className="b">Plan a campaign like this <ArrowUpRight size={18} /></Link>
+              <a href={c.tiktokUrl} target="_blank" rel="noopener noreferrer" className="b line">Watch on TikTok</a>
+            </div>
           </div>
-          <h1 className="title-xl" style={{ marginBottom: "1.5rem" }}>
-            {c.brand} x {c.creator}
-          </h1>
-          <p className="cs-big"><b>{c.metrics.views}</b> views{c.platforms ? ` on ${c.platforms}` : ""}</p>
-          {c.underCpm && <p className="cs-chip">Cost the brand under ${PLAN_CPM} per 1,000 views</p>}
-          <div className="dp-stats" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
-            {stats.map(([label, value]) => <Stat key={label} value={value} label={label} />)}
-          </div>
-          <p className="dp-text">
-            Beyond Vision ran this campaign for {c.brand} with{" "}
-            {creator ? <Link href={`/roster/${creator.id}`} className="cs-link">{c.creator}</Link> : c.creator}. We picked the creator,
-            agreed the rate and managed the content from draft to posting.
-          </p>
-          <div className="dp-links">
-            <Link href="/brief">
-              <button className="btn-primary" style={{ padding: "1rem 2rem" }}>
-                Run a campaign like this <ArrowUpRight size={18} />
-              </button>
-            </Link>
-            <a href={c.tiktokUrl} target="_blank" rel="noopener noreferrer">
-              <button className="btn-secondary" style={{ padding: "1rem 2rem", background: "transparent" }}>
-                Watch on TikTok
-              </button>
-            </a>
-          </div>
-        </div>
-        <a className="dp-media cs-media" href={c.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${c.brand} x ${c.creator} on TikTok`}>
-          <img src={caseImage(c)} alt={`${c.creator} x ${c.brand} TikTok campaign`} />
-          <i aria-hidden><Play size={26} fill="currentColor" /></i>
-        </a>
-      </div>
-
-      {c.story && (
-        <section className="cs-story">
-          {([["The idea", c.story.idea], ["The video", c.story.video], ["Why it worked", c.story.why]] as const).map(([h, t]) => (
-            <div key={h}><h2>{h}</h2><p>{t}</p></div>
-          ))}
+          <a className={s.video} href={c.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${c.brand} x ${c.creator} on TikTok`}>
+            <img src={caseImage(c)} alt={`${c.creator} x ${c.brand} TikTok campaign`} />
+            <i><Play size={22} fill="currentColor" strokeWidth={0} /></i>
+          </a>
         </section>
-      )}
-
-      <style>{`
-        .cs-big { color: var(--bv-muted); font-size: 1.25rem; font-weight: 600; line-height: 1; margin-bottom: 1.1rem; }
-        .cs-big b { color: var(--accent); font-size: clamp(3.4rem, 8vw, 5.6rem); font-weight: 800; letter-spacing: -0.05em; margin-right: 0.3rem; }
-        .cs-chip { display: inline-block; border: 1px solid rgba(255, 244, 87, 0.45); background: rgba(255, 244, 87, 0.06); color: var(--accent); border-radius: 999px; padding: 0.55rem 1rem; font-size: 0.92rem; font-weight: 650; }
-        .cs-link { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-        .cs-media img { transition: transform 0.5s ease; }
-        .cs-media:hover img { transform: scale(1.03); }
-        .cs-media i { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #111; padding-left: 4px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
-        .cs-story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4rem; border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-        .cs-story > div { padding: 2rem 2rem 2.2rem; border-left: 1px solid rgba(255, 255, 255, 0.12); }
-        .cs-story > div:first-child { padding-left: 0; border-left: 0; }
-        .cs-story h2 { color: var(--accent); font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; }
-        .cs-story p { color: #fff; font-size: 1.12rem; line-height: 1.55; }
-        @media (max-width: 860px) {
-          .cs-story { grid-template-columns: 1fr; }
-          .cs-story > div, .cs-story > div:first-child { padding: 1.5rem 0; border-left: 0; }
-          .cs-story > div + div { border-top: 1px solid rgba(255, 255, 255, 0.12); }
-          .dp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-        }
-      `}</style>
-
-      <section className="dp-more">
-        <h2>More case studies</h2>
-        <div className="dp-grid">
-          {others.map((o) => (
-            <MoreCard key={o.id} href={`/case-studies/${o.id}`} title={`${o.brand} x ${o.creator}`} sub={`${o.metrics.views} views, ${o.category}`} img={caseImage(o)} thumb />
-          ))}
-        </div>
-      </section>
-    </DetailFrame>
+        {c.story && (
+          <section className={`paper ${s.story}`}>
+            {([["The idea", c.story.idea], ["The video", c.story.video], ["Why it worked", c.story.why]] as const).map(([h, t]) => <div key={h}><h2 className="h-m">{h}</h2><p>{t}</p></div>)}
+          </section>
+        )}
+        <Shelf title="More results" more={["See them all", "/case-studies"]}><CaseGrid items={others.slice(0, 5)} /></Shelf>
+      </main>
+      <Footer />
+    </>
   );
 }

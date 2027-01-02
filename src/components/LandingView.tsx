@@ -22,21 +22,13 @@ export function LandingView({ id }: { id: string }) {
   const p = findLanding(id);
   if (!p) notFound();
   const button = (
-    <Link href={p.ctaHref}>
-      <button className="btn-primary" style={{ padding: "1rem 2rem" }}>
-        {p.ctaLabel} <ArrowUpRight size={18} />
-      </button>
-    </Link>
+    <Link href={p.ctaHref} className="b">{p.ctaLabel} <ArrowUpRight size={18} /></Link>
   );
   return (
     <DetailFrame>
-      <div className="accent-badge" style={{ marginBottom: "1.25rem" }}>
-        <span className="accent-badge-dot" />
-        {p.forCreators ? "For creators" : "For brands"}
-      </div>
-      <h1 className="title-xl" style={{ marginBottom: "1.5rem", maxWidth: "20ch" }}>{p.title}</h1>
+      <h1>{p.title}</h1>
       <PostBody body={p.body} />
-      <div className="dp-links" style={{ marginTop: "2rem" }}>{button}</div>
+      <div className="dp-links">{button}</div>
 
       {p.faqs.length > 0 && (
         <section className="dp-more">

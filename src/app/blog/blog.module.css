@@ -1,0 +1,10 @@
+.box { padding: clamp(40px, 4.6vw, 76px) var(--gut) var(--pad); }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(24px, 2.8vw, 42px); }
+.filter button { min-height: 44px; padding: 0 1.1em; border: 1px solid rgba(255,255,255,.22); border-radius: 11px; background: none; color: #fff; font: 500 1rem/1 var(--bv-font); cursor: pointer; }
+.filter button:hover { border-color: #fff; }
+.filter button[aria-pressed="true"] { border-color: #fff; background: #fff; color: #0B0C0F; }
+.grid { border-top: 1px solid var(--rule); }
+.grid a { display: grid; grid-template-columns: minmax(0, .38fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--rule); color: #fff; text-decoration: none; transition: background .25s, padding .25s; }
+.grid a:hover { padding-inline: 20px; background: var(--ink-2); }
+.grid span, .grid p { color: var(--soft); }
+@media (max-width: 900px) { .grid a { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 24px 0; } }

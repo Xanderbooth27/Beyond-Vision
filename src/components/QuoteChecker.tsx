@@ -45,7 +45,7 @@ export default function QuoteChecker() {
         <output className={styles.big}>{cpm ? `$${cpm < 100 ? cpm.toFixed(2).replace(/\.00$/, "") : Math.round(cpm).toLocaleString("en-US")}` : "$0"}</output>
         <p>{verdict}</p>
         <div className={styles.links}>
-          <Link href="/brief" className={`btn-primary ${styles.go}`}>Get rates from us <ArrowUpRight size={18} /></Link>
+          <Link href="/brief" className="b">Get rates from us <ArrowUpRight size={18} /></Link>
         </div>
       </div>
     </div>

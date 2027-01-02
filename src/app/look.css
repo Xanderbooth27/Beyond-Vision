@@ -1,0 +1,39 @@
+/* The site's look (2027-01-02, Xander: "way more professional"). One dark
+   colour, white, and the logo's yellow for what you press. Our creators'
+   photos and videos bring the rest. Loaded after globals.css. */
+:root {
+  --ink: #0B0C0F; --ink-2: #14161B; --ink-3: #1E2128; --rule: rgba(255,255,255,.13);
+  --soft: #A9AEB9; --lemon: #FFF675; --paper: #fff; --on-paper: #0B0C0F; --paper-soft: #565B66; --paper-rule: rgba(11,12,15,.14);
+  --bv-bg: var(--ink); --bv-bg-deep: var(--ink); --bv-surface: var(--ink-2); --bv-surface-up: var(--ink-3);
+  --bv-border: var(--rule); --bv-border-strong: rgba(255,255,255,.24); --bv-yellow: var(--lemon); --accent: var(--lemon); --bv-muted: var(--soft); --bv-faint: #8A909C;
+  --bv-font: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --gut: max(clamp(20px, 4.4vw, 72px), calc((100vw - 1680px) / 2));
+  --pad: clamp(76px, 8.5vw, 148px);
+  --container-max: 1680px;
+}
+body { font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+.v { background: var(--ink); color: #fff; overflow-x: clip; }
+.v h1, .v h2, .v h3 { margin: 0; font-family: var(--bv-font); font-weight: 600; letter-spacing: -.034em; line-height: 1.04; text-wrap: balance; text-transform: none; }
+.v p { margin: 0; text-wrap: pretty; }
+.h-xl { font-size: clamp(2.6rem, 4.9vw, 5.9rem); }
+.h-l { font-size: clamp(2.05rem, 3.4vw, 4rem); }
+.h-m { font-size: clamp(1.35rem, 1.75vw, 1.75rem); letter-spacing: -.024em !important; line-height: 1.18 !important; }
+.lede { max-width: 36em; color: var(--soft); font-size: clamp(1.08rem, 1.28vw, 1.25rem); line-height: 1.52; }
+.paper { background: var(--paper); color: var(--on-paper); }
+.paper .lede { color: var(--paper-soft); }
+
+.b { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 54px; padding: 0 1.55em; border: 1px solid transparent; border-radius: 12px; background: var(--lemon); color: #0B0C0F; font: 600 1.02rem/1 var(--bv-font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+.b:hover { background: #fff; }
+.b.line { background: none; border-color: rgba(255,255,255,.28); color: #fff; }
+.b.line:hover { border-color: #fff; }
+.paper .b { background: var(--on-paper); color: #fff; } .paper .b:hover { background: #2a2d35; }
+.b svg { flex: none; }
+.link { display: inline-flex; align-items: center; gap: .4em; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,246,117,.75); text-decoration-thickness: 2px; text-underline-offset: 7px; transition: gap .2s; }
+.link:hover { gap: .65em; }
+.v a:focus-visible, .v button:focus-visible, .v summary:focus-visible, .v input:focus-visible { outline: 2px solid var(--lemon); outline-offset: 3px; }
+.paper a:focus-visible, .paper button:focus-visible { outline-color: #0B0C0F; }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+.slide { display: flex; align-items: center; width: max-content; animation: slide var(--t, 60s) linear infinite; }
+@media (prefers-reduced-motion: reduce) { .slide { animation: none; } }

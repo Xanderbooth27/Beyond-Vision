@@ -50,7 +50,7 @@ export default function RateCalculator() {
           Most of the deals we run land between {usd(FEE_LOW)} and {usd(FEE_HIGH)}.
         </p>
         <div className={styles.links}>
-          <Link href={`/contact?type=creator&views=${views}`} className={`btn-primary ${styles.go}`}>Let us negotiate it <ArrowUpRight size={18} /></Link>
+          <Link href={`/contact?type=creator&views=${views}`} className="b">Let us negotiate it <ArrowUpRight size={18} /></Link>
           <Link href="/blog/how-much-should-a-creator-charge-for-a-brand-deal" className={styles.read}>How we price deals</Link>
         </div>
       </div>

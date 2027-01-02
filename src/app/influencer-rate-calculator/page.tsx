@@ -32,8 +32,8 @@ export default function RateCalculatorPage() {
   return (
     <DetailFrame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <h1 className="title-xl" style={{ marginBottom: "1rem", maxWidth: "18ch" }}>Influencer rate calculator</h1>
-      <p className="dp-text" style={{ marginBottom: "3rem" }}>
+      <h1>Influencer rate calculator</h1>
+      <p className="dp-text">
         See what a TikTok or Instagram video is worth, or check a quote before you say yes. It uses the same sum we use on real deals.
       </p>
 
@@ -77,23 +77,6 @@ export default function RateCalculatorPage() {
         </p>
       </section>
 
-      <style>{`
-        .rc { margin-bottom: 4rem; scroll-margin-top: 110px; }
-        .rc h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
-        .rc-text { max-width: 68ch; }
-        .rc-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-        .rc-scroll { overflow-x: auto; }
-        .rc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-        .rc th, .rc td { padding: 0.85rem 0.6rem; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .rc th { color: var(--bv-muted); font-weight: 650; font-size: 0.92rem; }
-        .rc th:first-child, .rc td:first-child { text-align: left; }
-        .rc td { font-weight: 650; }
-        .rc details { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem 0; }
-        .rc summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-        .rc summary::-webkit-details-marker { display: none; }
-        .rc summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
-        .rc details p { color: rgba(255,255,255,0.75); line-height: 1.7; margin-top: 0.6rem; }
-      `}</style>
     </DetailFrame>
   );
 }

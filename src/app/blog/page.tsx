@@ -2,178 +2,62 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import { ArrowUpRight } from "lucide-react";
-import AmbientBackground from "@/components/AmbientBackground";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import { getDb } from "@/lib/firebase";
 import type { BlogPost } from "@/app/admin/BlogManager";
-import { ForbesFeatured } from "@/components/ForbesFeature";
+import Footer from "@/components/Footer";
+import { FORBES_ARTICLE } from "@/components/ForbesFeature";
+import PageTop from "@/components/PageTop";
+import { getDb } from "@/lib/firebase";
 import { staticPosts } from "@/lib/blog-static";
+import s from "./blog.module.css";
 
 // Posts written into the site's code show first (and in the page Google reads);
 // any from the admin's database follow.
-const BUILT_IN: BlogPost[] = staticPosts.map((p) => {
-  return {
-    id: p.id,
-    title: p.title,
-    category: p.category,
-    date: p.date,
-    author: "Beyond Vision",
-    readTime: p.readTime,
-    excerpt: p.description,
-    content: "",
-    imageUrl: p.cover,
-  };
-});
+type Item = { id: string; title: string; category: string; text: string };
+const BUILT_IN: Item[] = staticPosts.map((p) => ({ id: p.id, title: p.title, category: p.category, text: p.description }));
 
 export default function BlogHubPage() {
-  const [posts, setPosts] = useState<BlogPost[]>(BUILT_IN);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [posts, setPosts] = useState<Item[]>(BUILT_IN);
+  const [category, setCategory] = useState("All");
 
   useEffect(() => {
-    const fetchPosts = async () => {
+    const load = async () => {
       try {
-        const q = query(collection(getDb(), "blog_posts"), orderBy("createdAt", "desc"));
-        const querySnapshot = await getDocs(q);
-        const data = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() } as BlogPost));
-        setPosts([...BUILT_IN, ...data.filter((d) => !BUILT_IN.some((b) => b.id === d.id))]);
-      } catch (error) {
-        console.error("Could not load blogs:", error);
-      } finally {
-        setLoading(false);
+        const snap = await getDocs(query(collection(getDb(), "blog_posts"), orderBy("createdAt", "desc")));
+        const more = snap.docs.map((d) => ({ id: d.id, ...d.data() } as BlogPost)).filter((d) => !BUILT_IN.some((b) => b.id === d.id));
+        if (more.length) setPosts([...BUILT_IN, ...more.map((d) => ({ id: d.id || "", title: d.title, category: d.category, text: d.excerpt || "" }))]);
+      } catch {
+        // No database: the built-in posts are the blog.
       }
     };
-    fetchPosts();
+    load();
   }, []);
 
-  // Filter by category, like a magazine (Cory, 2026-11-18). "All" plus every
-  // category a post uses.
-  const categories = useMemo(() => Array.from(new Set(posts.map((p) => p.category).filter(Boolean))), [posts]);
-  const filteredPosts = useMemo(
-    () => (searchQuery ? posts.filter((post) => post.category === searchQuery) : posts),
-    [posts, searchQuery],
-  );
-
+  const categories = useMemo(() => ["All", ...new Set(posts.map((p) => p.category).filter(Boolean))], [posts]);
+  const shown = category === "All" ? posts : posts.filter((p) => p.category === category);
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bv-bg-deep)", color: "#F5F5F5", position: "relative", overflow: "hidden" }}>
-      <AmbientBackground />
-      <Navbar />
-
-      <main>
-        <section className="section-container blog-hero" style={{ paddingTop: "10rem", paddingBottom: "3rem", position: "relative", zIndex: 10 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "2rem", alignItems: "end", flexWrap: "wrap" }}>
-            <div>
-              <h1 className="title-xl" style={{ marginBottom: "1.25rem" }}>Insights &amp; Industry News</h1>
-              <p className="description-text" style={{ maxWidth: "720px", fontSize: "1.1rem" }}>
-                Expert perspectives, industry trends and the latest from Beyond Vision.
-              </p>
-            </div>
+    <>
+      <main className="v">
+        <PageTop title="Guides to creator campaigns" text="What creators cost, how to write a brief, and what a good result looks like. Written from our own deals.">
+          <a href={FORBES_ARTICLE.url} target="_blank" rel="noopener noreferrer" className="b line">Cory on Forbes Business Council <ArrowUpRight size={18} /></a>
+        </PageTop>
+        <section className={s.box}>
+          <div className={s.filter} role="group" aria-label="Topic">
+            {categories.map((c) => <button key={c} type="button" aria-pressed={c === category} onClick={() => setCategory(c)}>{c}</button>)}
           </div>
-        </section>
-
-        <section className="section-container" style={{ paddingTop: "1rem", paddingBottom: "5rem", position: "relative", zIndex: 10 }}>
-          <ForbesFeatured />
-          <h2 className="section-title" style={{ marginBottom: "1.5rem" }}>Latest from Beyond Vision</h2>
-          <div className="blog-filter">
-            <span>Filter by:</span>
-            {["", ...categories].map((c) => (
-              <button key={c || "all"} type="button" className={searchQuery === c ? "on" : ""} onClick={() => setSearchQuery(c)}>
-                {c || "All"}
-              </button>
+          <div className={s.grid}>
+            {shown.map((p) => (
+              <Link key={p.id} href={`/blog/${p.id}`}>
+                <span>{p.category}</span>
+                <h2 className="h-m">{p.title}</h2>
+                <p>{p.text}</p>
+              </Link>
             ))}
           </div>
-          <div className="blog-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "2rem" }}>
-            {filteredPosts.map((post, index) => (
-              <BlogCard key={post.id || post.title} post={post} delay={index * 0.04} />
-            ))}
-          </div>
-          {!loading && !filteredPosts.length && (
-            <div style={{ textAlign: "center", padding: "5rem 1rem", color: "rgba(255,255,255,0.36)", fontWeight: 900, textTransform: "uppercase", letterSpacing: "1px" }}>
-              No blogs published yet.
-            </div>
-          )}
         </section>
       </main>
-
       <Footer />
-
-      <style jsx>{`
-        .blog-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 2rem; }
-        .blog-filter span { color: rgba(255,255,255,0.6); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.4rem; }
-        .blog-filter button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 0.65rem 1rem; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
-        .blog-filter button:hover { border-color: rgba(255,255,255,0.45); }
-        .blog-filter button.on { background: var(--accent); color: #000; border-color: var(--accent); }
-        @media (max-width: 900px) {
-          .blog-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .blog-hero {
-            padding-top: 8rem !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .blog-hero {
-            padding-top: 7.5rem !important;
-            padding-bottom: 2rem !important;
-          }
-          .blog-search-wrapper {
-            width: 100% !important;
-          }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-function BlogCard({ post, delay }: { post: BlogPost; delay: number }) {
-  const href = post.externalUrl || `/blog/${post.id}`;
-
-  return (
-    <motion.article
-      className="blog-card"
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-      style={{ minHeight: "520px", borderRadius: "28px", overflow: "hidden", position: "relative", border: "1px solid rgba(255,255,255,0.09)", background: "rgba(255,255,255,0.03)" }}
-    >
-      <img src={post.imageUrl || "/spec-references/blog-cards-primary.png"} alt={post.title} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,9,10,0.96) 0%, rgba(8,9,10,0.72) 42%, rgba(8,9,10,0.16) 100%)" }} />
-
-      <div style={{ position: "absolute", inset: 0, padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-        <div style={{ display: "flex", gap: "0.8rem", alignItems: "center", flexWrap: "wrap", marginBottom: "1.4rem" }}>
-          <span style={{ background: "var(--accent)", color: "#000", padding: "0.55rem 0.85rem", borderRadius: "10px", fontSize: "0.68rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.7px" }}>
-            {post.category}
-          </span>
-        </div>
-        <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", lineHeight: 0.95, letterSpacing: "-0.04em", textTransform: "uppercase", maxWidth: "760px", marginBottom: "1rem" }}>
-          {post.title}
-        </h2>
-        <p style={{ color: "rgba(255,255,255,0.74)", lineHeight: 1.6, maxWidth: "680px", marginBottom: "1.6rem" }}>
-          {post.excerpt}
-        </p>
-        <Link href={href} target={post.externalUrl ? "_blank" : "_self"} rel={post.externalUrl ? "noreferrer" : undefined} style={{ color: "var(--accent)", fontSize: "0.82rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: "1px", display: "inline-flex", alignItems: "center", gap: "0.55rem", width: "fit-content" }}>
-          Read Blog <ArrowUpRight size={17} />
-        </Link>
-      </div>
-      <style jsx>{`
-        @media (max-width: 640px) {
-          .blog-card {
-            min-height: 430px !important;
-            border-radius: 20px !important;
-          }
-          .blog-card > div:last-child {
-            padding: 1.25rem !important;
-          }
-          .blog-card h2 {
-            font-size: clamp(1.45rem, 8vw, 2.2rem) !important;
-          }
-        }
-      `}</style>
-    </motion.article>
+    </>
   );
 }

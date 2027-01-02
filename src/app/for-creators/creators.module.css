@@ -1,0 +1,14 @@
+.jobs { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 7vw; padding: var(--pad) var(--gut); }
+.jobs dl { margin: 0; border-top: 1px solid var(--rule); }
+.jobs dl > div { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.jobs dt { font-weight: 600; } .jobs dd { margin: 0; color: var(--soft); font-size: 1.06rem; }
+.rates { padding: var(--pad) var(--gut); scroll-margin-top: 76px; }
+.rates > p { margin: .8em 0 clamp(28px, 3vw, 46px) !important; }
+.said { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 110px); padding: var(--pad) var(--gut); }
+.said figure { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; margin: 0; padding-top: 28px; border-top: 2px solid var(--lemon); }
+.said blockquote { margin: 0; font-size: clamp(1.35rem, 2vw, 1.95rem) !important; font-weight: 500; line-height: 1.32 !important; }
+.said figcaption { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.said img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.last { padding: var(--pad) var(--gut); border-top: 1px solid var(--rule); background: var(--ink-2); }
+.last p { margin: .9em 0 1.8em !important; }
+@media (max-width: 900px) { .jobs, .said { grid-template-columns: minmax(0, 1fr); gap: 40px; } .jobs dl > div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }

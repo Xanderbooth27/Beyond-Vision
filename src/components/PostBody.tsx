@@ -31,16 +31,6 @@ export default function PostBody({ body }: { body: string }) {
         }
         return <p key={k}>{b.split("\n").map((l, j) => <Fragment key={`${k}-${j}`}>{j > 0 && <br />}{inline(l, `${k}-${j}`)}</Fragment>)}</p>;
       })}
-      <style>{`
-        .post-body { max-width: 68ch; }
-        .post-body h2 { font-size: 1.45rem; font-weight: 700; margin: 2.4rem 0 0.8rem; color: #fff; }
-        .post-body p, .post-body li { color: rgba(255,255,255,0.78); line-height: 1.75; font-size: 1.05rem; }
-        .post-body p { margin-bottom: 1.1rem; }
-        .post-body ul { margin: 0 0 1.2rem 1.2rem; list-style: disc; }
-        .post-body li { margin-bottom: 0.4rem; }
-        .post-body strong { color: #fff; }
-        .post-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-      `}</style>
     </div>
   );
 }
