@@ -82,7 +82,7 @@ const HOME_FALLBACK_CONTENT: HomePageContent = {
     about_body: "For brands: clear creator access, campaign planning, negotiation support, and partner communication built around audience trust.",
     about_image: "/images/why-we-do-it.png",
     about_stats: [
-        { value: "GBP 4M+", label: "PAID TO CREATORS" },
+        { value: "GBP 3M+", label: "PAID TO CREATORS" },
         { value: "1BN+", label: "COMBINED REACH" },
     ],
 };

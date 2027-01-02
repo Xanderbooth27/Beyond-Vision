@@ -75,7 +75,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       hq_address: "Dover, Delaware",
       hq_number: "+44 208 103 9952",
       email: "campaigns@beyondvisionagency.com",
-      copyright: "Copyright 2026 BEYOND VISION. ALL RIGHTS RESERVED.",
+      copyright: "Copyright 2027 BEYOND VISION. ALL RIGHTS RESERVED.",
       cta_title: "Ready to move?",
       cta_subtitle: "Contact our team about creator management or brand campaign access.",
       cta_button_text: "START A CONVERSATION",
@@ -114,7 +114,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
       about_body: "For brands: clear creator access, campaign planning, negotiation support, and partner communication built around audience trust.",
       about_image: "/images/why-we-do-it.png",
       about_stats: [
-        { value: "GBP 4M+", label: "PAID TO CREATORS" },
+        { value: "GBP 3M+", label: "PAID TO CREATORS" },
         { value: "1BN+", label: "COMBINED REACH" },
       ],
       case_cards: [
@@ -372,7 +372,7 @@ export const PAGE_DEFINITIONS: PageDefinition[] = [
         "We believe in \"Looking Beyond the Vision\" - surpassing expectations, unlocking opportunities, and redefining what success looks like. We don't just help you achieve your goals; we help you evolve them.",
       hero_image: "",
       stats: [
-        { value: "£4m+", label: "Paid Out To Creators Since 2022" },
+        { value: "£3m+", label: "Paid Out To Creators Since 2022" },
         { value: "50+", label: "Signed Creators" },
         { value: "5,000+", label: "Trusted by Creators" },
         { value: "1,000+", label: "Trusted by Brands" },

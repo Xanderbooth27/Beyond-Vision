@@ -582,5 +582,6 @@ export const driveCreators: DriveCreator[] = [
   { id: "nikeishalouise", name: "nikeishalouise", followers: "300K", driveFileId: "1F3vVbp42akT14nRarXCtfq9OmbwAfKHb", tiktokUrl: "https://www.tiktok.com/@nikeishalouise", instagramUrl: "https://www.instagram.com/nikeishalouise/?hl=en" },
   { id: "diarra-sylla", name: "Diarra Sylla", followers: "7M", driveFileId: "1kFfNxdVHg3syY72UrL99WGVMmEwXPybt", tiktokUrl: "https://www.tiktok.com/@diarrasyllalofficiel?lang=en", instagramUrl: "https://www.instagram.com/diarrasyllalofficiel/" },
   { id: "ryan-hoffmann", name: "Ryan Hoffmann", followers: "1.2M", driveFileId: "local-ryan-hoffmann", tiktokUrl: "https://www.tiktok.com/@ryxnhxffmxnn" },
+  { id: "nikscopes", name: "Nikscopes", followers: "627K", driveFileId: "local-nikscopes", tiktokUrl: "https://www.tiktok.com/@nikscopes" },
   { id: "ayeeshaad", name: "AyeeShaad", followers: "1.4M", driveFileId: "18zhEnFyfXgGsPH-0oc6Pd3o99O8OERkz", tiktokUrl: "https://www.tiktok.com/@ayee_shaad" },
 ];

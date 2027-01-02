@@ -24,7 +24,7 @@ export default function Footer() {
         hq_label: "GLOBAL_HQ",
         hq_address: "Dover, Delaware",
         email: CONTACT_EMAIL,
-        copyright: "\u00A9 2026 BEYOND VISION PERFORMANCE. ALL RIGHTS RESERVED.",
+        copyright: "\u00A9 2027 BEYOND VISION PERFORMANCE. ALL RIGHTS RESERVED.",
         logo_text: "BEYOND VISION",
         footer_tagline: "The global authority in social performance.",
     });
@@ -117,6 +117,7 @@ export default function Footer() {
                         <div style={{ display: "flex", gap: "1.2rem" }}>
                             <SocialIcon label="Instagram" icon={<Instagram size={20} />} href="https://www.instagram.com/beyondvisionltd/" />
                             <SocialIcon label="LinkedIn" icon={<Linkedin size={20} />} href="https://www.linkedin.com/company/beyond-vision-ltd/" />
+                            <SocialIcon label="X" icon={<XLogo />} href="https://x.com/Beyondvisionllc" />
                             <SocialIcon label="Email us" icon={<Mail size={20} />} href={`mailto:${CONTACT_EMAIL}`} />
                         </div>
                     </div>
@@ -212,6 +213,11 @@ export default function Footer() {
             `}</style>
         </footer>
     );
+}
+
+// lucide has no X logo, only the old bird.
+function XLogo() {
+    return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>;
 }
 
 function SocialIcon({ icon, href, label }: { icon: ReactNode, href: string, label: string }) {

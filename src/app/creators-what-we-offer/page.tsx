@@ -28,7 +28,7 @@ const offerSections = [
   {
     title: "Get Paid Within 7 Days",
     icon: <BadgeDollarSign size={34} />,
-    body: "We pay you within 7 days. We handle the invoices, so you never have to chase anyone.",
+    body: "We pay you within 7 days of your post going live. We handle the invoices, so you never have to chase anyone.",
     points: [],
   },
   {

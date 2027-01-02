@@ -72,6 +72,7 @@ const ORG_JSON_LD = {
   sameAs: [
     "https://www.instagram.com/beyondvisionltd/",
     "https://www.linkedin.com/company/beyond-vision-ltd/",
+    "https://x.com/Beyondvisionllc",
   ],
 };
 

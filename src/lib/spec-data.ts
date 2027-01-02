@@ -130,14 +130,14 @@ export const creatorServices = [
 ];
 
 export const creatorStats = [
-  { value: "GBP 4M+", label: "Paid to Creators since 2022" },
+  { value: "GBP 3M+", label: "Paid to Creators since 2022" },
   { value: "250+", label: "Brands worked with per year" },
   { value: "5,000+", label: "Creators Trust Us" },
   { value: "1bn+", label: "Combined Roster Following" },
 ];
 
 export const aboutStats = [
-  { value: "£4m+", label: "Paid Out To Creators Since 2022" },
+  { value: "£3m+", label: "Paid Out To Creators Since 2022" },
   { value: "50+", label: "Signed Creators" },
   { value: "5,000+", label: "Trusted by Creators" },
   { value: "1,000+", label: "Trusted by Brands" },

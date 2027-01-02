@@ -28,5 +28,6 @@ export const creatorFacts: Record<string, CreatorFacts> = {
   "nikeishalouise": { handle: "nikeishalouise", followers: 222555, likes: 5030229, videos: 1991, makes: "fashion", from: "the UK" },
   "diarra-sylla": { handle: "diarrasyllalofficiel", followers: 2813465, likes: 20087533, videos: 146, makes: "lifestyle, beauty and fashion" },
   "ryan-hoffmann": { handle: "ryxnhxffmxnn", followers: 1227557, likes: 85510207, videos: 1187, makes: "dance and lifestyle" },
+  "nikscopes": { handle: "nikscopes", followers: 626500, likes: 20500000, videos: 738, makes: "gaming" },
   "ayeeshaad": { handle: "ayee_shaad", followers: 1150935, likes: 24688140, videos: 183, makes: "comedy", from: "the US" },
 };

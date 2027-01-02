@@ -201,7 +201,7 @@ export default function BrandsPage() {
                 A social first agency connecting brands with culture, creators, and growth.
               </p>
               <p className="description-text" style={{ marginBottom: "1.5rem" }}>
-                Beyond Vision is a Gen-Z led agency built for brands that want to win attention online. Since 2022, we have paid out over £4 million to creators, partnered with 500+ brands, and built a network of 1,000+ vetted creators reaching a combined audience of over 1 billion followers.
+                Beyond Vision is a Gen-Z led agency built for brands that want to win attention online. Since 2022, we have paid out over £3 million to creators, partnered with 500+ brands, and built a network of 1,000+ vetted creators reaching a combined audience of over 1 billion followers.
               </p>
               <p className="description-text" style={{ marginBottom: "2rem" }}>
                 We combine creator content, paid social, and performance marketing to help brands scale with authenticity and impact.
