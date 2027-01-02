@@ -3,6 +3,8 @@
 
 .head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px 40px; margin-bottom: clamp(30px, 3.6vw, 56px); }
 .head h2 { max-width: 15em; }
+.head :global(.lede) { margin-top: .8em; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; }
 
 .roster { padding: var(--pad) var(--gut); }
 .strip { display: flex; gap: 12px; height: clamp(400px, 38vw, 600px); }

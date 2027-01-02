@@ -26,7 +26,7 @@ export default function CreatorsPage() {
   return (
     <>
       <main className="v">
-        <PageTop title="Management for TikTok and Instagram creators" photo={{ src: "/drive-content/creators/sauceyaustin.webp", alt: "SauceyAustin", note: "SauceyAustin, on our roster" }}
+        <PageTop title="Management for TikTok and Instagram creators" photo={{ src: "/drive-content/creators/joshua-nuka.webp", alt: "Joshua Nuka", note: "Joshua Nuka" }}
           text="You make the videos. We bring the brand deals, agree the rate, check the contract and make sure you get paid.">
           {join}
           <Link href="#rates" className="b line">What should I charge?</Link>

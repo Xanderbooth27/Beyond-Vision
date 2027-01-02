@@ -21,18 +21,23 @@ export function Logos() {
   );
 }
 
-const STRIP = ["diarra-sylla", "prettyxboi", "sauceyaustin", "shafar-sjc", "joshua-nuka", "jaden-dunn", "ayeeshaad"];
+// Who shows in the strip, and a taller photo where the roster one has black bars.
+const STRIP = ["prettyxboi", "nikeishalouise", "shafar-sjc", "joshua-nuka", "jaden-dunn", "king-quran", "ayeeshaad"];
+const TALL: Record<string, string> = { nikeishalouise: "/drive-content/creators/nikeishalouise-tall.webp" };
 
-export function Roster({ total, count }: { total: string; count: number }) {
+export function Roster() {
   return (
     <section className={s.roster}>
       <div className={s.head}>
-        <h2 className="h-l">{count} creators with {total} followers between them</h2>
-        <Link href="/roster" className="link">See the roster <ArrowUpRight size={18} /></Link>
+        <div>
+          <h2 className="h-l">Some of the creators we work with</h2>
+          <p className="lede">Tell us who you want to reach and we&apos;ll send a full list, with audience demographics, usual views and rates.</p>
+        </div>
+        <div className={s.ask}><Link href="/brief" className="b">Ask for the full list <ArrowUpRight size={18} /></Link><Link href="/roster" className="link">See a few of them</Link></div>
       </div>
       <div className={s.strip}>
         {STRIP.flatMap((id) => { const c = findCreator(id); return c ? [
-          <Link key={id} href={`/roster/${id}`}><img src={creatorImage(c)} alt={c.name} loading="lazy" /><span><b>{c.name}</b>{creatorFacts[id] ? shortCount(creatorFacts[id].followers) : c.followers} followers</span></Link>,
+          <Link key={id} href={`/roster/${id}`}><img src={TALL[id] || creatorImage(c)} alt={c.name} loading="lazy" /><span><b>{c.name}</b>{creatorFacts[id] ? shortCount(creatorFacts[id].followers) : c.followers} followers</span></Link>,
         ] : []; })}
       </div>
     </section>
@@ -42,7 +47,7 @@ export function Roster({ total, count }: { total: string; count: number }) {
 export function ForCreators() {
   return (
     <section className={s.creators}>
-      <div className={s.photo}><img src="/drive-content/creators/diarra-sylla.webp" alt="Diarra Sylla, one of our creators" loading="lazy" /></div>
+      <div className={s.photo}><img src="/drive-content/creators/prettyxboi.webp" alt="Prettyxboi, one of our creators" loading="lazy" /></div>
       <div className={s.pitch}>
         <h2 className="h-l">For creators, we run the business side</h2>
         <ul>

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       { source: "/our-talents/prettyxboi", destination: "/roster/prettyxboi", permanent: true },
       // The old portfolio page, always empty (2027-01-01).
       { source: "/work", destination: "/case-studies", permanent: true },
+      // No longer on the public roster (2027-01-02).
+      { source: "/roster/:id(ceo-richie|sauceyaustin|diarra-sylla)", destination: "/roster", permanent: false },
       // Three thin pages said again what these pages say (2027-01-02).
       { source: "/what-we-do", destination: "/brands", permanent: false },
       { source: "/creators-what-we-offer", destination: "/for-creators", permanent: false },

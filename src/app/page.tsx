@@ -7,7 +7,6 @@ import { Forbes, ForCreators, Logos, Questions, Roster } from "@/components/home
 import Process from "@/components/home/Process";
 import Results from "@/components/home/Results";
 import { homeFaqs } from "@/lib/page-faqs";
-import { rosterTotals } from "@/lib/public-pages";
 
 export default function Home() {
   return (
@@ -18,7 +17,7 @@ export default function Home() {
         <Logos />
         <Results />
         <Process />
-        <Roster {...rosterTotals} />
+        <Roster />
         <Budget />
         <Latest />
         <ForCreators />

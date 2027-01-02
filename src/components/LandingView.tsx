@@ -38,7 +38,7 @@ export function LandingView({ id }: { id: string }) {
       )}
 
       <section className="dp-more">
-        <h2>{p.forCreators ? "Creators on our roster" : "Recent case studies"}</h2>
+        <h2>{p.forCreators ? "Some of the creators we work with" : "Recent case studies"}</h2>
         <div className="dp-grid">
           {p.forCreators
             ? rosterCreators.slice(0, 10).map((r) => <MoreCard key={r.id} href={`/roster/${r.id}`} title={r.name} sub={`${r.followers} followers`} img={creatorImage(r)} />)

@@ -112,4 +112,3 @@ export function creatorQuestions(r: DriveCreator): { q: string; a: string }[] {
 
 /** Followers of one creator: the checked TikTok number when we have it. */
 export const followersOf = (r: DriveCreator) => creatorFacts[r.id]?.followers ?? parseCount(r.followers);
-export const rosterTotals = { count: rosterCreators.length, total: `${Math.floor(rosterCreators.reduce((n, r) => n + followersOf(r), 0) / 1e6)}M` };

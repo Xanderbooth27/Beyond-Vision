@@ -18,7 +18,6 @@ const data: Record<string, Audience> = {
   "nikeishalouise": { countries: [["UK", 90.39], ["Ireland", 3.98], ["US", 0.77]], female: 76.57, ages: [["13-17", 22.78], ["18-24", 44.57], ["25-34", 25.11]] },
   "thegrigsbyfamily": { countries: [["US", 84.56], ["UK", 3.31], ["Canada", 3]], female: 75.6, ages: [["13-17", 14.5], ["18-24", 33.1], ["25-34", 40], ["35-44", 11.2]] },
   "wayne-flexo": { countries: [["US", 82.56], ["South Africa", 3.75], ["Nigeria", 2.84]], female: 54.48, ages: [["13-17", 40.5], ["18-24", 36.92], ["25-34", 19.36]] },
-  "sauceyaustin": { countries: [["US", 80.06], ["Jamaica", 2.72], ["UK", 2.36]], female: 81.87, ages: [["13-17", 46.83], ["18-24", 37.77], ["25-34", 12.47]] },
   "prettyxboi": { countries: [["US", 70.88], ["Canada", 5.39], ["UK", 4.45]], female: 73.54, ages: [["13-17", 26.69], ["18-24", 44.18], ["25-34", 23.8]] },
   "queen-cheryl": { countries: [["US", 58.23], ["UK", 11.38], ["Canada", 4.5]], female: 69.6, ages: [["13-17", 11.9], ["18-24", 29.1], ["25-34", 40.7], ["35-44", 14.9]] },
   "jaden-dunn": { countries: [["US", 54.64], ["UK", 3.96], ["France", 3.37]], female: 76.5, ages: [["13-17", 39.5], ["18-24", 45.3], ["25-34", 14.1]] },

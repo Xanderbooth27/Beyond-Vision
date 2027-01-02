@@ -7,7 +7,6 @@ import { Logos, Questions, Roster } from "@/components/home/Blocks";
 import Process from "@/components/home/Process";
 import Results from "@/components/home/Results";
 import { brandFaqs } from "@/lib/page-faqs";
-import { rosterTotals } from "@/lib/public-pages";
 
 export default function BrandsPage() {
   return (
@@ -22,7 +21,7 @@ export default function BrandsPage() {
         <Process />
         <Results count={6} />
         <Budget />
-        <Roster {...rosterTotals} />
+        <Roster />
         <Questions items={brandFaqs} title="What brands ask us" />
       </main>
       <Footer />
