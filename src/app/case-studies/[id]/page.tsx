@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { CaseGrid, Shelf } from "@/components/Grid";
@@ -64,7 +64,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <section className={s.top}>
           <div>
-            <Link href="/case-studies" className={s.back}>All case studies</Link>
+            <Link href="/case-studies" className="back"><ArrowLeft size={18} /> All case studies</Link>
             <h1 className="h-xl">{c.brand} x {c.creator}</h1>
             <p className="lede">
               {c.category} campaign, {when}{c.platforms ? `, on ${c.platforms}` : ""}. We picked {creator ? <Link href={`/roster/${creator.id}`}>{c.creator}</Link> : c.creator}, agreed the rate and managed the video from draft to posting.

@@ -29,8 +29,10 @@ body { font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; 
 .b.line:hover { border-color: #fff; }
 .paper .b { background: var(--on-paper); color: #fff; } .paper .b:hover { background: #2a2d35; }
 .b svg { flex: none; }
-.link { display: inline-flex; align-items: center; gap: .4em; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,246,117,.75); text-decoration-thickness: 2px; text-underline-offset: 7px; transition: gap .2s; }
-.link:hover { gap: .65em; }
+.link { display: inline-flex; align-items: center; gap: .4em; color: var(--lemon); font-size: 1.06rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; transition: gap .2s, color .2s; }
+.link:hover { gap: .65em; color: #fff; }
+.back { display: inline-flex; align-items: center; gap: .45em; margin-bottom: 20px; color: var(--lemon); font-weight: 600; text-decoration: none; transition: gap .2s, color .2s; }
+.back:hover { gap: .7em; color: #fff; text-decoration: underline; text-underline-offset: 6px; }
 .v a:focus-visible, .v button:focus-visible, .v summary:focus-visible, .v input:focus-visible { outline: 2px solid var(--lemon); outline-offset: 3px; }
 .paper a:focus-visible, .paper button:focus-visible { outline-color: #0B0C0F; }
 

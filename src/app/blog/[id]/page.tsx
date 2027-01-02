@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { DetailFrame, MoreCard } from "@/components/DetailPage";
 import PostBody from "@/components/PostBody";
 import { findStaticPost, staticPosts } from "@/lib/blog-static";
@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
   return (
     <DetailFrame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, crumbs]) }} />
-      <Link href="/blog" className="dp-back">← All posts</Link>
+      <Link href="/blog" className="back"><ArrowLeft size={18} /> All posts</Link>
       <article>
         <h1>{p.title}</h1>
         <p className="post-meta">Beyond Vision, {p.updated ? `updated ${longDate(p.updated)}` : longDate(p.date)}</p>

@@ -1,5 +1,5 @@
 // What each roster creator's page says about them, read from their public TikTok
-// profile (2027-01-01). Public numbers only: nothing private, no audience data.
+// profile (2027-01-01). Public numbers only. Who watches them is in lib/audience.ts.
 // Refresh the numbers and CHECKED together.
 export const CHECKED = "2027-01-01";
 

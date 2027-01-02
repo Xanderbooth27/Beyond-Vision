@@ -6,6 +6,7 @@
 .wall img[data-id="nikeishalouise"] { object-position: 50% 42%; }
 .wall a:hover img { scale: 1.04; }
 .wall b { display: block; font-size: 1.16rem; font-weight: 600; letter-spacing: -.02em; }
+.wall a > strong { display: block; color: var(--lemon); font-weight: 500; }
 .wall em { color: var(--soft); font-style: normal; }
 @media (max-width: 1040px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wall a > span { border-radius: 16px; } }

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import AudienceSection from "@/components/AudienceSection";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { PostCard, Posts, Shelf } from "@/components/Grid";
 import { Questions } from "@/components/home/Blocks";
 import { ShortlistBar, ShortlistButton } from "@/components/Shortlist";
+import SocialButton from "@/components/SocialButton";
 import { CHECKED, creatorFacts } from "@/lib/creator-facts";
 import { shareImage, caseImage, casesForCreator, creatorImage, creatorQuestions, findCreator, followersOf, postsForCreator, rosterCreators, shortCount } from "@/lib/public-pages";
 import { pageMeta, SITE_URL } from "@/lib/seo";
@@ -69,7 +71,7 @@ export default async function CreatorPage({ params }: { params: Promise<{ id: st
         <section className={s.top}>
           {img && <div className={s.photo}><img src={img} alt={`${r.name}, ${platforms} creator`} /></div>}
           <div>
-            <Link href="/roster" className={s.back}>All creators</Link>
+            <Link href="/roster" className="back"><ArrowLeft size={18} /> All creators</Link>
             <h1 className="h-xl">{r.name}</h1>
             <p className="lede">
               {r.name} is {f?.makes ? `${/^[aeiou]/.test(f.makes) ? "an" : "a"} ${f.makes}` : `a ${platforms}`} creator{f?.from ? ` from ${f.from}` : ""}. Brands book {r.name} through Beyond Vision: we handle the brief, the rate and the content.
@@ -80,13 +82,15 @@ export default async function CreatorPage({ params }: { params: Promise<{ id: st
               <ShortlistButton id={r.id} name={r.name} full />
             </div>
             {(r.tiktokUrl || r.instagramUrl) && (
-              <p className={s.social}>
-                {r.tiktokUrl && <a href={r.tiktokUrl} target="_blank" rel="noopener noreferrer" className="link">TikTok</a>}
-                {r.instagramUrl && <a href={r.instagramUrl} target="_blank" rel="noopener noreferrer" className="link">Instagram</a>}
-              </p>
+              <div className={s.social}>
+                {r.tiktokUrl && <SocialButton kind="TikTok" url={r.tiktokUrl} />}
+                {r.instagramUrl && <SocialButton kind="Instagram" url={r.instagramUrl} />}
+              </div>
             )}
           </div>
         </section>
+
+        <AudienceSection id={r.id} name={r.name} />
 
         {cases.length + posts.length > 0 && (
           <Shelf title={`Brand videos by ${r.name}`}>
