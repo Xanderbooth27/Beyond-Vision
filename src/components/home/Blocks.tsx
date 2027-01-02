@@ -55,7 +55,7 @@ export function ForCreators() {
           <li>We bring you brand deals and agree the rate.</li>
           <li>We check the contract and send the invoice.</li>
           <li>You&apos;re paid within 7 days of your post going live.</li>
-          <li>It&apos;s free to join. We take a share of the deals we bring.</li>
+          <li>It&apos;s free to join. We only earn when you do.</li>
         </ul>
         <Link href="/for-creators" className="b line">How it works for creators <ArrowUpRight size={18} /></Link>
       </div>
@@ -66,8 +66,10 @@ export function ForCreators() {
 export function Forbes() {
   return (
     <section className={s.forbes}>
-      <p className={s.press}><b>Forbes</b> Business Council</p>
-      <a href={FORBES_ARTICLE.url} target="_blank" rel="noopener noreferrer"><span className="h-l">{FORBES_ARTICLE.title}</span><span className={s.by}>By our founder, Cory Hodkinson. {FORBES_ARTICLE.date} <ArrowUpRight size={18} /></span></a>
+      <p>Our industry expertise, as seen in</p>
+      <div className={s.press}><b>Forbes</b><span>Business<br />Council</span></div>
+      <p>Sharing our expertise and insights on the future of influencer marketing.</p>
+      <a href={FORBES_ARTICLE.url} target="_blank" rel="noopener noreferrer" className="b line">Read our Forbes article <ArrowUpRight size={18} /></a>
     </section>
   );
 }

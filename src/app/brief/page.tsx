@@ -23,7 +23,7 @@ const ENDPOINT = process.env.NEXT_PUBLIC_BRIEF_ENDPOINT || "https://dash.beyondv
 
 const PLATFORMS = ["TikTok", "Instagram", "YouTube Shorts", "Not sure yet"];
 const GOALS = ["Launch something new", "Drive sales or downloads", "Get the brand known", "Content for our own ads", "Something else"];
-const REGIONS = ["UK", "US", "Europe", "Worldwide"];
+const REGIONS = ["US", "UK", "Europe", "Worldwide"];
 const COUNTS = ["1", "2 to 5", "6 to 15", "15+", "Not sure"];
 const TIMINGS = ["As soon as possible", "This month", "Next month", "In 2 to 3 months", "Not sure yet"];
 const BUDGETS = ["Under 2k", "2k to 5k", "5k to 15k", "15k to 50k", "50k+"];

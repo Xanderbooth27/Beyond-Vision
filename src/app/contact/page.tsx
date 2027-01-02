@@ -514,7 +514,7 @@ function CreatorCard({ a, pages, done }: { a: Answers; pages: { key: string; lab
                 </dl>
                 {a.niches.length > 0 && <div className={own.tags}>{a.niches.map((n) => <span key={n}>{n}</span>)}</div>}
             </div>
-            <p className={own.under}>Nothing to pay. We earn a share of the deals we bring you.</p>
+            <p className={own.under}>Nothing to pay. We only earn when you do.</p>
         </div>
     );
 }

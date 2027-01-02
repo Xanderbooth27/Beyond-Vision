@@ -8,8 +8,8 @@ import { SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-const HOME_TITLE = "Beyond Vision | UK Creator Management Agency for TikTok and Instagram";
-const HOME_DESC = "UK creator management and influencer marketing agency. We manage TikTok and Instagram creators and run campaigns for brands in the UK and US.";
+const HOME_TITLE = "Beyond Vision | Global Creator Management Agency for TikTok and Instagram";
+const HOME_DESC = "Creator management and influencer marketing agency working across the US and UK. We manage TikTok and Instagram creators and run campaigns for brands.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -63,9 +63,8 @@ const ORG_JSON_LD = {
     jobTitle: "Founder and CEO",
     subjectOf: { "@type": "Article", headline: FORBES_ARTICLE.title, url: FORBES_ARTICLE.url, datePublished: "2026-03-20" },
   },
-  address: { "@type": "PostalAddress", addressCountry: "GB" },
   knowsAbout: ["Influencer marketing", "TikTok marketing", "Creator management", "Creator rates and CPM"],
-  areaServed: ["GB", "US"],
+  areaServed: ["US", "GB"],
   sameAs: [
     "https://www.instagram.com/beyondvisionltd/",
     "https://www.linkedin.com/company/beyond-vision-ltd/",

@@ -11,11 +11,11 @@ export default function CaseStudiesPage() {
   return (
     <>
       <main className="v">
-        <PageTop title={`${caseTotals.count} campaigns, ${caseTotals.views} views`}
-          text={`The median video got ${caseTotals.median} views and a ${caseTotals.rate} engagement rate. Each one links to the original post.`}>
+        <PageTop title="A selection of our campaigns"
+          text={`Some of the work we can share, with the real numbers. The median video here got ${caseTotals.median} views, and each one links to the original post.`}>
           <Link href="/brief" className="b">Send a brief <ArrowUpRight size={18} /></Link>
         </PageTop>
-        <Shelf title="Most watched" more={["See newer posts", "/recent-campaigns"]}><CaseGrid /></Shelf>
+        <Shelf title="Most watched" more={["More of our work", "/recent-campaigns"]}><CaseGrid /></Shelf>
         <Questions items={caseStudyFaqs} title="About these numbers" />
       </main>
       <Footer />

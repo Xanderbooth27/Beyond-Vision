@@ -23,11 +23,11 @@
 .pitch li { padding: 15px 0; border-top: 1px solid var(--rule); color: #DADDE3; }
 .pitch li:last-child { border-bottom: 1px solid var(--rule); }
 
-.forbes { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 7vw; align-items: start; padding: var(--pad) var(--gut); }
-.press { font-size: 1.15rem; color: var(--soft); } .press b { display: block; color: #fff; font: 700 clamp(2.1rem, 3.3vw, 3.2rem)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
-.forbes a { color: #fff; text-decoration: none; } .forbes a > span:first-child { display: block; font-weight: 600; letter-spacing: -.034em; line-height: 1.08; text-wrap: balance; }
-.forbes a:hover > span:first-child { text-decoration: underline; text-decoration-color: var(--lemon); text-decoration-thickness: 3px; text-underline-offset: 8px; }
-.by { display: inline-flex; align-items: center; gap: .4em; margin-top: 1.3em; color: var(--soft); }
+.forbes { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: clamp(52px, 5vw, 84px) var(--gut); border-bottom: 1px solid var(--rule); background: var(--ink-2); text-align: center; }
+.forbes p { color: var(--soft); }
+.press { display: inline-flex; align-items: center; gap: 16px; }
+.press b { font-size: clamp(2.3rem, 3.4vw, 3.1rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.press span { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.35); font-weight: 600; line-height: 1.2; text-align: left; }
 
 .faq { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 7vw; padding: var(--pad) var(--gut); border-top: 1px solid var(--rule); }
 .faq details { border-bottom: 1px solid var(--rule); }
@@ -39,9 +39,8 @@
 .faq details p { max-width: 42em; padding: 0 40px 24px 0; color: var(--soft); }
 
 @media (max-width: 900px) {
-  .creators, .forbes, .faq { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .creators, .faq { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .creators { gap: 0; } .photo { min-height: 112vw; } .pitch { padding-inline: var(--gut); }
   .strip { height: auto; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .strip a { flex: 0 0 66vw; max-width: 300px; aspect-ratio: 3 / 4; scroll-snap-align: center; } .strip span { opacity: 1; }
-  .forbes { gap: 26px; }
 }

@@ -8,7 +8,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Clip from "@/components/Clip";
-import { caseImage, caseStudies, caseTotals, parseCount } from "@/lib/public-pages";
+import { caseImage, caseStudies, parseCount } from "@/lib/public-pages";
 import s from "./Results.module.css";
 
 const TOP = [...caseStudies].sort((a, b) => parseCount(b.metrics.views) - parseCount(a.metrics.views));
@@ -23,9 +23,9 @@ export default function Results({ count = 7 }: { count?: number }) {
     <section className={s.results}>
       <div className={s.side}>
         <div>
-          <h2 className="h-l">{caseTotals.views} views across {caseTotals.count} campaigns</h2>
-          <p className="lede">Each one links to the original video, so you can check the numbers yourself.</p>
-          <Link href="/case-studies" className="link">All case studies <ArrowUpRight size={18} /></Link>
+          <h2 className="h-l">A few campaigns we&apos;re proud of</h2>
+          <p className="lede">A small selection of our work. Each one links to the original video, so you can check the numbers yourself.</p>
+          <Link href="/case-studies" className="link">See more of them <ArrowUpRight size={18} /></Link>
         </div>
         <Link href={`/case-studies/${now.id}`} className={s.now} tabIndex={-1} aria-hidden>
           <span className={s.pic} key={now.id}>

@@ -1,5 +1,7 @@
 .top { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 7vw; align-items: center; padding: calc(76px + clamp(44px, 5vw, 84px)) var(--gut) clamp(48px, 5.4vw, 92px); border-bottom: 1px solid var(--rule); overflow: hidden; }
 .plain { grid-template-columns: minmax(0, 1fr); padding-block: calc(76px + clamp(60px, 7vw, 120px)) clamp(54px, 6.4vw, 110px); }
+.half { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 4vw; }
+.half .words h1 { font-size: clamp(2.6rem, 4.3vw, 5.25rem); }
 .shape { --mark-a: #13161B; --mark-b: #171A21; position: absolute; right: -12vw; top: 50%; width: 76vw; height: auto; transform: translateY(-46%); }
 .words { position: relative; z-index: 1; max-width: 50em; }
 .words h1 { max-width: 12em; }

@@ -6,7 +6,7 @@ import s from "./Footer.module.css";
 
 const COLS: [string, [string, string][]][] = [
   ["Company", [["For brands", "/brands"], ["For creators", "/for-creators"], ["Roster", "/roster"], ["Results", "/case-studies"], ["About", "/about-us"], ["Blog", "/blog"]]],
-  ["Services", [["Influencer marketing UK", "/influencer-marketing-agency-uk"], ["TikTok marketing", "/tiktok-marketing-agency"], ["Talent management", "/talent-management-agency"], ["Rate calculator", "/influencer-rate-calculator"]]],
+  ["Services", [["Influencer marketing", "/influencer-marketing-agency-uk"], ["TikTok marketing", "/tiktok-marketing-agency"], ["Talent management", "/talent-management-agency"], ["Rate calculator", "/influencer-rate-calculator"]]],
   ["Contact", [["Send a brief", "/brief"], ["Join as a creator", "/contact?type=creator"], ["Instagram", "https://www.instagram.com/beyondvisionltd/"], ["LinkedIn", "https://www.linkedin.com/company/beyond-vision-ltd/"], ["X", "https://x.com/Beyondvisionllc"]]],
 ];
 
@@ -22,7 +22,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         </div>
       )}
       <div className={s.main}>
-        <div className={s.brand}><Mark title="Beyond Vision" /><p>TikTok and Instagram creator management and campaigns, in the UK and the US.</p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+        <div className={s.brand}><Mark title="Beyond Vision" /><p>TikTok and Instagram creator management and campaigns, across the US and UK.</p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
         {COLS.map(([h, links]) => (
           <nav key={h} aria-label={h}>
             <h3>{h}</h3>

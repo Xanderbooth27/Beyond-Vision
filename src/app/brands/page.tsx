@@ -5,6 +5,7 @@ import PageTop from "@/components/PageTop";
 import Budget from "@/components/home/Budget";
 import { Logos, Questions, Roster } from "@/components/home/Blocks";
 import Process from "@/components/home/Process";
+import Stack from "@/components/home/Stack";
 import Results from "@/components/home/Results";
 import { brandFaqs } from "@/lib/page-faqs";
 
@@ -12,7 +13,7 @@ export default function BrandsPage() {
   return (
     <>
       <main className="v">
-        <PageTop title="Influencer campaigns, handled from brief to report" photo={{ src: "/reel/darryring-sandiec-720.webp", alt: "Sandie Cameron filming for DarryRing", note: "Sandie Cameron for DarryRing", tall: true }}
+        <PageTop title="Influencer campaigns, handled from brief to report" side={<Stack />}
           text="We find the creators, agree the rates, manage every draft and send you the results. Most campaigns go live in two to four weeks.">
           <Link href="/brief" className="b">Send a brief <ArrowUpRight size={18} /></Link>
           <Link href="/case-studies" className="b line">See results</Link>
