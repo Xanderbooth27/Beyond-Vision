@@ -7,6 +7,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import Clip from "@/components/Clip";
 import { caseImage, caseStudies, caseTotals, parseCount } from "@/lib/public-pages";
 import s from "./Results.module.css";
 
@@ -29,7 +30,7 @@ export default function Results({ count = 7 }: { count?: number }) {
         <Link href={`/case-studies/${now.id}`} className={s.now} tabIndex={-1} aria-hidden>
           <span className={s.pic} key={now.id}>
             <img src={caseImage(now)} alt="" />
-            {CLIPS[now.id] && <video src={`/reel/${CLIPS[now.id]}.webm`} autoPlay muted loop playsInline />}
+            {CLIPS[now.id] && <Clip name={CLIPS[now.id]} />}
           </span>
           <span className={s.about} key={`${now.id}-t`}>
             <b>{now.brand} x {now.creator}</b>

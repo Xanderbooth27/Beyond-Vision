@@ -1,10 +1,9 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import Clip from "@/components/Clip";
 import { Mark } from "@/components/Logo";
 import { findCaseStudy } from "@/lib/public-pages";
 import s from "./Hero.module.css";
@@ -49,8 +48,7 @@ export default function Hero() {
           const pos = place === 0 ? s.front : place === 1 ? s.right : place === SHOWN.length - 1 ? s.left : s.back;
           return (
             <button key={x.id} type="button" className={`${s.card} ${pos}`} onClick={() => setAt(i)} aria-label={`Show ${x.c.brand} x ${x.c.creator}`} aria-pressed={place === 0} tabIndex={place === 2 ? -1 : 0}>
-              <img src={`/reel/${x.clip}.webp`} alt="" />
-              <video src={`/reel/${x.clip}.webm`} autoPlay muted loop playsInline />
+              <Clip name={x.clip} on={place !== 2} />
             </button>
           );
         })}
